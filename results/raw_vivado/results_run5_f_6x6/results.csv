@@ -1,0 +1,4 @@
+variant,description,top,stage,CLB_LUTs,LUT_as_logic,LUT_as_memory,FFs_design,FFs_wrapper,FFs_net,CARRY8,F7_muxes,F8_muxes,DSPs,RAMB18,RAMB36,period_ns,WNS_ns,Fmax_MHz,logic_levels,WHS_ns,power_total_W,power_dynamic_W,power_static_W,saif_dynamic_W,saif_total_W,saif_nets_matched,saif_status,runtime_s,status
+array6x6_conv_dsp,6 x 6 array - Conventional MAC - DSP blocks forced,array_wrap,impl,7911,7654,257,12917,1540,11377,900,0,0,576,0,0,4.0,-2.283,159.2,21,0.028,1.65,1.299,0.351,2.586,2.95,100%   (39562/39562),ok,1055,ok
+array6x6_conv_lut,6 x 6 array - Conventional MAC - LUT multipliers,array_wrap,impl,51058,50545,513,22825,1540,21285,4464,0,0,0,0,0,4.0,-1.962,167.7,18,0.045,2.181,1.824,0.356,3.303,3.675,100%   (119750/119750),ok,9689,ok
+array6x6_prop_g3p,6 x 6 array - Proposed: G = 3 with pipelined Stage 1,array_wrap,impl,63950,63437,513,28900,1540,27360,648,0,0,0,0,0,4.0,0.277,268.6,1,0.039,3.103,2.738,0.365,3.804,4.181,100%   (107388/107388),ok,5488,ok

@@ -1,0 +1,8 @@
+# Table 5. PEs with 16 values of 8 bits. LUTs and FFs at 4 ns; power from simulated activity at 250 MHz.
+PE,LUTs,FFs,"Est. Fmax, 3 ns run (MHz)","Est. Fmax, 2.5 ns run (MHz)",Dynamic power (W),Energy per MAC (pJ)
+Conv-DSP,211 + 16 DSP,421,184 (4 ns),–,0.072,18.0
+Conv-LUT,"1,376",564,193,196,0.095,23.8
+Base-PD [10],"2,011",406,284,284,0.132,33.0
+Base-All [10],"1,921","1,077",256,–,0.131,32.8
+G3,"1,981",406,285,287,0.131,32.8
+G3P,"1,766",735,400,433 (constraint met),0.107,26.7

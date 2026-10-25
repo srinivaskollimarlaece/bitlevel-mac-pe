@@ -1,0 +1,11 @@
+part,variant,description,top,stage,CLB_LUTs,LUT_as_logic,LUT_as_memory,FFs_design,FFs_wrapper,FFs_net,CARRY8,F7_muxes,F8_muxes,DSPs,RAMB18,RAMB36,period_ns,WNS_ns,Fmax_MHz,logic_levels,WHS_ns,power_total_W,power_dynamic_W,power_static_W,saif_dynamic_W,saif_total_W,saif_nets_matched,saif_status,runtime_s,status
+A,pe_conv_dsp_s,PE - Conventional MAC - DSP blocks - signed,pe_wrap,impl,30,30,0,564,260,304,4,0,0,23,0,0,4.0,-2.404,156.2,13,0.058,0.381,0.041,0.341,0.07,0.411,100%   (1482/1482),ok,184,ok
+A,pe_conv_lut_s,PE - Conventional MAC - LUT multipliers - signed,pe_wrap,impl,1234,1234,0,824,260,564,156,0,0,0,0,0,4.0,-0.811,207.9,18,0.055,0.393,0.052,0.341,0.09,0.431,100%   (3815/3815),ok,176,ok
+A,pe_prop_g3p_s,PE - Proposed: G = 3 - pipelined Stage 1 - signed,pe_wrap,impl,1754,1754,0,1026,260,766,27,0,0,0,0,0,4.0,0.489,284.8,0,0.045,0.417,0.077,0.341,0.11,0.452,100%   (3434/3434),ok,144,ok
+B,pe_conv_lut_s,PE - Conventional MAC - LUT multipliers - signed,pe_wrap,impl,1234,1234,0,824,260,564,156,0,0,0,0,0,2.5,-2.372,205.3,19,0.05,0.424,0.083,0.341,NA,NA,NA,not run,202,ok
+B,pe_prop_g3p_s,PE - Proposed: G = 3 - pipelined Stage 1 - signed,pe_wrap,impl,1829,1829,0,1026,260,766,27,0,0,0,0,0,2.5,0.064,410.5,9,0.053,0.46,0.119,0.341,NA,NA,NA,not run,174,ok
+C,array8x8_conv_dsp,8 x 8 array - Conventional MAC - DSP blocks forced,array_wrap,impl,7684,7299,385,11666,1028,10638,832,0,0,512,0,0,4.0,0.253,266.9,8,0.041,1.393,1.044,0.349,2.026,2.384,100%   (34971/34971),ok,895,ok
+C,array8x8_conv_lut,8 x 8 array - Conventional MAC - LUT multipliers,array_wrap,impl,46010,45497,513,21231,1028,20203,4096,0,0,0,0,0,4.0,0.151,259.8,0,0.045,1.917,1.563,0.354,2.834,3.201,100%   (107896/107896),ok,8131,ok
+C,array8x8_prop_g3p,8 x 8 array - Proposed: G = 3 with pipelined Stage 1,array_wrap,impl,58820,58307,513,35215,1028,34187,1088,0,0,0,0,0,4.0,0.151,259.8,1,0.037,2.645,2.284,0.361,3.331,3.703,100%   (111898/111898),ok,4868,ok
+D,array8x8_conv_lut,8 x 8 array - Conventional MAC - LUT multipliers,array_wrap,impl,48775,48262,513,21233,1028,20205,4096,0,0,0,0,0,2.5,-0.892,294.8,10,0.043,2.868,2.505,0.363,NA,NA,NA,not run,626,ok
+D,array8x8_prop_g3p,8 x 8 array - Proposed: G = 3 with pipelined Stage 1,array_wrap,impl,59911,59398,513,35214,1028,34186,1088,0,0,0,0,0,2.5,-0.144,378.2,7,0.039,4.086,3.71,0.376,NA,NA,NA,not run,839,ok

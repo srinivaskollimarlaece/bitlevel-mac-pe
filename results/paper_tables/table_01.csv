@@ -1,0 +1,14 @@
+# Table 1. Features of related work and of this paper
+Work,Bit-level decomposition,Precomputed tables,Table size as a parameter,Pipeline inside the count stage,Same-device LUT and DSP baselines,Power from activity,Systolic array,Platform
+[10] Yang et al. 2025,Yes,Yes (ROM),No (4-bit fixed),No,No,Not stated,Yes,XCZU5EV
+[5] White 1989 (DA),Yes,Yes (ROM),Yes (ROM partitioning),n/a,No,No,No,General
+[7] Stripes 2016,Yes (bit-serial),No,No,n/a,Other accelerators,–,Tiles,ASIC
+[8] Bit Fusion 2018,Yes (2-bit bricks),No,Precision,n/a,Other accelerators,–,Yes,ASIC
+[9] BISMO 2018,Yes (bit-serial),No,Precision,n/a,No,No,Matrix overlay,FPGA
+[14] FINN 2017,1-bit only,No,No,n/a,No,Measured,Streaming,FPGA
+[15] LUTNet 2019,1-bit only,LUT functions,No,n/a,No,–,No,FPGA
+[17] Walters 2014,Radix-4 partial products,LUT logic,No,Yes (multiplier),Vendor IP,No,No,FPGA
+"[18] Böttcher, Kumm 2024",Sub-multiplier tiles,LUT logic,Tile shapes,Compressor tree,Prior tilings,No,No,FPGA
+[11] Li et al. 2024,No,No,No,DSP pipeline,DSP designs,–,Yes,FPGA (ZU3EG)
+[16] Liu et al. 2025,Yes (bitwise),No,Precision at run time,–,–,Simulated (MAC level),Yes,FPGA (ZU3EG)
+This paper,Yes,Yes (LUT logic or block RAM),"Yes: 2, 3, 4 bits; 3 matched to the 6-LUT",Yes: between pair counts and merge,"Yes, both","Yes, all nets",Yes (3 × 3 to 8 × 8),XCZU5EV

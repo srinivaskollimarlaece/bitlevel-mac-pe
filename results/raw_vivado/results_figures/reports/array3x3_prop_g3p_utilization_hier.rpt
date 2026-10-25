@@ -1,0 +1,82 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
+| Date         : Wed Oct 21 11:34:38 2026
+| Host         : LAPTOP-I4PE0NMP running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 4 -file C:/Users/Legion/mac_pe_vivado/results_figures/reports/array3x3_prop_g3p_utilization_hier.rpt
+| Design       : array_wrap
+| Device       : xczu5ev-sfvc784-1-e
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|          Instance          |            Module            | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++----------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| array_wrap                 |                        (top) |      15869 |      15869 |       0 |    0 | 7403 |      0 |      0 |    0 |          0 |
+|   (array_wrap)             |                        (top) |        197 |        197 |       0 |    0 |  809 |      0 |      0 |    0 |          0 |
+|   u_array                  |               systolic_array |      15673 |      15673 |       0 |    0 | 6594 |      0 |      0 |    0 |          0 |
+|     (u_array)              |               systolic_array |       5760 |       5760 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     g_col_skew[1].u_skew   |   delay_line__parameterized0 |          0 |          0 |       0 |    0 |  128 |      0 |      0 |    0 |          0 |
+|     g_col_skew[2].u_skew   |   delay_line__parameterized1 |          0 |          0 |       0 |    0 |  256 |      0 |      0 |    0 |          0 |
+|     g_r[0].g_c[0].u_pe     |                           pe |       1098 |       1098 |       0 |    0 |  733 |      0 |      0 |    0 |          0 |
+|       (g_r[0].g_c[0].u_pe) |                           pe |         32 |         32 |       0 |    0 |  284 |      0 |      0 |    0 |          0 |
+|       g_lut.u_core         |                   mac_lut_24 |       1066 |       1066 |       0 |    0 |  449 |      0 |      0 |    0 |          0 |
+|         (g_lut.u_core)     |                   mac_lut_24 |       1003 |       1003 |       0 |    0 |  449 |      0 |      0 |    0 |          0 |
+|         u_shift_add        |                 shift_add_25 |         63 |         63 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     g_r[0].g_c[1].u_pe     |                         pe_0 |       1103 |       1103 |       0 |    0 |  731 |      0 |      0 |    0 |          0 |
+|       (g_r[0].g_c[1].u_pe) |                         pe_0 |         33 |         33 |       0 |    0 |  284 |      0 |      0 |    0 |          0 |
+|       g_lut.u_core         |                   mac_lut_22 |       1070 |       1070 |       0 |    0 |  447 |      0 |      0 |    0 |          0 |
+|         (g_lut.u_core)     |                   mac_lut_22 |       1006 |       1006 |       0 |    0 |  447 |      0 |      0 |    0 |          0 |
+|         u_shift_add        |                 shift_add_23 |         64 |         64 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     g_r[0].g_c[2].u_pe     |                         pe_1 |       1105 |       1105 |       0 |    0 |  602 |      0 |      0 |    0 |          0 |
+|       (g_r[0].g_c[2].u_pe) |                         pe_1 |         32 |         32 |       0 |    0 |  156 |      0 |      0 |    0 |          0 |
+|       g_lut.u_core         |                   mac_lut_20 |       1073 |       1073 |       0 |    0 |  446 |      0 |      0 |    0 |          0 |
+|         (g_lut.u_core)     |                   mac_lut_20 |       1010 |       1010 |       0 |    0 |  446 |      0 |      0 |    0 |          0 |
+|         u_shift_add        |                 shift_add_21 |         64 |         64 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     g_r[1].g_c[0].u_pe     |                         pe_2 |       1103 |       1103 |       0 |    0 |  733 |      0 |      0 |    0 |          0 |
+|       (g_r[1].g_c[0].u_pe) |                         pe_2 |         32 |         32 |       0 |    0 |  284 |      0 |      0 |    0 |          0 |
+|       g_lut.u_core         |                   mac_lut_18 |       1071 |       1071 |       0 |    0 |  449 |      0 |      0 |    0 |          0 |
+|         (g_lut.u_core)     |                   mac_lut_18 |       1007 |       1007 |       0 |    0 |  449 |      0 |      0 |    0 |          0 |
+|         u_shift_add        |                 shift_add_19 |         64 |         64 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     g_r[1].g_c[1].u_pe     |                         pe_3 |       1102 |       1102 |       0 |    0 |  730 |      0 |      0 |    0 |          0 |
+|       (g_r[1].g_c[1].u_pe) |                         pe_3 |         32 |         32 |       0 |    0 |  284 |      0 |      0 |    0 |          0 |
+|       g_lut.u_core         |                   mac_lut_16 |       1070 |       1070 |       0 |    0 |  446 |      0 |      0 |    0 |          0 |
+|         (g_lut.u_core)     |                   mac_lut_16 |       1006 |       1006 |       0 |    0 |  446 |      0 |      0 |    0 |          0 |
+|         u_shift_add        |                 shift_add_17 |         64 |         64 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     g_r[1].g_c[2].u_pe     |                         pe_4 |       1096 |       1096 |       0 |    0 |  602 |      0 |      0 |    0 |          0 |
+|       (g_r[1].g_c[2].u_pe) |                         pe_4 |         32 |         32 |       0 |    0 |  156 |      0 |      0 |    0 |          0 |
+|       g_lut.u_core         |                   mac_lut_14 |       1064 |       1064 |       0 |    0 |  446 |      0 |      0 |    0 |          0 |
+|         (g_lut.u_core)     |                   mac_lut_14 |       1000 |       1000 |       0 |    0 |  446 |      0 |      0 |    0 |          0 |
+|         u_shift_add        |                 shift_add_15 |         64 |         64 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     g_r[2].g_c[0].u_pe     |                         pe_5 |       1100 |       1100 |       0 |    0 |  605 |      0 |      0 |    0 |          0 |
+|       (g_r[2].g_c[0].u_pe) |                         pe_5 |         32 |         32 |       0 |    0 |  156 |      0 |      0 |    0 |          0 |
+|       g_lut.u_core         |                   mac_lut_12 |       1068 |       1068 |       0 |    0 |  449 |      0 |      0 |    0 |          0 |
+|         (g_lut.u_core)     |                   mac_lut_12 |       1004 |       1004 |       0 |    0 |  449 |      0 |      0 |    0 |          0 |
+|         u_shift_add        |                 shift_add_13 |         64 |         64 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     g_r[2].g_c[1].u_pe     |                         pe_6 |       1102 |       1102 |       0 |    0 |  605 |      0 |      0 |    0 |          0 |
+|       (g_r[2].g_c[1].u_pe) |                         pe_6 |         32 |         32 |       0 |    0 |  156 |      0 |      0 |    0 |          0 |
+|       g_lut.u_core         |                   mac_lut_10 |       1070 |       1070 |       0 |    0 |  449 |      0 |      0 |    0 |          0 |
+|         (g_lut.u_core)     |                   mac_lut_10 |       1006 |       1006 |       0 |    0 |  449 |      0 |      0 |    0 |          0 |
+|         u_shift_add        |                 shift_add_11 |         64 |         64 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     g_r[2].g_c[2].u_pe     |                         pe_7 |       1103 |       1103 |       0 |    0 |  477 |      0 |      0 |    0 |          0 |
+|       (g_r[2].g_c[2].u_pe) |                         pe_7 |         32 |         32 |       0 |    0 |   28 |      0 |      0 |    0 |          0 |
+|       g_lut.u_core         |                      mac_lut |       1071 |       1071 |       0 |    0 |  449 |      0 |      0 |    0 |          0 |
+|         (g_lut.u_core)     |                      mac_lut |       1007 |       1007 |       0 |    0 |  449 |      0 |      0 |    0 |          0 |
+|         u_shift_add        |                    shift_add |         64 |         64 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|     g_row_skew[1].u_skew   | delay_line__parameterized0_8 |          0 |          0 |       0 |    0 |  128 |      0 |      0 |    0 |          0 |
+|     g_row_skew[2].u_skew   | delay_line__parameterized1_9 |          0 |          0 |       0 |    0 |  256 |      0 |      0 |    0 |          0 |
+|     u_done                 |   delay_line__parameterized2 |          1 |          1 |       0 |    0 |    8 |      0 |      0 |    0 |          0 |
++----------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

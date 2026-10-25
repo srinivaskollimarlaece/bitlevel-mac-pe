@@ -1,0 +1,17 @@
+# Vivado and simulator outputs
+.Xil/
+*.jou
+*.log
+*.str
+*.pb
+*.wdb
+*.vcd
+*.saif
+xsim.dir/
+webtalk*
+work_*/
+sim_verdict.txt
+STOP.txt
+# Python
+__pycache__/
+*.pyc

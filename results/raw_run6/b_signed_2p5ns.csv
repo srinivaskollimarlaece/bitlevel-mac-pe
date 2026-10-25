@@ -1,0 +1,3 @@
+variant,description,top,stage,CLB_LUTs,LUT_as_logic,LUT_as_memory,FFs_design,FFs_wrapper,FFs_net,CARRY8,F7_muxes,F8_muxes,DSPs,RAMB18,RAMB36,period_ns,WNS_ns,Fmax_MHz,logic_levels,WHS_ns,power_total_W,power_dynamic_W,power_static_W,saif_dynamic_W,saif_total_W,saif_nets_matched,saif_status,runtime_s,status
+pe_conv_lut_s,PE - Conventional MAC - LUT multipliers - signed,pe_wrap,impl,1234,1234,0,824,260,564,156,0,0,0,0,0,2.5,-2.372,205.3,19,0.05,0.424,0.083,0.341,NA,NA,NA,not run,202,ok
+pe_prop_g3p_s,PE - Proposed: G = 3 - pipelined Stage 1 - signed,pe_wrap,impl,1829,1829,0,1026,260,766,27,0,0,0,0,0,2.5,0.064,410.5,9,0.053,0.46,0.119,0.341,NA,NA,NA,not run,174,ok

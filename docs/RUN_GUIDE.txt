@@ -1,0 +1,354 @@
+================================================================================
+ LUT-Efficient Bit-Level MAC Processing Element for FPGA Systolic Arrays
+ Vivado pack for the XCZU5EV: simulation, synthesis and implementation
+================================================================================
+ Base paper: Yang et al., Tsinghua Science and Technology, Oct. 2025
+
+ STATUS OF THIS PACK
+   - Every Verilog file and testbench here was simulated with Icarus Verilog
+     and passes.
+   - The two Tcl scripts were NOT run in Vivado (Vivado was not available).
+     Their logic was checked against stand-in commands only.  If a script
+     stops, send the first line that starts with ERROR.
+
+
+1. WHAT IS IN THE PACK
+--------------------------------------------------------------------------------
+ rtl/   design files (add ALL of them as design sources)
+
+   MAC units
+     mac_conv.v        conventional multiplier-based MAC      (second baseline)
+     mac_pure.v        base paper: pure digital circuit
+     mac_lut.v         count tables with group size G
+                         G = 4 : base paper, Swap A&C
+                         G = 3, G = 2 : proposed
+     mac_swapall.v     base paper: Swap All
+     mac_bram.v        proposed: count tables in block RAM
+   Building blocks
+     count_rom.v       count table, combinational read (LUT logic)
+     count_rom_sync.v  count table, clocked read (block RAM)
+     shift_rom.v       Swap All table: count already shifted
+     shift_add.v       shift and accumulate
+     delay_line.v      register chain for the input skew and the done flag
+   Processing element and array
+     pe.v              PE = MAC unit + accumulator.  CORE selects the MAC unit
+     systolic_array.v  R x C grid of PEs
+   Top modules for synthesis
+     pe_wrap.v         one PE with registered inputs
+     array_wrap.v      the array with registered inputs
+
+ tb/    testbenches (add ALL of them as simulation sources)
+     tb_example.v        MAC units, worked example: every design gives 147
+     tb_mac.v            MAC units, corner cases and 2,000 random vectors
+     tb_array_example.v  3 x 3 array, the example of Fig. 3a of the paper
+     tb_array.v          array, random matrices, any MAC unit (CORE, G)
+
+ xdc/clock_4ns.xdc     4 ns clock constraint (for use from the GUI)
+ scripts/run_sim.tcl   runs every simulation and writes a PASS / FAIL summary
+ scripts/run_impl.tcl  synthesises and implements every variant, writes a CSV
+
+ The parameter CORE selects the MAC unit inside the PE:
+     CORE = 0  conventional          CORE = 3  Swap All (use G = 4)
+     CORE = 1  pure digital          CORE = 4  block RAM tables (use G = 4)
+     CORE = 2  count tables, group size G (4 = Swap A&C, 3 and 2 = proposed)
+
+
+2. WHAT YOU NEED
+--------------------------------------------------------------------------------
+   - Vivado.  The base paper used 2022.2; any recent version should work.
+   - The XCZU5EV is supported by the free Vivado Standard edition.
+   - Part used by the scripts: xczu5ev-sfvc784-1-e
+     If your installation lists a different XCZU5EV part, change the PART
+     line at the top of both scripts.  The scripts print the parts they find.
+   - No board and no licence for IP cores are needed.
+
+
+3. PROCEDURE WITH THE SCRIPTS (recommended)
+--------------------------------------------------------------------------------
+ Step 1.  Unzip the pack to a folder whose path has no spaces,
+          for example  C:/work/mac_pe_vivado
+
+ Step 2.  Open a terminal with Vivado on the path.
+          Windows: Start menu > Xilinx Design Tools > Vivado <version> Tcl Shell
+          Linux  : source <Vivado install>/settings64.sh
+
+ Step 3.  Go to the pack folder:
+              cd C:/work/mac_pe_vivado
+
+ Step 4.  SIMULATION.  Run:
+              vivado -mode batch -source scripts/run_sim.tcl
+          It runs 10 simulations in the Vivado simulator.
+          Look at results/sim_results.txt.  The last line must be
+              ALL SIMULATIONS PASS
+          Full simulator output of each run is in results/sim_logs/.
+
+ Step 5.  SYNTHESIS AND IMPLEMENTATION.  Run:
+              vivado -mode batch -source scripts/run_impl.tcl
+          It builds 8 PE variants and 3 arrays of 3 x 3, each out of context
+          with a 4 ns clock, and takes them through place and route.
+          This step is long.  For a quick first pass, edit the top of the
+          script: set DO_IMPL to 0 (synthesis only) or RUN_ARRAY to 0.
+
+ Step 6.  Open results/results.csv in Excel.  One line per design.
+          The reports of every design are in results/reports/.
+
+ Settings at the top of scripts/run_impl.tcl:
+     PART        device
+     PERIOD_NS   clock period (4.000 = 250 MHz, as in the base paper)
+     DO_IMPL     1 = synthesis + place and route, 0 = synthesis only
+     RUN_PE      1 = run the PE variants
+     RUN_ARRAY   1 = run the arrays
+     ARRAY_R, ARRAY_C   array size
+     N, K        values per vector and word length
+     ARRAY_VARIANTS     which PE variants are also built as an array
+
+
+4. WHAT THE RESULTS MEAN
+--------------------------------------------------------------------------------
+ Columns of results/results.csv:
+     CLB_LUTs        LUTs used.  This is the figure the project aims to reduce.
+     FFs_net         flip-flops of the design itself.  The input registers of
+                     the timing wrapper (FFs_wrapper) are already subtracted.
+     DSPs            DSP slices (only the conventional MAC with DSP uses them)
+     RAMB18, RAMB36  block RAM (only the block RAM variant uses them)
+     WNS_ns          worst negative slack for the 4 ns clock.
+                     Positive = the design meets 250 MHz.
+     Fmax_MHz        1000 / (period - WNS)
+     logic_levels    logic levels on the slowest path
+     power_dynamic_W dynamic power.  Compare the designs on this figure.
+     power_total_W   dynamic + device static power.  Static power is the same
+                     for every design on this device.
+     status          ok, or the first error line if the run failed
+
+ Lines to compare with the base paper:
+     pe_base_swapall        paper Table 3, Swap All: 11,493 LUTs, 771 FFs
+     pe_base_swapac         paper Table 3, Swap A&C:  2,335 LUTs, 1,539 FFs
+     pe_base_pure           paper Table 3, pure digital: 2,591 LUTs, 1,539 FFs
+     array3x3_base_swapall  paper Table 4, 3 x 3: 103,693 LUTs, 0.108 W
+ Lines that carry the project's claim:
+     pe_prop_g3, pe_prop_g2, pe_prop_bram against the three base lines, and
+     pe_conv_dsp, pe_conv_lut as the conventional reference.
+
+
+5. THINGS TO KNOW BEFORE QUOTING THE NUMBERS
+--------------------------------------------------------------------------------
+   a. Out of context.  A 3 x 3 array has about 630 top-level signals, more
+      than the device has pins.  The scripts therefore run "out of context":
+      no pins are assigned.  Say so in the report.
+   b. Timing wrapper.  pe_wrap and array_wrap register every input, so the
+      timing is register to register, as it is inside a larger system.
+      array_wrap adds one clock cycle of latency; systolic_array itself has
+      a latency of T + R + C cycles.
+   c. Power is Vivado's estimate without simulation activity ("vectorless").
+      It is good for comparing the designs with each other.  For a figure
+      based on real activity, a SAIF file from simulation is needed later.
+   d. N = 8 or N = 16.  The paper's text describes vectors of 8 numbers, but
+      its Table 3 is headed "16 MACs".  This pack uses N = 8.  For a second
+      comparison, set N to 16 at the top of run_impl.tcl, rename the results
+      folder first, and run again.  All designs pass simulation with N = 16.
+   e. Unsigned operands.  The designs treat the 8-bit values as unsigned.
+   f. The paper's 11,493 LUTs may not be reproduced.  An early estimate with
+      another tool gave similar LUT counts for all three base variants.  Use
+      the numbers Vivado gives for HER re-implementation as the baseline.
+
+
+6. THE SAME BY HAND IN THE VIVADO GUI
+--------------------------------------------------------------------------------
+ Simulation
+   1. Create Project > RTL Project > part xczu5ev-sfvc784-1-e.
+   2. Add Sources > Add or create design sources > all files in rtl/.
+   3. Add Sources > Add or create simulation sources > all files in tb/.
+   4. In Sources > Simulation Sources, right-click tb_example > Set as Top.
+   5. Settings > Simulation > Simulation tab > xsim.simulate.runtime = all.
+   6. Run Simulation > Run Behavioral Simulation.  Read the Tcl Console:
+      it must end with EXAMPLE PASS.
+   7. Repeat with tb_mac (ALL DESIGNS PASS), tb_array_example (ARRAY EXAMPLE
+      PASS) and tb_array (the line must end with PASS).
+      To change the MAC unit in tb_array: Settings > Simulation >
+      Generics/Parameters options, for example  CORE=2 G=3
+
+ Synthesis and implementation of one PE variant
+   1. In Sources > Design Sources, right-click pe_wrap > Set as Top.
+   2. Settings > General > Generics/Parameters, for example  CORE=2 G=3
+   3. Add Sources > Add or create constraints > xdc/clock_4ns.xdc
+   4. Settings > Synthesis > More Options:  -mode out_of_context
+      (for the conventional MAC with LUT multipliers add:  -max_dsp 0)
+   5. Run Synthesis, then Run Implementation.
+   6. Open Implemented Design > Reports > Report Utilization, Report Timing
+      Summary and Report Power.
+   7. Repeat for each CORE and G.  For the array, set array_wrap as top and
+      add  R=3 C=3  to the parameters.
+
+ Variants to run (CORE, G):
+     conventional, DSP          0, 4
+     conventional, LUT          0, 4   with -max_dsp 0
+     base: pure digital         1, 4
+     base: Swap A&C             2, 4
+     base: Swap All             3, 4
+     proposed: G = 3            2, 3
+     proposed: G = 2            2, 2
+     proposed: block RAM        4, 4
+
+
+7. EXPECTED SIMULATION OUTPUT
+--------------------------------------------------------------------------------
+ tb_example        every design prints 147, latency 2 clock cycles, EXAMPLE PASS
+ tb_mac            2,008 results checked per design, ALL DESIGNS PASS
+ tb_array_example  final matrix  30 36 42 / 66 81 96 / 102 126 150,
+                   latency 9 clock cycles, ARRAY EXAMPLE PASS
+ tb_array          20 trials, 180 elements checked, 0 mismatches, PASS
+
+8. RERUNS AT OTHER SIZES AND CLOCK PERIODS
+--------------------------------------------------------------------------------
+ scripts/run_sweep.tcl runs the PE comparison three more times:
+     results_n16    16 values per vector  (the paper's Table 3 is headed "16 MACs")
+                    also builds three 3 x 3 arrays
+     results_fast   2.5 ns clock          (shows the real speed limit of each PE)
+     results_k4     4-bit words           (low-precision case)
+
+ In the Vivado Tcl Console, with no project open:
+     cd <path-to>/bitlevel-mac-pe
+     source scripts/run_sweep.tcl
+
+ The console shows "RERUN 1 of 3" and "DESIGN n of m".  The script ends with
+ "ALL 3 RERUNS FINISHED".  It can be stopped (Cancel, or an empty file STOP.txt
+ in the pack folder) and continues where it stopped when started again.
+ Keep the PC from going to sleep while it runs: in the first run one step
+ showed 4 hours of clock time for 3 minutes of work because the PC slept.
+
+ In results_fast most designs will show a negative WNS.  That is expected:
+ the 2.5 ns clock is deliberately too tight, and Fmax_MHz then gives the
+ real speed limit of each design.
+
+9. RUN 4: PIPELINED 3-BIT PE AND POWER FROM SIMULATED ACTIVITY
+--------------------------------------------------------------------------------
+ New in this pack (20 October 2026):
+   rtl/mac_lut.v        parameter PIPE.  PIPE = 1 splits Stage 1 with one
+                        extra register: cycle 1 = tables and the count of each
+                        plane pair, cycle 2 = merge by shift, cycle 3 = shift
+                        and add.  One cycle more latency, same throughput.
+   rtl/pe.v, systolic_array.v, pe_wrap.v, array_wrap.v
+                        pass PIPE on; the array's done signal waits one cycle
+                        more when PIPE = 1 (latency T + R + C + 1).
+   tb/tb_mac.v          now checks 8 designs, including the pipelined one.
+   tb/tb_power_pe.v, tb/tb_power_array.v
+                        random-data testbenches used only for power.
+   scripts/run_impl.tcl new variant prop_g3p, settings PE_SELECT and DO_SAIF.
+   scripts/run4.tcl     the new run.
+
+ Step 1 (optional, about 15 minutes): check the simulations again.
+     vivado -mode batch -source scripts/run_sim.tcl
+     The summary should end with ALL SIMULATIONS PASS (11 runs now).
+
+ Step 2: the run.  In the Vivado Tcl Console, with no project open:
+     cd <path-to>/bitlevel-mac-pe
+     source scripts/run4.tcl
+ It ends with "RUN 4 FINISHED (parts A and B)".  About 2 to 3 hours.
+     Part A  results_run4_n16       16 values, 4 ns: 6 PEs + 3 arrays, each
+                                    followed by the power step
+     Part B  results_run4_n16_3ns   16 values, 3 ns clock: 5 PEs, speed only
+
+ The power step, after each routed design of part A:
+     1. writes the routed design as a simulation netlist,
+     2. simulates 2,000 clock cycles of random data in xsim (xvlog, xelab,
+        xsim are started from the script; the console is quiet meanwhile),
+     3. reads the recorded activity back (read_saif) and reports power again.
+ Results: columns saif_dynamic_W and saif_nets_matched in results.csv, and
+ reports/<design>_power_saif.rpt.  saif_nets_matched should be above 90 %.
+ If the power step fails, the design is still recorded (saif_status says
+ "failed") and the run continues.  Then send the files xvlog.log, xelab.log
+ and xsim.log from results_run4_n16/saif/<design>/.
+
+ Send back: results_run4_n16/results.csv and results_run4_n16_3ns/results.csv
+
+10. WAVEFORMS FOR THE THESIS
+--------------------------------------------------------------------------------
+ tb/tb_wave_pe.v     three MAC cores (conventional, G = 3, G = 3 pipelined) on
+                     the worked example and two more vectors: 147, 20, 900.
+ tb/tb_wave_array.v  the 3 x 3 Fig. 3a example on pipelined 3-bit PEs.
+ In the Vivado GUI: create a project with rtl/*.v as design sources and these
+ two files as simulation sources, set one of them as simulation top, Run
+ Behavioral Simulation, add the signals to the wave window, Zoom Fit, and take
+ a screenshot.  Each file also writes a VCD file (wave_pe.vcd, wave_array.vcd)
+ that GTKWave can open.
+
+11. RUN 5: CHECKS FOR THE JOURNAL PAPER
+--------------------------------------------------------------------------------
+ In the Vivado Tcl Console, with no project open:
+     cd <path-to>/bitlevel-mac-pe
+     source scripts/run5.tcl
+ Six parts, most important first (details at the top of scripts/run5.tcl):
+     A  2.5 ns clock: confirms the speed limit of the pipelined 3-bit PE
+     B  Swap All with the hierarchy kept, 16 values  } is the paper's 11,493
+     C  the same with 8 values                       } LUTs un-optimised ROMs?
+     D  3 x 3 array with DSP multipliers, power from activity
+     E  4 x 4 arrays (DSP, LUT multipliers, pipelined 3-bit), power
+     F  6 x 6 arrays, the same three: several hours
+ Expected time 5 to 8 hours: start it in the evening and keep the PC awake.
+ It ends with "RUN 5 FINISHED (parts A to F)".  Send results_run5_all.csv.
+ If time runs out, stop it (STOP.txt); results_run5_all.csv is still written
+ with the parts that finished.
+
+12. SIGNED VERSION AND RUN 6: 8 x 8 ARRAYS AND 2.5 ns
+--------------------------------------------------------------------------------
+ New parameter SIGNED (rtl/mac_conv.v, rtl/mac_lut.v, pe.v, arrays, wrappers):
+ SIGNED = 1 gives two's complement operands for the conventional core and the
+ table-based core (any G, with or without PIPE).  The tables are unchanged;
+ the 14 pair counts that involve exactly one sign bit are subtracted instead
+ of added (see the comments in rtl/mac_lut.v).
+ New testbench tb/tb_mac_signed.v; tb/tb_array.v takes SIGNED too.
+ run_sim.tcl now has 14 simulations, including three signed ones.
+
+ Run 6, in the Vivado Tcl Console with no project open:
+     cd <path-to>/bitlevel-mac-pe
+     source scripts/run6.tcl
+     A  signed PEs (DSP, LUT, pipelined 3-bit), 16 values, 4 ns, power
+     B  signed LUT-based PEs at 2.5 ns
+     C  8 x 8 arrays, 8 values per PE (DSP, LUT, pipelined 3-bit), 4 ns, power
+     D  8 x 8 LUT-based arrays at 2.5 ns
+ Expected 4 to 7 hours.  It ends with "RUN 6 FINISHED (parts A to D)".
+ Send results_run6_all.csv.  Run 5 and Run 6 are independent: run them on
+ two nights, Run 5 first.
+
+13. VIVADO FIGURES FOR THE THESIS (placement, routing, timing, power)
+--------------------------------------------------------------------------------
+ A. Build and open the designs (about 30 minutes; not while Run 6 is running).
+    In the Vivado window (no project open), Tcl Console:
+        cd <path-to>/bitlevel-mac-pe
+        source scripts/make_figures.tcl
+    At the end the routed 3 x 3 array of pipelined 3-bit PEs opens in the GUI:
+    each PE in its own colour, the slowest path in red.
+
+ B. Take these screenshots (Windows: Win + Shift + S):
+    1. Device view (floorplan after routing): Window > Device.  Zoom to the
+       coloured area.  Caption: "Placement of the 3 x 3 array on the XCZU5EV;
+       one colour per PE; slowest path in red".
+    2. Routing: in the Device window toolbar switch on "Routing Resources"
+       and zoom into one PE.
+    3. Timing: Reports > Timing > Report Timing Summary > OK.  Screenshot the
+       Design Timing Summary (WNS positive, all constraints met), then open
+       the worst path (double-click) and press F4 for its schematic.
+    4. Utilization: Reports > Report Utilization > OK.  Screenshot the summary
+       table and the hierarchy view (LUTs per PE).
+    5. Power: Reports > Report Power > OK.  Screenshot the summary page
+       (it shows the activity file and "Design Nets Matched") and the
+       on-chip power chart.
+    6. The single PE: File > Checkpoint > Open
+       results_figures/checkpoints/pe_prop_g3p_routed.dcp, then in the Tcl
+       Console:  source scripts/gui_highlight.tcl   and repeat 1, 3, 4, 5.
+
+ C. RTL schematic of the pipelined core (small size so it is readable):
+        cd <path-to>/bitlevel-mac-pe
+        read_verilog [glob rtl/*.v]
+        synth_design -rtl -top mac_lut -part xczu5ev-sfvc784-1-e -generic N=4 -generic K=4 -generic G=3 -generic PIPE=1
+        start_gui
+    then Window > Schematic (or press F4).  It shows the table outputs, the
+    pair-count register p_r, the merge, s_r and the result register c.
+    For the whole PE use  -top pe -generic N=4 -generic K=4 -generic CORE=2
+    -generic G=3 -generic PIPE=1.
+
+ D. Text reports for the appendix are in results_figures/reports/:
+    *_utilization_hier.rpt, *_timing_paths.rpt (10 worst paths),
+    *_logic_levels.rpt, *_congestion.rpt, *_route_status.rpt,
+    *_clock_utilization.rpt, *_drc.rpt, *_power_saif.rpt.
+================================================================================

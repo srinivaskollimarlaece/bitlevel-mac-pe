@@ -1,0 +1,12 @@
+variant,description,top,stage,CLB_LUTs,LUT_as_logic,LUT_as_memory,FFs_design,FFs_wrapper,FFs_net,CARRY8,F7_muxes,F8_muxes,DSPs,RAMB18,RAMB36,period_ns,WNS_ns,Fmax_MHz,logic_levels,WHS_ns,power_total_W,power_dynamic_W,power_static_W,runtime_s,status
+pe_conv_dsp,"PE, Conventional MAC, DSP blocks",pe_wrap,impl,686,686,0,438,132,306,61,0,0,0,0,0,4.0,1.261,365.1,8,0.059,0.367,0.027,0.34,354,ok
+pe_conv_lut,"PE, Conventional MAC, LUT multipliers",pe_wrap,impl,686,686,0,438,132,306,61,0,0,0,0,0,4.0,1.261,365.1,8,0.059,0.367,0.027,0.34,14939,ok
+pe_base_pure,"PE, Base paper: pure digital",pe_wrap,impl,1019,1019,0,393,132,261,17,0,0,0,0,0,4.0,0.64,297.6,9,0.06,0.401,0.06,0.341,210,ok
+pe_base_swapac,"PE, Base paper: Swap A&C (G = 4)",pe_wrap,impl,1143,1143,0,401,132,269,17,0,0,0,0,0,4.0,0.449,281.6,10,0.055,0.391,0.05,0.341,164,ok
+pe_base_swapall,"PE, Base paper: Swap All (G = 4)",pe_wrap,impl,956,956,0,694,132,562,77,0,0,0,0,0,4.0,0.397,277.5,11,0.053,0.375,0.035,0.341,218,ok
+pe_prop_g3,"PE, Proposed: G = 3",pe_wrap,impl,1039,1039,0,393,132,261,17,0,0,0,0,0,4.0,0.909,323.5,9,0.051,0.391,0.05,0.341,192,ok
+pe_prop_g2,"PE, Proposed: G = 2",pe_wrap,impl,1336,1336,0,399,132,267,17,0,0,0,0,0,4.0,0.411,278.6,10,0.055,0.407,0.066,0.341,241,ok
+pe_prop_bram,"PE, Proposed: block RAM tables (G = 4)",pe_wrap,impl,724,724,0,310,132,178,17,0,0,0,64,0,4.0,-1.253,190.4,14,0.055,0.597,0.255,0.342,369,ok
+array3x3_conv_dsp,"3 x 3 array, Conventional MAC, DSP blocks",array_wrap,impl,6208,6208,0,3134,388,2746,549,0,0,0,0,0,4.0,0.409,278.5,7,0.047,0.571,0.229,0.342,492,ok
+array3x3_base_swapall,"3 x 3 array, Base paper: Swap All (G = 4)",array_wrap,impl,9598,9598,0,5456,388,5068,693,0,0,0,0,0,4.0,0.1,256.4,11,0.044,0.641,0.299,0.343,779,ok
+array3x3_prop_g3,"3 x 3 array, Proposed: G = 3",array_wrap,impl,9498,9498,0,2727,388,2339,153,0,0,0,0,0,4.0,0.21,263.9,9,0.043,0.805,0.461,0.344,757,ok

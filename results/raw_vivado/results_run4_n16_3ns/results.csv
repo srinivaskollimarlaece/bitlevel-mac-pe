@@ -1,0 +1,6 @@
+variant,description,top,stage,CLB_LUTs,LUT_as_logic,LUT_as_memory,FFs_design,FFs_wrapper,FFs_net,CARRY8,F7_muxes,F8_muxes,DSPs,RAMB18,RAMB36,period_ns,WNS_ns,Fmax_MHz,logic_levels,WHS_ns,power_total_W,power_dynamic_W,power_static_W,saif_dynamic_W,saif_total_W,saif_nets_matched,saif_status,runtime_s,status
+pe_conv_lut,PE - Conventional MAC - LUT multipliers,pe_wrap,impl,1379,1379,0,824,260,564,124,0,0,0,0,0,3.0,-2.181,193.0,17,0.052,0.414,0.073,0.341,NA,NA,NA,not run,160,ok
+pe_base_pure,PE - Base paper: pure digital,pe_wrap,impl,2105,2105,0,666,260,406,18,0,0,0,0,0,3.0,-0.52,284.1,13,0.06,0.512,0.171,0.342,NA,NA,NA,not run,315,ok
+pe_base_swapall,PE - Base paper: Swap All (G = 4),pe_wrap,impl,1977,1977,0,1341,260,1081,149,0,0,0,0,0,3.0,-0.911,255.7,12,0.047,0.438,0.097,0.341,NA,NA,NA,not run,199,ok
+pe_prop_g3,PE - Proposed: G = 3,pe_wrap,impl,2037,2037,0,666,260,406,18,0,0,0,0,0,3.0,-0.505,285.3,12,0.057,0.509,0.167,0.342,NA,NA,NA,not run,290,ok
+pe_prop_g3p,PE - Proposed: G = 3 with pipelined Stage 1,pe_wrap,impl,1784,1784,0,995,260,735,18,0,0,0,0,0,3.0,0.503,400.5,7,0.053,0.446,0.105,0.341,NA,NA,NA,not run,124,ok

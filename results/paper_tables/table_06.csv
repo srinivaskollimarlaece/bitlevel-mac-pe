@@ -1,0 +1,8 @@
+"# Table 6. Derived metrics, 16 values per PE, at the estimated Fmax of the 3 ns run (Table 5; Conv-DSP from the 4 ns run). At its 2.5 ns-run estimate of 433 MHz, the latency of G3P is 3 cycles = 6.9 ns."
+PE,GMAC/s at est. Fmax,"GMAC/s per 1,000 LUTs",Energy per MAC (pJ),Latency (cycles / ns at est. Fmax)
+Conv-DSP,2.94,– (16 DSP),18.0,2 / 10.9
+Conv-LUT,3.09,2.24,23.8,2 / 10.4
+Base-PD [10],4.55,2.26,33.0,2 / 7.0
+Base-All [10],4.09,2.13,32.8,2 / 7.8
+G3,4.56,2.30,32.8,2 / 7.0
+G3P,6.41,3.63,26.7,3 / 7.5

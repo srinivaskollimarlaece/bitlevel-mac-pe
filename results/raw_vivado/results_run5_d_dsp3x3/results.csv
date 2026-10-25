@@ -1,0 +1,2 @@
+variant,description,top,stage,CLB_LUTs,LUT_as_logic,LUT_as_memory,FFs_design,FFs_wrapper,FFs_net,CARRY8,F7_muxes,F8_muxes,DSPs,RAMB18,RAMB36,period_ns,WNS_ns,Fmax_MHz,logic_levels,WHS_ns,power_total_W,power_dynamic_W,power_static_W,saif_dynamic_W,saif_total_W,saif_nets_matched,saif_status,runtime_s,status
+array3x3_conv_dsp,3 x 3 array - Conventional MAC - DSP blocks forced,array_wrap,impl,1882,1882,0,3035,772,2263,225,0,0,144,0,0,4.0,-1.446,183.6,16,0.047,0.641,0.298,0.343,0.583,0.928,100%   (9958/9958),ok,367,ok

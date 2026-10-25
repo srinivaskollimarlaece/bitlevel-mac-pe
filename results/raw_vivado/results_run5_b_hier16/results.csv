@@ -1,0 +1,2 @@
+variant,description,top,stage,CLB_LUTs,LUT_as_logic,LUT_as_memory,FFs_design,FFs_wrapper,FFs_net,CARRY8,F7_muxes,F8_muxes,DSPs,RAMB18,RAMB36,period_ns,WNS_ns,Fmax_MHz,logic_levels,WHS_ns,power_total_W,power_dynamic_W,power_static_W,saif_dynamic_W,saif_total_W,saif_nets_matched,saif_status,runtime_s,status
+pe_base_swapall_hier,PE - Base paper: Swap All - hierarchy kept (no optimisation across ROMs),pe_wrap,impl,1908,1908,0,1337,260,1077,149,0,0,0,0,0,4.0,0.004,250.3,15,0.053,0.412,0.071,0.341,NA,NA,NA,not run,165,ok

@@ -1,0 +1,11 @@
+# Table 11. This work against [10] on the same device family (XCZU5EV).
+Metric,"[10], Swap All (reported)","This work, Base-All (re-implemented)","This work, G3P"
+Values per PE,"16 (""16 MACs"")",16,16
+LUTs per PE,"11,493","1,921","1,766"
+Flip-flops per PE,771,"1,077",735
+DSP per PE,1,0,0
+Clock / latency,"250 MHz, 2 cycles (500 MHz, 3 cycles, 0.019 ns margin)","256 MHz, 2 cycles","433 MHz (meets 400 MHz), 3 cycles"
+"Power, one PE",0.044 W (method not stated),0.131 W dynamic (activity),0.107 W dynamic (activity)
+3 × 3 array LUTs,"103,693","19,538","15,869"
+6 × 6 array,"414,772 LUTs (exceeds device)",–,"63,950 LUTs, 269 MHz"
+Same-device conventional baseline,No,Yes,Yes

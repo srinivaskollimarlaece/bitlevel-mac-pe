@@ -1,0 +1,7 @@
+"# Table 10. 8 × 8 arrays, 8 values of 8 bits per PE. Power from activity at 250 MHz (4 ns run). Throughput = 64 · 8 · Fmax."
+Array,Clock target,LUTs (% device),DSP,Fmax (MHz),Dynamic power (W),pJ per MAC,GMAC/s,"GMAC/s per 1,000 LUTs"
+Conv-DSP,4 ns,"7,684 (6.6)",512,267 (met),2.026,15.8,136.7,–
+Conv-LUT,4 ns,"46,010 (39.3)",0,260 (met),2.834,22.1,133.0,2.89
+G3P,4 ns,"58,820 (50.2)",0,260 (met),3.331,26.0,133.0,2.26
+Conv-LUT,2.5 ns,"48,775 (41.6)",0,295,–,–,150.9,3.09
+G3P,2.5 ns,"59,911 (51.2)",0,378,–,–,193.6,3.23

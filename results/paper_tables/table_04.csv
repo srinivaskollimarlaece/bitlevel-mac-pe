@@ -1,0 +1,10 @@
+# Table 4. Unpipelined PEs: LUTs and Fmax (MHz). 8 × 8-bit at 2.5 ns; 16 × 8-bit at 3 ns (Conv-DSP at 4 ns); 8 × 4-bit at 4 ns.
+PE,8 × 8-bit LUTs,Fmax,16 × 8-bit LUTs,Fmax,8 × 4-bit LUTs,Fmax
+Conv-DSP,113 + 8 DSP,327,211 + 16 DSP,184,57 + 8 DSP,310
+Conv-LUT,700,378,"1,376",193,196,330
+Base-PD [10],"1,156",355,"2,011",284,228,389
+Base-AC [10],"1,363",346,"2,835",243†,296,393
+Base-All [10],998,309,"1,921",256,237,371
+G2,"1,533",320,"2,817",243†,291,354
+G3,"1,136",363,"1,981",285,249,409
+BRAM,725 + 64 RAMB18,179,"1,553 + 128 RAMB18",151†,148 + 16 RAMB18,279

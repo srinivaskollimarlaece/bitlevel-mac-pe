@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article and this repository."
+title: "bitlevel-mac-pe: Verilog sources, testbenches, Vivado scripts and results for a LUT-matched, pipelined bit-level MAC processing element"
+version: 1.0.0
+date-released: 2026-10-25
+license: MIT
+authors:
+  - family-names: "Srinivasa Rao"
+    given-names: "K."
+    orcid: "https://orcid.org/0000-0001-5076-0591"
+    affiliation: "JNTUA College of Engineering, Ananthapuramu, India"
+  - family-names: "Sana"
+    given-names: "K."
+    affiliation: "JNTUA College of Engineering, Ananthapuramu, India"
+  - family-names: "Kannappan"
+    given-names: "S."
+    affiliation: "Siddharth Institute of Engineering & Technology, Puttur, India"
+preferred-citation:
+  type: article
+  title: "A LUT-matched, pipelined bit-level multiply-accumulate processing element for high-clock FPGA systolic arrays"
+  authors:
+    - family-names: "Srinivasa Rao"
+      given-names: "K."
+    - family-names: "Sana"
+      given-names: "K."
+    - family-names: "Kannappan"
+      given-names: "S."
+  journal: "Microprocessors and Microsystems"
+  status: submitted
+  year: 2026

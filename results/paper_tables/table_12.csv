@@ -1,0 +1,11 @@
+"# Table 12. Published FPGA results, normalised per multiply-accumulate."
+Work,Device,What is measured,Precision,LUTs,DSP,Clock,LUTs per MAC
+[18],Kintex-7,"one 8 × 8 multiplier, synthesis",8-bit,48 (prior tilings 51–52),0,–,48 (multiplier only)
+[19],Artix-7,"one 4 × 4 multiplier, routed",4-bit,11 + 2 CARRY4,0,2.75 ns path,11 (multiplier only)
+[16] BitSys-LUT,ZU3EG,"one MAC, 1/2/4/8-bit at run time",≤ 8-bit,541,0,500 MHz,541
+"[16], prior pipelined MACs",ZU3EG,one MAC,≤ 8-bit,"495, 538",0,"250, 375 MHz",495–538
+[11] DSP-Fetch,ZU3EG,"14 × 14 INT8 systolic engine, OOC",INT8,167,210,666 MHz,~1 + 1.07 DSP
+"[11], prior engine",ZU3EG,14 × 14 INT8 systolic engine,INT8,"23,080",196,666 MHz,118 + 1 DSP
+"This work, Conv-LUT",XCZU5EV −1,16-value dot product with accumulator,8-bit,"1,376",0,193 MHz,86
+"This work, Conv-DSP",XCZU5EV −1,same,8-bit,211,16,184 MHz,13 + 1 DSP
+"This work, G3P",XCZU5EV −1,same,8-bit,"1,766",0,433 MHz,110

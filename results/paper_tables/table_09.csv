@@ -1,0 +1,5 @@
+"# Table 9. Signed PEs, 16 values of 8 bits. Power from activity at 250 MHz (reported to 0.01 W, so energy per MAC is approximate)."
+PE,LUTs (4 ns / 2.5 ns),DSP,FFs,Fmax (MHz),Dynamic power (W),pJ per MAC,"GMAC/s per 1,000 LUTs"
+Conv-DSP-S,30,23,304,156 (4 ns run),0.07,≈ 17.5,–
+Conv-LUT-S,"1,234 / 1,234",0,564,"208 (4 ns), 205 (2.5 ns)",0.09,≈ 22.5,2.70
+G3P-S,"1,754 / 1,829",0,766,410 (2.5 ns met),0.11,≈ 27.5,3.59

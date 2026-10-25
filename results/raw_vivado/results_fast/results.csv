@@ -1,0 +1,9 @@
+variant,description,top,stage,CLB_LUTs,LUT_as_logic,LUT_as_memory,FFs_design,FFs_wrapper,FFs_net,CARRY8,F7_muxes,F8_muxes,DSPs,RAMB18,RAMB36,period_ns,WNS_ns,Fmax_MHz,logic_levels,WHS_ns,power_total_W,power_dynamic_W,power_static_W,runtime_s,status
+pe_conv_dsp,PE - Conventional MAC - DSP blocks forced,pe_wrap,impl,113,113,0,342,132,210,13,0,0,8,0,0,2.5,-0.563,326.5,7,0.058,0.37,0.03,0.341,197,ok
+pe_conv_lut,PE - Conventional MAC - LUT multipliers,pe_wrap,impl,700,700,0,438,132,306,64,0,0,0,0,0,2.5,-0.147,377.8,9,0.059,0.382,0.041,0.341,162,ok
+pe_base_pure,PE - Base paper: pure digital,pe_wrap,impl,1156,1156,0,393,132,261,17,0,0,0,0,0,2.5,-0.315,355.2,8,0.055,0.435,0.094,0.341,328,ok
+pe_base_swapac,PE - Base paper: Swap A&C (G = 4),pe_wrap,impl,1363,1363,0,401,132,269,17,0,0,0,0,0,2.5,-0.393,345.7,10,0.061,0.42,0.079,0.341,215,ok
+pe_base_swapall,PE - Base paper: Swap All (G = 4),pe_wrap,impl,998,998,0,694,132,562,77,0,0,0,0,0,2.5,-0.736,309.0,11,0.062,0.399,0.058,0.341,163,ok
+pe_prop_g3,PE - Proposed: G = 3,pe_wrap,impl,1136,1136,0,393,132,261,17,0,0,0,0,0,2.5,-0.254,363.1,9,0.055,0.423,0.082,0.341,163,ok
+pe_prop_g2,PE - Proposed: G = 2,pe_wrap,impl,1533,1533,0,399,132,267,17,0,0,0,0,0,2.5,-0.625,320.0,11,0.062,0.449,0.107,0.341,206,ok
+pe_prop_bram,PE - Proposed: block RAM tables (G = 4),pe_wrap,impl,725,725,0,310,132,178,17,0,0,0,64,0,2.5,-3.093,178.8,14,0.055,0.761,0.418,0.344,224,ok

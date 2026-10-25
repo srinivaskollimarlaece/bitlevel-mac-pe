@@ -1,0 +1,11 @@
+# Table 3. Experimental conditions.
+Item,Setting
+Device,"AMD Zynq UltraScale+ XCZU5EV, xczu5ev-sfvc784-1-e (speed grade −1); 117,120 CLB LUTs, 144 block RAM blocks (288 RAMB18), 1,248 DSP48E2 [26]"
+Tool,"Vivado 2023.2 (Windows, 8 threads); Icarus Verilog for cross-check"
+Synthesis,"out of context, default strategy; -max_dsp 0 for Conv-LUT; -flatten_hierarchy none only in the ablation of Section 8.2"
+Implementation,"opt_design, place_design, route_design, default directives"
+Constraint,"one clock (4.0, 3.0, 2.5 ns); no I/O delays"
+Resources,"CLB LUTs (logic + memory), CLB registers, DSP48E2, RAMB18 after routing"
+Power,"report_power with SAIF from post-route simulation [27]; 2,000 random cycles; 250 MHz"
+Operands,K = 8 (also 4); N = 8 or 16 values per PE; unsigned and signed
+Repetition,one implementation per configuration; differences below about 5% are not treated as significant

@@ -1,0 +1,14 @@
+part,variant,description,top,stage,CLB_LUTs,LUT_as_logic,LUT_as_memory,FFs_design,FFs_wrapper,FFs_net,CARRY8,F7_muxes,F8_muxes,DSPs,RAMB18,RAMB36,period_ns,WNS_ns,Fmax_MHz,logic_levels,WHS_ns,power_total_W,power_dynamic_W,power_static_W,saif_dynamic_W,saif_total_W,saif_nets_matched,saif_status,runtime_s,status
+A,pe_conv_lut,PE - Conventional MAC - LUT multipliers,pe_wrap,impl,1463,1463,0,824,260,564,124,0,0,0,0,0,2.5,-2.6,196.1,18,0.055,0.429,0.088,0.341,NA,NA,NA,not run,205,ok
+A,pe_base_pure,PE - Base paper: pure digital,pe_wrap,impl,2115,2115,0,666,260,406,18,0,0,0,0,0,2.5,-1.023,283.8,11,0.057,0.539,0.197,0.342,NA,NA,NA,not run,359,ok
+A,pe_prop_g3,PE - Proposed: G = 3,pe_wrap,impl,2044,2044,0,666,260,406,18,0,0,0,0,0,2.5,-0.984,287.0,11,0.055,0.545,0.203,0.342,NA,NA,NA,not run,317,ok
+A,pe_prop_g3p,PE - Proposed: G = 3 with pipelined Stage 1,pe_wrap,impl,1842,1842,0,995,260,735,18,0,0,0,0,0,2.5,0.191,433.1,0,0.047,0.467,0.126,0.341,NA,NA,NA,not run,149,ok
+B,pe_base_swapall_hier,PE - Base paper: Swap All - hierarchy kept (no optimisation across ROMs),pe_wrap,impl,1908,1908,0,1337,260,1077,149,0,0,0,0,0,4.0,0.004,250.3,15,0.053,0.412,0.071,0.341,NA,NA,NA,not run,165,ok
+C,pe_base_swapall_hier,PE - Base paper: Swap All - hierarchy kept (no optimisation across ROMs),pe_wrap,impl,956,956,0,694,132,562,77,0,0,0,0,0,4.0,0.39,277.0,10,0.055,0.375,0.034,0.341,NA,NA,NA,not run,126,ok
+D,array3x3_conv_dsp,3 x 3 array - Conventional MAC - DSP blocks forced,array_wrap,impl,1882,1882,0,3035,772,2263,225,0,0,144,0,0,4.0,-1.446,183.6,16,0.047,0.641,0.298,0.343,0.583,0.928,100%   (9958/9958),ok,367,ok
+E,array4x4_conv_dsp,4 x 4 array - Conventional MAC - DSP blocks forced,array_wrap,impl,3346,3346,0,5612,1028,4584,400,0,0,256,0,0,4.0,-1.74,174.2,19,0.029,0.909,0.565,0.345,1.122,1.471,100%   (17571/17571),ok,527,ok
+E,array4x4_conv_lut,4 x 4 array - Conventional MAC - LUT multipliers,array_wrap,impl,22299,22299,0,10570,1028,9542,1984,0,0,0,0,0,4.0,-2.211,161.0,17,0.042,1.169,0.821,0.347,1.449,1.802,100%   (53537/53537),ok,2057,ok
+E,array4x4_prop_g3p,4 x 4 array - Proposed: G = 3 with pipelined Stage 1,array_wrap,impl,28275,28275,0,13319,1028,12291,288,0,0,0,0,0,4.0,0.278,268.7,0,0.042,1.583,1.232,0.351,1.711,2.066,100%   (48094/48094),ok,1191,ok
+F,array6x6_conv_dsp,6 x 6 array - Conventional MAC - DSP blocks forced,array_wrap,impl,7911,7654,257,12917,1540,11377,900,0,0,576,0,0,4.0,-2.283,159.2,21,0.028,1.65,1.299,0.351,2.586,2.95,100%   (39562/39562),ok,1055,ok
+F,array6x6_conv_lut,6 x 6 array - Conventional MAC - LUT multipliers,array_wrap,impl,51058,50545,513,22825,1540,21285,4464,0,0,0,0,0,4.0,-1.962,167.7,18,0.045,2.181,1.824,0.356,3.303,3.675,100%   (119750/119750),ok,9689,ok
+F,array6x6_prop_g3p,6 x 6 array - Proposed: G = 3 with pipelined Stage 1,array_wrap,impl,63950,63437,513,28900,1540,27360,648,0,0,0,0,0,4.0,0.277,268.6,1,0.039,3.103,2.738,0.365,3.804,4.181,100%   (107388/107388),ok,5488,ok

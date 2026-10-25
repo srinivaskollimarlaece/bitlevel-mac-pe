@@ -1,0 +1,10 @@
+# Table 2. Designs under test.
+Label,Core,G,Tables,PIPE,Latency (cycles)
+Conv-DSP,N multipliers in DSP48E2 and adder tree,–,–,0,2
+Conv-LUT,N multipliers in LUT logic (synthesis option -max_dsp 0) and adder tree,–,–,0,2
+Base-PD,pure digital PE of [10],–,–,0,2
+Base-AC,Swap A&C PE of [10],4,LUT,0,2
+Base-All,Swap All PE of [10],4,LUT,0,2
+"G2, G3","proposed, unpipelined","2, 3",LUT,0,2
+BRAM,"proposed, tables in block RAM",4,RAMB18,0,2
+G3P,"proposed, pipelined",3,LUT,1,3
