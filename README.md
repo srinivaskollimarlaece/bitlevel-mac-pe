@@ -2,7 +2,7 @@
 
 Verilog sources, testbenches, reference model, Vivado scripts, result tables and figure scripts for the article
 
-> K. Srinivasa Rao, K. Sana, S. Kannappan, "A LUT-matched, pipelined bit-level multiply-accumulate processing
+> K. Srinivasa Rao, K. Sana, "A LUT-matched, pipelined bit-level multiply-accumulate processing
 > element for high-clock FPGA systolic arrays", submitted to *Microprocessors and Microsystems*, 2026.
 
 The repository contains everything needed to regenerate every table and figure of the article on an
