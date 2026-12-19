@@ -9,7 +9,8 @@
 //   0 conventional multiplier-based   1 pure digital (base paper)
 //   2 count tables, group size G      (G = 4 is Swap A&C; G = 3, 2 proposed)
 //   3 Swap All (base paper)           4 count tables in block RAM
-// PIPE = 1 (only with CORE 2) adds one cycle of core latency, see mac_lut.v.
+// PIPE = 1 (CORE 0, 1 and 2) adds one cycle of core latency: see mac_lut.v,
+//   mac_conv.v and mac_pure.v (equivalently pipelined baselines).
 // SIGNED = 1 (CORE 0 and 2) uses two's complement operands, results and accumulator.
 // The accumulator has TW extra bits, enough for 2^TW accumulation steps.
 // -----------------------------------------------------------------------------
@@ -43,9 +44,9 @@ module pe #(
 
     generate
         if (CORE == 0) begin : g_conv
-            mac_conv    #(.N(N), .K(K), .SIGNED(SIGNED)) u_core (.clk(clk), .rst(rst), .valid_in(core_valid_in), .a(a_in), .b(b_in), .valid_out(core_valid), .c(core_c));
+            mac_conv    #(.N(N), .K(K), .SIGNED(SIGNED), .PIPE(PIPE)) u_core (.clk(clk), .rst(rst), .valid_in(core_valid_in), .a(a_in), .b(b_in), .valid_out(core_valid), .c(core_c));
         end else if (CORE == 1) begin : g_pure
-            mac_pure    #(.N(N), .K(K))        u_core (.clk(clk), .rst(rst), .valid_in(core_valid_in), .a(a_in), .b(b_in), .valid_out(core_valid), .c(core_c));
+            mac_pure    #(.N(N), .K(K), .PIPE(PIPE)) u_core (.clk(clk), .rst(rst), .valid_in(core_valid_in), .a(a_in), .b(b_in), .valid_out(core_valid), .c(core_c));
         end else if (CORE == 2) begin : g_lut
             mac_lut     #(.N(N), .K(K), .G(G), .PIPE(PIPE), .SIGNED(SIGNED)) u_core (.clk(clk), .rst(rst), .valid_in(core_valid_in), .a(a_in), .b(b_in), .valid_out(core_valid), .c(core_c));
         end else if (CORE == 3) begin : g_swapall

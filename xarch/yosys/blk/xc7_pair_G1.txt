@@ -1,0 +1,25 @@
+
+8. Printing statistics.
+
+=== mac_lut ===
+
+   Number of wires:                116
+   Number of wire bits:            921
+   Number of public wires:          88
+   Number of public wire bits:     844
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 91
+     BUFG                            1
+     CARRY4                          2
+     FDRE                           12
+     IBUF                           35
+     LUT2                            5
+     LUT3                            3
+     LUT4                            1
+     LUT6                           19
+     MUXF7                           4
+     MUXF8                           2
+     OBUF                            7
+

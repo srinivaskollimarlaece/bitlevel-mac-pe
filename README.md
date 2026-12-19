@@ -1,27 +1,27 @@
 # bitlevel-mac-pe
 
-Verilog sources, testbenches, reference model, Vivado scripts, result tables and figure scripts for the article
+Verilog sources, testbenches, reference and cost models, Vivado and Yosys scripts, raw results, result tables and figure scripts for the article
 
-> K. Srinivasa Rao, K. Sana, "A LUT-matched, pipelined bit-level multiply-accumulate processing
-> element for high-clock FPGA systolic arrays", submitted to *Microprocessors and Microsystems*, 2026.
+> K. Srinivasa Rao, K. Sana, "A LUT-Size-Aware Design Rule for Pipelined Bit-Level Multiply-Accumulate Units in FPGA Signal Processing", *Discover Electronics* (under revision), 2026.
 
-The repository contains everything needed to regenerate every table and figure of the article on an
-AMD Zynq UltraScale+ XCZU5EV (part `xczu5ev-sfvc784-1-e`) with Vivado 2023.2.
+The main device is an AMD Zynq UltraScale+ XCZU5EV (part `xczu5ev-sfvc784-1-e`) with Vivado 2023.2. The design rule is also checked with Yosys 0.33 on AMD 7-series, Intel Cyclone V, and Lattice ECP5.
 
-## Main result
+## Main results (revised manuscript, controlled comparison)
 
-| PE, 16 eight-bit values per vector | LUTs | Estimated Fmax (2.5 ns run) |
-|---|---|---|
-| Conventional, LUT multipliers | 1,463 | 196 MHz |
-| Bit-level, pure digital (base design) | 2,115 | 284 MHz |
-| **Proposed G3P (3-bit tables, pipelined)** | **1,842** | **433 MHz (400 MHz constraint met)** |
-| Proposed G3P, signed | 1,829 | 410 MHz (400 MHz constraint met) |
+All PEs: 16 eight-bit values per vector, one 2.5 ns constraint, three implementation strategies (mean shown), power at 150 MHz.
 
-With 16 values per PE, the G3P arrays from 3 × 3 to 6 × 6 are the only arrays tested that meet 250 MHz
-(about 269 MHz); the 6 × 6 array delivers 154.7 GMAC/s. The conventional PE remains smaller and more
-energy-efficient; see the article for the full comparison and its limits.
+| PE | Latency | LUTs (routed) | Est. Fmax | Meets 400 MHz | Dyn. power, random / signal |
+|---|---|---|---|---|---|
+| Conventional, LUT multipliers (Conv-LUT) | 2 | 1,488 | 194 MHz | 0/3 | 57 / 35 mW |
+| Conventional, LUT multipliers, pipelined (Conv-LUT-P) | 3 | 1,419 | 424 MHz | 3/3 | 55 / 34 mW |
+| Pure digital, pipelined (Base-PD-P) | 3 | 1,781 | 423 MHz | 3/3 | 66 / 39 mW |
+| Tables G = 3, unpipelined (G3) | 2 | 2,051 | 286 MHz | 0/3 | 85 / 46 mW |
+| **Tables G = 3, pipelined (G3P, proposed)** | 3 | **1,847** | **430 MHz** | **3/3** | **68 / 38 mW** |
 
-## Contents
+* The rule G = floor(k/2) gives the smallest table PE on every architecture tested (G = 3 on 6-input LUTs and Cyclone V ALMs, G = 2 on ECP5 4-input LUTs).
+* Under Vivado, a conventional LUT PE of the same pipeline depth reaches the same clock with 23 % fewer LUTs; under Yosys the LUT-matched pipelined table PE is the smallest pipelined design on all three architectures. See the article for the full comparison and its limits.
+
+## Contents (original release)
 
 | Folder | What it holds |
 |---|---|
@@ -35,6 +35,25 @@ energy-efficient; see the article for the full comparison and its limits.
 | `results/raw_vivado/` | Raw Vivado results of the other runs (see the README in that folder) |
 | `figures/` | Figures 1–9 and the graphical abstract (PDF), with the scripts and data that draw them |
 | `docs/RUN_GUIDE.txt` | Step-by-step guide for the scripts and the Vivado GUI |
+
+## What was added for the revision
+
+| Path | What it holds |
+|---|---|
+| `rtl/mac_conv.v`, `rtl/mac_pure.v`, `rtl/pe.v` | `PIPE` parameter for the conventional and pure digital cores (equal-depth baselines) |
+| `rtl/fir_top.v` | Complete 16-tap FIR filter: input register, delay line, run-time coefficient registers, selectable MAC core |
+| `tb/tb_pipe.v`, `tb/tb_fir_top.v` | Self-checking tests of the pipelined cores and of the FIR filter (bit-exact against `fir/y.hex`) |
+| `tb/tb_power_app.v`, `tb/tb_power_fir.v` | Switching-activity testbenches with the filter signal (application activity) |
+| `tb/tb_wave_g3p.v`, `scripts/wave_g3p.tcl` | Vivado waveform of the worked example (Fig. 4 of the revised article) |
+| `fir/gen_fir.py` | Filter coefficients, test signal and reference output |
+| `RUN_GUIDE.md` / `RUN_GUIDE.pdf` | Step-by-step guide to run the revision in Vivado and in Quartus |
+| `scripts/quartus_run.tcl`, `scripts/quartus_sta_detail.tcl`, `run_quartus.bat` | Intel Cyclone V (Quartus Prime Lite) placement and routing of the 12 PEs and 4 FIR filters, 3 seeds each, and of single count tables |
+| `scripts/run7.tcl`, `RUN7_INSTRUCTIONS.txt` | Controlled comparison: 12 PEs and 4 FIR filters, three strategies, timing, CLBs, power at 150 MHz, technology mapping, building blocks |
+| `results/raw_run7/` | Raw Vivado results of that run: CSV, timing/critical-path/utilization/power reports, table netlists and schematics (`c_map/`), building blocks (`d_parts/`) |
+| `xarch/yosys/` | Yosys scripts and raw `stat` results for 7-series, Cyclone V and ECP5 (complete PEs and single plane pairs) |
+| `model/cost_model.py` | LUT cost model of the count stage (Eq. 5 of the article, Table 3) |
+| `scripts/revision/make_tables.py` | Regenerates Tables 7, 8, 9, 13 and 16 from the raw results into `results/revision_tables/` |
+| `figures/revision/` | Revised and new figures and the script that draws Figs. 2, 8 and 12 (files named Fig2, Fig7, Fig11 in the script) |
 
 ## Main parameters
 

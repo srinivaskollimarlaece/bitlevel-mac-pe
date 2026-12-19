@@ -1,0 +1,17 @@
+Analysis & Synthesis Status : Successful - Sat Dec 19 18:28:55 2026
+Quartus Prime Version : 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+Revision Name : conv_dsp_s3
+Top-level Entity Name : pe_wrap
+Family : Cyclone V
+Logic utilization (in ALMs) : N/A
+Total registers : 824
+Total pins : 1
+Total virtual pins : 546
+Total block memory bits : 0
+Total DSP Blocks : 16
+Total HSSI RX PCSs : 0
+Total HSSI PMA RX Deserializers : 0
+Total HSSI TX PCSs : 0
+Total HSSI PMA TX Serializers : 0
+Total PLLs : 0
+Total DLLs : 0

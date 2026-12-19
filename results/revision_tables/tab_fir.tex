@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\caption{Complete 16-tap FIR filters (signed 8-bit samples and run-time programmable coefficients) implemented on the XCZU5EV at a 2.5 ns constraint}\label{tab:fir}
+\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+MAC core & LUTs, mean & FFs & DSP & CLBs & \multicolumn{2}{c}{Est. Fmax (MHz)} & Meets & Power & Energy \\
+\cmidrule(lr){6-7}
+ & (range) & & & & mean & range & 400 MHz & (mW) & (nJ/sample) \\
+\midrule
+Conv-DSP & 40 (40--40) & 138 & 23 & 31 & 300 & 300--301 & 0/3 & 20 & 0.133 \\
+Conv-LUT & 1,251 (1,246--1,256) & 558 & -- & 273 & 203 & 201--205 & 0/3 & 32 & 0.213 \\
+Conv-LUT-P & 1,249 (1,248--1,251) & 639 & -- & 286 & 423 & 422--425 & 3/3 & 33 & 0.220 \\
+G3P (proposed) & 1,841 (1,835--1,852) & 760 & -- & 316 & 411 & 401--426 & 3/3 & 43 & 0.287 \\
+\botrule
+\end{tabular}
+\footnotetext{Note: Each filter (fir\_top in the repository \cite{repo}) contains the input registers, the 16-sample delay line, 16 coefficient registers with a write port, and the MAC core, and delivers one output sample per clock cycle. Values as in Table~\ref{tab:abl}: three implementation strategies; FFs include the delay line and the coefficient registers. Power: dynamic power at 150 MHz with the switching activity of the filter signal of Section~\ref{sec:o5.4} (same tones and noise as in Fig.~\ref{fig:10}) and the low-pass coefficients loaded through the write port; energy per output sample at 150 million samples per second.}
+\end{table}

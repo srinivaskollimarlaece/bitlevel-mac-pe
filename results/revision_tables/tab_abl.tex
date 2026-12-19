@@ -1,0 +1,28 @@
+\begin{sidewaystable}
+\caption{Controlled comparison of PEs with 16 values of 8 bits on the XCZU5EV: every design implemented at the same 2.5 ns constraint with three implementation strategies}\label{tab:abl}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+PE & Lat. & \multicolumn{2}{c}{LUTs} & CLBs & FFs & Est. Fmax (MHz) & Meets & \multicolumn{2}{c}{Power (mW)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){9-10}
+ & & synth. & routed, mean (range) & & & mean (range) & 400 MHz & random & signal \\
+\midrule
+Conv-DSP & 2 & 211 & 211 + 16 DSP & 85 & 421 & 186 (183--191) & 0/3 & 44 & 30 \\
+Conv-DSP-P & 3 & 150 & 146 (145--146) + 18 DSP & 70 & 289 & 326 (326--326) & 0/3 & 40 & 27 \\
+\addlinespace[2pt]
+Conv-LUT & 2 & 1,556 & 1,488 (1,463--1,538) & 320 & 564 & 194 (192--196) & 0/3 & 57 & 35 \\
+Conv-LUT-P & 3 & 1,612 & 1,419 (1,410--1,437) & 327 & 637 & 424 (422--425) & 3/3 & 55 & 34 \\
+\addlinespace[2pt]
+Base-PD & 2 & 1,977 & 2,126 (2,115--2,145) & 346 & 406 & 282 (272--291) & 0/3 & 83 & 46 \\
+Base-PD-P & 3 & 1,799 & 1,781 (1,778--1,783) & 327 & 735 & 423 (416--437) & 3/3 & 66 & 39 \\
+\addlinespace[2pt]
+G2 & 2 & 2,681 & 2,938 (2,926--2,952) & 465 & 414 & 249 (233--260) & 0/3 & 99 & 58 \\
+G2P & 3 & 2,329 & 2,301 (2,287--2,329) & 425 & 735 & 432 (429--433) & 3/3 & 82 & 48 \\
+G3 & 2 & 1,974 & 2,051 (2,043--2,065) & 384 & 406 & 286 (279--292) & 0/3 & 85 & 46 \\
+G3P & 3 & 1,928 & 1,847 (1,842--1,857) & 351 & 735 & 430 (424--433) & 3/3 & 68 & 38 \\
+G4 (Base-AC) & 2 & 2,777 & 3,050 (3,021--3,065) & 479 & 416 & 257 (252--262) & 0/3 & 102 & 58 \\
+G4P & 3 & 2,696 & 2,196 (2,188--2,213) & 443 & 735 & 448 (444--449) & 3/3 & 79 & 44 \\
+\botrule
+\end{tabular}
+\footnotetext{Note: G3P: proposed PE. Lat.: core latency in clock cycles. Synth.: LUTs after synthesis; routed: LUTs after placement and routing, mean and range over the three strategies of Table~\ref{tab:4}. CLBs: occupied configurable logic blocks (8 LUTs and 16 flip-flops each), mean over the strategies. FFs: flip-flops of the PE after routing (strategy s1), the 260 wrapper registers excluded. Est. Fmax $=1/(2.5\,\mathrm{ns}-\mathrm{WNS})$; Meets 400 MHz: number of the three runs whose routed design met the 2.5 ns constraint. Power: dynamic power of the routed design (strategy s1) re-timed to 150 MHz, which every design meets, with switching activity simulated for 2,000 cycles of uniformly random operands (random) and of a sampled two-tone signal against fixed filter coefficients (signal); all design nets matched. Suffix -P: one pipeline register added; G4 is the Swap A\&C table design of Yang et al.~\cite{yang}.}
+\end{sidewaystable}

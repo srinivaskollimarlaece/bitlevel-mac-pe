@@ -1,0 +1,4 @@
+Count table G = 2: 4 address bits, 2 output bits
+cell  type  INIT  inputs -> output
+count[0]_INST_0  LUT4  16'h7888  I0=addr[2] I1=addr[0] I2=addr[3] I3=addr[1] -> O=count[0]
+count[1]_INST_0  LUT4  16'h8000  I0=addr[2] I1=addr[3] I2=addr[0] I3=addr[1] -> O=count[1]

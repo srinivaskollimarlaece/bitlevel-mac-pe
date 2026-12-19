@@ -1,0 +1,19 @@
+
+8. Printing statistics.
+
+=== mac_conv ===
+
+   Number of wires:               3280
+   Number of wire bits:           8661
+   Number of public wires:        3280
+   Number of public wire bits:    8661
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5329
+     CCU2C                         138
+     L6MUX21                       338
+     LUT4                         3731
+     PFUMX                         844
+     TRELLIS_FF                    278
+

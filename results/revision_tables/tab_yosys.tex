@@ -1,0 +1,24 @@
+\begin{table}[!htbp]
+\caption{LUT cost of the PEs with 16 values of 8 bits synthesized with Yosys 0.33 for three LUT architectures}\label{tab:yosys}
+\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+PE & AMD 7-series & \multicolumn{2}{c}{Intel Cyclone V} & Lattice ECP5 \\
+\cmidrule(lr){3-4}
+ & LUT6 & ALUTs & ALMs (est.) & LUT4 \\
+\midrule
+Conv-LUT & 2,443 & 2,412 & 1,409 & \textbf{3,717} \\
+Base-PD & 2,355 & 2,262 & 1,408 & 4,237 \\
+G2 & 2,862 & 2,588 & 1,467 & 4,057 \\
+G3 & \textbf{2,123} & \textbf{1,959} & \textbf{1,382} & 5,022 \\
+G4 & 3,461 & 2,772 & 1,734 & 6,359 \\
+\addlinespace[3pt]
+Conv-LUT-P & 2,240 & 2,206 & 1,402 & 4,616 \\
+Base-PD-P & 2,296 & 2,322 & \textbf{1,362} & 4,060 \\
+G2P & 2,743 & 2,770 & 1,426 & \textbf{3,416} \\
+G3P & \textbf{1,783} & \textbf{1,943} & \textbf{1,362} & 4,188 \\
+G4P & 2,935 & 2,706 & 1,650 & 4,900 \\
+\botrule
+\end{tabular}
+\footnotetext{Note: Synthesis only (synth\_xilinx -family xc7, synth\_intel\_alm -family cyclonev, synth\_ecp5), DSP, block-RAM, and LUT-RAM inference disabled, loop-coded RTL. Intel ALUTs are the LUT cells of all sizes; ALMs are estimated as one per 6-input ALUT, one per two smaller ALUTs, and one per two arithmetic cells, an upper bound for the pairing rules of the ALM. Carry cells (CARRY4, CCU2C) are not included. Bold: smallest design of each column among the unpipelined and among the pipelined PEs.}
+\end{table}

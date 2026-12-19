@@ -1,0 +1,4 @@
+G,address_bits,output_bits,ALUTs_synth,ALMs_synth,ALUTs_fit,ALMs_fit
+2,4,2,2,4,3,5
+3,6,2,2,6,3,7
+4,8,3,11,13,12,14

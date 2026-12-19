@@ -1,0 +1,1384 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
+| Date              : Fri Dec 18 22:49:46 2026
+| Host              : LAPTOP-I4PE0NMP running 64-bit major release  (build 9200)
+| Command           : report_timing_summary -max_paths 10 -file C:/Users/Legion/Downloads/Run7_package/results_run7/reports/pe_base_pure_synth_timing.rpt
+| Design            : pe_wrap
+| Device            : xczu5ev-sfvc784
+| Speed File        : -1  PRODUCTION 1.30 05-15-2022
+| Design State      : Synthesized
+| Temperature Grade : E
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (260)
+6. checking no_output_delay (286)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (260)
+--------------------------------
+ There are 260 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (286)
+---------------------------------
+ There are 286 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+     -1.383      -61.143                     72                  840        0.055        0.000                      0                  840        0.975        0.000                       0                   666  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock  Waveform(ns)         Period(ns)      Frequency(MHz)
+-----  ------------         ----------      --------------
+clk    {0.000 1.250}        2.500           400.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk                -1.383      -61.143                     72                  840        0.055        0.000                      0                  840        0.975        0.000                       0                   666  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk
+  To Clock:  clk
+
+Setup :           72  Failing Endpoints,  Worst Slack       -1.383ns,  Total Violation      -61.143ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.055ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        0.975ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -1.383ns  (required time - arrival time)
+  Source:                 b_r_reg[71]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/g_pure.u_core/s_r_reg[62]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        3.864ns  (logic 1.304ns (33.747%)  route 2.560ns (66.253%))
+  Logic Levels:           13  (LUT5=2 LUT6=11)
+  Clock Path Skew:        -0.011ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.024ns = ( 2.524 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.035ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.035     0.035    clk
+                         FDRE                                         r  b_r_reg[71]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.096     0.131 r  b_r_reg[71]/Q
+                         net (fo=17, unplaced)        0.222     0.353    u_pe/g_pure.u_core/Q[71]
+                         LUT6 (Prop_LUT6_I0_O)        0.178     0.531 r  u_pe/g_pure.u_core/s_r[63]_i_138/O
+                         net (fo=4, unplaced)         0.133     0.664    u_pe/g_pure.u_core/s_r[63]_i_138_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.178     0.842 r  u_pe/g_pure.u_core/s_r[63]_i_134/O
+                         net (fo=10, unplaced)        0.189     1.031    u_pe/g_pure.u_core/s_r[63]_i_134_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.064     1.095 r  u_pe/g_pure.u_core/s_r[63]_i_200/O
+                         net (fo=5, unplaced)         0.232     1.327    u_pe/g_pure.u_core/s_r[63]_i_200_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.039     1.366 r  u_pe/g_pure.u_core/s_r[63]_i_179/O
+                         net (fo=9, unplaced)         0.245     1.611    u_pe/g_pure.u_core/s_r[63]_i_179_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.039     1.650 r  u_pe/g_pure.u_core/s_r[63]_i_168/O
+                         net (fo=3, unplaced)         0.167     1.817    u_pe/g_pure.u_core/s_r[63]_i_168_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.115     1.932 r  u_pe/g_pure.u_core/s_r[63]_i_95/O
+                         net (fo=6, unplaced)         0.143     2.075    u_pe/g_pure.u_core/s_r[63]_i_95_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.178     2.253 r  u_pe/g_pure.u_core/s_r[63]_i_113/O
+                         net (fo=3, unplaced)         0.220     2.473    u_pe/g_pure.u_core/s_r[63]_i_113_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.039     2.512 r  u_pe/g_pure.u_core/s_r[63]_i_48/O
+                         net (fo=2, unplaced)         0.214     2.726    u_pe/g_pure.u_core/s_r[63]_i_48_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.039     2.765 r  u_pe/g_pure.u_core/s_r[63]_i_18/O
+                         net (fo=6, unplaced)         0.181     2.946    u_pe/g_pure.u_core/s_r[63]_i_18_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.100     3.046 r  u_pe/g_pure.u_core/s_r[63]_i_21/O
+                         net (fo=4, unplaced)         0.171     3.217    u_pe/g_pure.u_core/s_r[63]_i_21_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.100     3.317 f  u_pe/g_pure.u_core/s_r[61]_i_5/O
+                         net (fo=4, unplaced)         0.171     3.488    u_pe/g_pure.u_core/s_r[61]_i_5_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.100     3.588 r  u_pe/g_pure.u_core/s_r[63]_i_4/O
+                         net (fo=2, unplaced)         0.214     3.802    u_pe/g_pure.u_core/s_r[63]_i_4_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.039     3.841 r  u_pe/g_pure.u_core/s_r[62]_i_1/O
+                         net (fo=1, unplaced)         0.058     3.899    u_pe/g_pure.u_core/s_r11213_out[6]
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[62]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  
+                                                      0.000     2.500 r  clk (IN)
+                         net (fo=665, unset)          0.024     2.524    u_pe/g_pure.u_core/clk
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[62]/C
+                         clock pessimism              0.000     2.524    
+                         clock uncertainty           -0.035     2.489    
+                         FDRE (Setup_FDRE_C_D)        0.027     2.516    u_pe/g_pure.u_core/s_r_reg[62]
+  -------------------------------------------------------------------
+                         required time                          2.516    
+                         arrival time                          -3.899    
+  -------------------------------------------------------------------
+                         slack                                 -1.383    
+
+Slack (VIOLATED) :        -1.383ns  (required time - arrival time)
+  Source:                 b_r_reg[71]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/g_pure.u_core/s_r_reg[63]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        3.864ns  (logic 1.304ns (33.747%)  route 2.560ns (66.253%))
+  Logic Levels:           13  (LUT5=2 LUT6=11)
+  Clock Path Skew:        -0.011ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.024ns = ( 2.524 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.035ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.035     0.035    clk
+                         FDRE                                         r  b_r_reg[71]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.096     0.131 r  b_r_reg[71]/Q
+                         net (fo=17, unplaced)        0.222     0.353    u_pe/g_pure.u_core/Q[71]
+                         LUT6 (Prop_LUT6_I0_O)        0.178     0.531 r  u_pe/g_pure.u_core/s_r[63]_i_138/O
+                         net (fo=4, unplaced)         0.133     0.664    u_pe/g_pure.u_core/s_r[63]_i_138_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.178     0.842 r  u_pe/g_pure.u_core/s_r[63]_i_134/O
+                         net (fo=10, unplaced)        0.189     1.031    u_pe/g_pure.u_core/s_r[63]_i_134_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.064     1.095 r  u_pe/g_pure.u_core/s_r[63]_i_200/O
+                         net (fo=5, unplaced)         0.232     1.327    u_pe/g_pure.u_core/s_r[63]_i_200_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.039     1.366 r  u_pe/g_pure.u_core/s_r[63]_i_179/O
+                         net (fo=9, unplaced)         0.245     1.611    u_pe/g_pure.u_core/s_r[63]_i_179_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.039     1.650 r  u_pe/g_pure.u_core/s_r[63]_i_168/O
+                         net (fo=3, unplaced)         0.167     1.817    u_pe/g_pure.u_core/s_r[63]_i_168_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.115     1.932 r  u_pe/g_pure.u_core/s_r[63]_i_95/O
+                         net (fo=6, unplaced)         0.143     2.075    u_pe/g_pure.u_core/s_r[63]_i_95_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.178     2.253 r  u_pe/g_pure.u_core/s_r[63]_i_113/O
+                         net (fo=3, unplaced)         0.220     2.473    u_pe/g_pure.u_core/s_r[63]_i_113_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.039     2.512 r  u_pe/g_pure.u_core/s_r[63]_i_48/O
+                         net (fo=2, unplaced)         0.214     2.726    u_pe/g_pure.u_core/s_r[63]_i_48_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.039     2.765 r  u_pe/g_pure.u_core/s_r[63]_i_18/O
+                         net (fo=6, unplaced)         0.181     2.946    u_pe/g_pure.u_core/s_r[63]_i_18_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.100     3.046 r  u_pe/g_pure.u_core/s_r[63]_i_21/O
+                         net (fo=4, unplaced)         0.171     3.217    u_pe/g_pure.u_core/s_r[63]_i_21_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.100     3.317 r  u_pe/g_pure.u_core/s_r[61]_i_5/O
+                         net (fo=4, unplaced)         0.171     3.488    u_pe/g_pure.u_core/s_r[61]_i_5_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.100     3.588 f  u_pe/g_pure.u_core/s_r[63]_i_4/O
+                         net (fo=2, unplaced)         0.214     3.802    u_pe/g_pure.u_core/s_r[63]_i_4_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.039     3.841 r  u_pe/g_pure.u_core/s_r[63]_i_1/O
+                         net (fo=1, unplaced)         0.058     3.899    u_pe/g_pure.u_core/s_r11213_out[7]
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[63]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  
+                                                      0.000     2.500 r  clk (IN)
+                         net (fo=665, unset)          0.024     2.524    u_pe/g_pure.u_core/clk
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[63]/C
+                         clock pessimism              0.000     2.524    
+                         clock uncertainty           -0.035     2.489    
+                         FDRE (Setup_FDRE_C_D)        0.027     2.516    u_pe/g_pure.u_core/s_r_reg[63]
+  -------------------------------------------------------------------
+                         required time                          2.516    
+                         arrival time                          -3.899    
+  -------------------------------------------------------------------
+                         slack                                 -1.383    
+
+Slack (VIOLATED) :        -1.379ns  (required time - arrival time)
+  Source:                 b_r_reg[71]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/g_pure.u_core/s_r_reg[61]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        3.860ns  (logic 1.309ns (33.912%)  route 2.551ns (66.088%))
+  Logic Levels:           13  (LUT3=1 LUT4=1 LUT6=11)
+  Clock Path Skew:        -0.011ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.024ns = ( 2.524 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.035ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.035     0.035    clk
+                         FDRE                                         r  b_r_reg[71]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.096     0.131 r  b_r_reg[71]/Q
+                         net (fo=17, unplaced)        0.222     0.353    u_pe/g_pure.u_core/Q[71]
+                         LUT6 (Prop_LUT6_I0_O)        0.178     0.531 r  u_pe/g_pure.u_core/s_r[63]_i_138/O
+                         net (fo=4, unplaced)         0.133     0.664    u_pe/g_pure.u_core/s_r[63]_i_138_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.178     0.842 r  u_pe/g_pure.u_core/s_r[63]_i_134/O
+                         net (fo=10, unplaced)        0.247     1.089    u_pe/g_pure.u_core/s_r[63]_i_134_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.039     1.128 r  u_pe/g_pure.u_core/s_r[63]_i_67/O
+                         net (fo=4, unplaced)         0.173     1.301    u_pe/g_pure.u_core/s_r[63]_i_67_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.115     1.416 r  u_pe/g_pure.u_core/s_r[63]_i_127/O
+                         net (fo=1, unplaced)         0.214     1.630    u_pe/g_pure.u_core/s_r[63]_i_127_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.039     1.669 r  u_pe/g_pure.u_core/s_r[63]_i_63/O
+                         net (fo=6, unplaced)         0.181     1.850    u_pe/g_pure.u_core/s_r[63]_i_63_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.100     1.950 r  u_pe/g_pure.u_core/s_r[63]_i_93/O
+                         net (fo=2, unplaced)         0.121     2.071    u_pe/g_pure.u_core/s_r[63]_i_93_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.178     2.249 r  u_pe/g_pure.u_core/s_r[63]_i_33/O
+                         net (fo=3, unplaced)         0.167     2.416    u_pe/g_pure.u_core/s_r[63]_i_33_n_0
+                         LUT4 (Prop_LUT4_I0_O)        0.115     2.531 f  u_pe/g_pure.u_core/s_r[63]_i_39/O
+                         net (fo=4, unplaced)         0.173     2.704    u_pe/g_pure.u_core/s_r[63]_i_39_n_0
+                         LUT6 (Prop_LUT6_I2_O)        0.115     2.819 r  u_pe/g_pure.u_core/s_r[63]_i_51/O
+                         net (fo=1, unplaced)         0.214     3.033    u_pe/g_pure.u_core/s_r[63]_i_51_n_0
+                         LUT3 (Prop_LUT3_I2_O)        0.039     3.072 r  u_pe/g_pure.u_core/s_r[63]_i_17/O
+                         net (fo=1, unplaced)         0.214     3.286    u_pe/g_pure.u_core/s_r[63]_i_17_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.039     3.325 r  u_pe/g_pure.u_core/s_r[63]_i_3/O
+                         net (fo=3, unplaced)         0.220     3.545    u_pe/g_pure.u_core/s_r[63]_i_3_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.039     3.584 r  u_pe/g_pure.u_core/s_r[61]_i_7/O
+                         net (fo=1, unplaced)         0.214     3.798    u_pe/g_pure.u_core/s_r[61]_i_7_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.039     3.837 r  u_pe/g_pure.u_core/s_r[61]_i_1/O
+                         net (fo=1, unplaced)         0.058     3.895    u_pe/g_pure.u_core/s_r11213_out[5]
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[61]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  
+                                                      0.000     2.500 r  clk (IN)
+                         net (fo=665, unset)          0.024     2.524    u_pe/g_pure.u_core/clk
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[61]/C
+                         clock pessimism              0.000     2.524    
+                         clock uncertainty           -0.035     2.489    
+                         FDRE (Setup_FDRE_C_D)        0.027     2.516    u_pe/g_pure.u_core/s_r_reg[61]
+  -------------------------------------------------------------------
+                         required time                          2.516    
+                         arrival time                          -3.895    
+  -------------------------------------------------------------------
+                         slack                                 -1.379    
+
+Slack (VIOLATED) :        -1.366ns  (required time - arrival time)
+  Source:                 b_r_reg[21]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/g_pure.u_core/s_r_reg[45]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        3.847ns  (logic 1.155ns (30.023%)  route 2.692ns (69.977%))
+  Logic Levels:           13  (LUT3=3 LUT5=2 LUT6=8)
+  Clock Path Skew:        -0.011ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.024ns = ( 2.524 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.035ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.035     0.035    clk
+                         FDRE                                         r  b_r_reg[21]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.096     0.131 r  b_r_reg[21]/Q
+                         net (fo=17, unplaced)        0.222     0.353    u_pe/g_pure.u_core/Q[21]
+                         LUT6 (Prop_LUT6_I0_O)        0.178     0.531 r  u_pe/g_pure.u_core/s_r[46]_i_121/O
+                         net (fo=2, unplaced)         0.159     0.690    u_pe/g_pure.u_core/s_r[46]_i_121_n_0
+                         LUT3 (Prop_LUT3_I0_O)        0.100     0.790 r  u_pe/g_pure.u_core/s_r[46]_i_100/O
+                         net (fo=5, unplaced)         0.232     1.022    u_pe/g_pure.u_core/s_r[46]_i_100_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.039     1.061 r  u_pe/g_pure.u_core/s_r[46]_i_115/O
+                         net (fo=4, unplaced)         0.226     1.287    u_pe/g_pure.u_core/s_r[46]_i_115_n_0
+                         LUT3 (Prop_LUT3_I2_O)        0.039     1.326 r  u_pe/g_pure.u_core/s_r[46]_i_95/O
+                         net (fo=5, unplaced)         0.232     1.558    u_pe/g_pure.u_core/s_r[46]_i_95_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.039     1.597 r  u_pe/g_pure.u_core/s_r[46]_i_50/O
+                         net (fo=8, unplaced)         0.242     1.839    u_pe/g_pure.u_core/s_r[46]_i_50_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.039     1.878 r  u_pe/g_pure.u_core/s_r[41]_i_22/O
+                         net (fo=1, unplaced)         0.214     2.092    u_pe/g_pure.u_core/s_r[41]_i_22_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.039     2.131 f  u_pe/g_pure.u_core/s_r[41]_i_19/O
+                         net (fo=5, unplaced)         0.232     2.363    u_pe/g_pure.u_core/s_r[41]_i_19_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.039     2.402 r  u_pe/g_pure.u_core/s_r[46]_i_37/O
+                         net (fo=4, unplaced)         0.173     2.575    u_pe/g_pure.u_core/s_r[46]_i_37_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.115     2.690 r  u_pe/g_pure.u_core/s_r[46]_i_10/O
+                         net (fo=6, unplaced)         0.183     2.873    u_pe/g_pure.u_core/s_r[46]_i_10_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.115     2.988 r  u_pe/g_pure.u_core/s_r[44]_i_4/O
+                         net (fo=7, unplaced)         0.184     3.172    u_pe/g_pure.u_core/s_r[44]_i_4_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.100     3.272 f  u_pe/g_pure.u_core/s_r[45]_i_6/O
+                         net (fo=1, unplaced)         0.121     3.393    u_pe/g_pure.u_core/s_r[45]_i_6_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.178     3.571 r  u_pe/g_pure.u_core/s_r[45]_i_4/O
+                         net (fo=1, unplaced)         0.214     3.785    u_pe/g_pure.u_core/s_r[45]_i_4_n_0
+                         LUT3 (Prop_LUT3_I2_O)        0.039     3.824 r  u_pe/g_pure.u_core/s_r[45]_i_1/O
+                         net (fo=1, unplaced)         0.058     3.882    u_pe/g_pure.u_core/s_r36845_out[5]
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[45]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  
+                                                      0.000     2.500 r  clk (IN)
+                         net (fo=665, unset)          0.024     2.524    u_pe/g_pure.u_core/clk
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[45]/C
+                         clock pessimism              0.000     2.524    
+                         clock uncertainty           -0.035     2.489    
+                         FDRE (Setup_FDRE_C_D)        0.027     2.516    u_pe/g_pure.u_core/s_r_reg[45]
+  -------------------------------------------------------------------
+                         required time                          2.516    
+                         arrival time                          -3.882    
+  -------------------------------------------------------------------
+                         slack                                 -1.366    
+
+Slack (VIOLATED) :        -1.347ns  (required time - arrival time)
+  Source:                 a_r_reg[17]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/g_pure.u_core/s_r_reg[68]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        3.828ns  (logic 1.250ns (32.654%)  route 2.578ns (67.346%))
+  Logic Levels:           13  (LUT3=1 LUT4=1 LUT5=4 LUT6=7)
+  Clock Path Skew:        -0.011ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.024ns = ( 2.524 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.035ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.035     0.035    clk
+                         FDRE                                         r  a_r_reg[17]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.096     0.131 r  a_r_reg[17]/Q
+                         net (fo=17, unplaced)        0.222     0.353    u_pe/g_pure.u_core/s_r_reg[80]_0[17]
+                         LUT6 (Prop_LUT6_I0_O)        0.178     0.531 r  u_pe/g_pure.u_core/s_r[70]_i_167/O
+                         net (fo=2, unplaced)         0.159     0.690    u_pe/g_pure.u_core/s_r[70]_i_167_n_0
+                         LUT3 (Prop_LUT3_I0_O)        0.100     0.790 r  u_pe/g_pure.u_core/s_r[70]_i_153/O
+                         net (fo=7, unplaced)         0.239     1.029    u_pe/g_pure.u_core/s_r[70]_i_153_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.039     1.068 r  u_pe/g_pure.u_core/s_r[70]_i_118/O
+                         net (fo=7, unplaced)         0.239     1.307    u_pe/g_pure.u_core/s_r[70]_i_118_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.039     1.346 r  u_pe/g_pure.u_core/s_r[70]_i_110/O
+                         net (fo=5, unplaced)         0.232     1.578    u_pe/g_pure.u_core/s_r[70]_i_110_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.039     1.617 r  u_pe/g_pure.u_core/s_r[70]_i_114/O
+                         net (fo=10, unplaced)        0.247     1.864    u_pe/g_pure.u_core/s_r[70]_i_114_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.039     1.903 r  u_pe/g_pure.u_core/s_r[70]_i_54/O
+                         net (fo=2, unplaced)         0.161     2.064    u_pe/g_pure.u_core/s_r[70]_i_54_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.115     2.179 r  u_pe/g_pure.u_core/s_r[70]_i_138/O
+                         net (fo=3, unplaced)         0.165     2.344    u_pe/g_pure.u_core/s_r[70]_i_138_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.100     2.444 r  u_pe/g_pure.u_core/s_r[70]_i_91/O
+                         net (fo=3, unplaced)         0.220     2.664    u_pe/g_pure.u_core/s_r[70]_i_91_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.039     2.703 r  u_pe/g_pure.u_core/s_r[66]_i_11/O
+                         net (fo=4, unplaced)         0.171     2.874    u_pe/g_pure.u_core/s_r[66]_i_11_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.100     2.974 r  u_pe/g_pure.u_core/s_r[70]_i_11/O
+                         net (fo=4, unplaced)         0.133     3.107    u_pe/g_pure.u_core/s_r[70]_i_11_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.178     3.285 r  u_pe/g_pure.u_core/s_r[67]_i_7/O
+                         net (fo=2, unplaced)         0.112     3.397    u_pe/g_pure.u_core/s_r[67]_i_7_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.149     3.546 r  u_pe/g_pure.u_core/s_r[70]_i_6/O
+                         net (fo=3, unplaced)         0.220     3.766    u_pe/g_pure.u_core/s_r[70]_i_6_n_0
+                         LUT5 (Prop_LUT5_I4_O)        0.039     3.805 r  u_pe/g_pure.u_core/s_r[68]_i_1/O
+                         net (fo=1, unplaced)         0.058     3.863    u_pe/g_pure.u_core/s_r9611_out[4]
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[68]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  
+                                                      0.000     2.500 r  clk (IN)
+                         net (fo=665, unset)          0.024     2.524    u_pe/g_pure.u_core/clk
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[68]/C
+                         clock pessimism              0.000     2.524    
+                         clock uncertainty           -0.035     2.489    
+                         FDRE (Setup_FDRE_C_D)        0.027     2.516    u_pe/g_pure.u_core/s_r_reg[68]
+  -------------------------------------------------------------------
+                         required time                          2.516    
+                         arrival time                          -3.863    
+  -------------------------------------------------------------------
+                         slack                                 -1.347    
+
+Slack (VIOLATED) :        -1.347ns  (required time - arrival time)
+  Source:                 a_r_reg[17]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/g_pure.u_core/s_r_reg[69]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        3.828ns  (logic 1.250ns (32.654%)  route 2.578ns (67.346%))
+  Logic Levels:           13  (LUT3=1 LUT4=1 LUT5=3 LUT6=8)
+  Clock Path Skew:        -0.011ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.024ns = ( 2.524 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.035ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.035     0.035    clk
+                         FDRE                                         r  a_r_reg[17]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.096     0.131 r  a_r_reg[17]/Q
+                         net (fo=17, unplaced)        0.222     0.353    u_pe/g_pure.u_core/s_r_reg[80]_0[17]
+                         LUT6 (Prop_LUT6_I0_O)        0.178     0.531 r  u_pe/g_pure.u_core/s_r[70]_i_167/O
+                         net (fo=2, unplaced)         0.159     0.690    u_pe/g_pure.u_core/s_r[70]_i_167_n_0
+                         LUT3 (Prop_LUT3_I0_O)        0.100     0.790 r  u_pe/g_pure.u_core/s_r[70]_i_153/O
+                         net (fo=7, unplaced)         0.239     1.029    u_pe/g_pure.u_core/s_r[70]_i_153_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.039     1.068 r  u_pe/g_pure.u_core/s_r[70]_i_118/O
+                         net (fo=7, unplaced)         0.239     1.307    u_pe/g_pure.u_core/s_r[70]_i_118_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.039     1.346 r  u_pe/g_pure.u_core/s_r[70]_i_110/O
+                         net (fo=5, unplaced)         0.232     1.578    u_pe/g_pure.u_core/s_r[70]_i_110_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.039     1.617 r  u_pe/g_pure.u_core/s_r[70]_i_114/O
+                         net (fo=10, unplaced)        0.247     1.864    u_pe/g_pure.u_core/s_r[70]_i_114_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.039     1.903 r  u_pe/g_pure.u_core/s_r[70]_i_54/O
+                         net (fo=2, unplaced)         0.161     2.064    u_pe/g_pure.u_core/s_r[70]_i_54_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.115     2.179 r  u_pe/g_pure.u_core/s_r[70]_i_138/O
+                         net (fo=3, unplaced)         0.165     2.344    u_pe/g_pure.u_core/s_r[70]_i_138_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.100     2.444 r  u_pe/g_pure.u_core/s_r[70]_i_91/O
+                         net (fo=3, unplaced)         0.220     2.664    u_pe/g_pure.u_core/s_r[70]_i_91_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.039     2.703 r  u_pe/g_pure.u_core/s_r[66]_i_11/O
+                         net (fo=4, unplaced)         0.171     2.874    u_pe/g_pure.u_core/s_r[66]_i_11_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.100     2.974 r  u_pe/g_pure.u_core/s_r[70]_i_11/O
+                         net (fo=4, unplaced)         0.133     3.107    u_pe/g_pure.u_core/s_r[70]_i_11_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.178     3.285 r  u_pe/g_pure.u_core/s_r[67]_i_7/O
+                         net (fo=2, unplaced)         0.112     3.397    u_pe/g_pure.u_core/s_r[67]_i_7_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.149     3.546 r  u_pe/g_pure.u_core/s_r[70]_i_6/O
+                         net (fo=3, unplaced)         0.220     3.766    u_pe/g_pure.u_core/s_r[70]_i_6_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.039     3.805 r  u_pe/g_pure.u_core/s_r[69]_i_1/O
+                         net (fo=1, unplaced)         0.058     3.863    u_pe/g_pure.u_core/s_r9611_out[5]
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[69]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  
+                                                      0.000     2.500 r  clk (IN)
+                         net (fo=665, unset)          0.024     2.524    u_pe/g_pure.u_core/clk
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[69]/C
+                         clock pessimism              0.000     2.524    
+                         clock uncertainty           -0.035     2.489    
+                         FDRE (Setup_FDRE_C_D)        0.027     2.516    u_pe/g_pure.u_core/s_r_reg[69]
+  -------------------------------------------------------------------
+                         required time                          2.516    
+                         arrival time                          -3.863    
+  -------------------------------------------------------------------
+                         slack                                 -1.347    
+
+Slack (VIOLATED) :        -1.347ns  (required time - arrival time)
+  Source:                 a_r_reg[17]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/g_pure.u_core/s_r_reg[70]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        3.828ns  (logic 1.250ns (32.654%)  route 2.578ns (67.346%))
+  Logic Levels:           13  (LUT3=1 LUT4=1 LUT5=3 LUT6=8)
+  Clock Path Skew:        -0.011ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.024ns = ( 2.524 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.035ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.035     0.035    clk
+                         FDRE                                         r  a_r_reg[17]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.096     0.131 r  a_r_reg[17]/Q
+                         net (fo=17, unplaced)        0.222     0.353    u_pe/g_pure.u_core/s_r_reg[80]_0[17]
+                         LUT6 (Prop_LUT6_I0_O)        0.178     0.531 r  u_pe/g_pure.u_core/s_r[70]_i_167/O
+                         net (fo=2, unplaced)         0.159     0.690    u_pe/g_pure.u_core/s_r[70]_i_167_n_0
+                         LUT3 (Prop_LUT3_I0_O)        0.100     0.790 r  u_pe/g_pure.u_core/s_r[70]_i_153/O
+                         net (fo=7, unplaced)         0.239     1.029    u_pe/g_pure.u_core/s_r[70]_i_153_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.039     1.068 r  u_pe/g_pure.u_core/s_r[70]_i_118/O
+                         net (fo=7, unplaced)         0.239     1.307    u_pe/g_pure.u_core/s_r[70]_i_118_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.039     1.346 r  u_pe/g_pure.u_core/s_r[70]_i_110/O
+                         net (fo=5, unplaced)         0.232     1.578    u_pe/g_pure.u_core/s_r[70]_i_110_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.039     1.617 r  u_pe/g_pure.u_core/s_r[70]_i_114/O
+                         net (fo=10, unplaced)        0.247     1.864    u_pe/g_pure.u_core/s_r[70]_i_114_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.039     1.903 r  u_pe/g_pure.u_core/s_r[70]_i_54/O
+                         net (fo=2, unplaced)         0.161     2.064    u_pe/g_pure.u_core/s_r[70]_i_54_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.115     2.179 r  u_pe/g_pure.u_core/s_r[70]_i_138/O
+                         net (fo=3, unplaced)         0.165     2.344    u_pe/g_pure.u_core/s_r[70]_i_138_n_0
+                         LUT6 (Prop_LUT6_I3_O)        0.100     2.444 r  u_pe/g_pure.u_core/s_r[70]_i_91/O
+                         net (fo=3, unplaced)         0.220     2.664    u_pe/g_pure.u_core/s_r[70]_i_91_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.039     2.703 r  u_pe/g_pure.u_core/s_r[66]_i_11/O
+                         net (fo=4, unplaced)         0.171     2.874    u_pe/g_pure.u_core/s_r[66]_i_11_n_0
+                         LUT5 (Prop_LUT5_I2_O)        0.100     2.974 r  u_pe/g_pure.u_core/s_r[70]_i_11/O
+                         net (fo=4, unplaced)         0.133     3.107    u_pe/g_pure.u_core/s_r[70]_i_11_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.178     3.285 f  u_pe/g_pure.u_core/s_r[67]_i_7/O
+                         net (fo=2, unplaced)         0.112     3.397    u_pe/g_pure.u_core/s_r[67]_i_7_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.149     3.546 f  u_pe/g_pure.u_core/s_r[70]_i_6/O
+                         net (fo=3, unplaced)         0.220     3.766    u_pe/g_pure.u_core/s_r[70]_i_6_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.039     3.805 r  u_pe/g_pure.u_core/s_r[70]_i_1/O
+                         net (fo=1, unplaced)         0.058     3.863    u_pe/g_pure.u_core/s_r9611_out[6]
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[70]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  
+                                                      0.000     2.500 r  clk (IN)
+                         net (fo=665, unset)          0.024     2.524    u_pe/g_pure.u_core/clk
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[70]/C
+                         clock pessimism              0.000     2.524    
+                         clock uncertainty           -0.035     2.489    
+                         FDRE (Setup_FDRE_C_D)        0.027     2.516    u_pe/g_pure.u_core/s_r_reg[70]
+  -------------------------------------------------------------------
+                         required time                          2.516    
+                         arrival time                          -3.863    
+  -------------------------------------------------------------------
+                         slack                                 -1.347    
+
+Slack (VIOLATED) :        -1.333ns  (required time - arrival time)
+  Source:                 b_r_reg[22]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/g_pure.u_core/s_r_reg[52]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        3.814ns  (logic 1.092ns (28.631%)  route 2.722ns (71.369%))
+  Logic Levels:           13  (LUT3=1 LUT4=1 LUT5=3 LUT6=8)
+  Clock Path Skew:        -0.011ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.024ns = ( 2.524 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.035ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.035     0.035    clk
+                         FDRE                                         r  b_r_reg[22]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.096     0.131 r  b_r_reg[22]/Q
+                         net (fo=17, unplaced)        0.222     0.353    u_pe/g_pure.u_core/Q[22]
+                         LUT6 (Prop_LUT6_I0_O)        0.178     0.531 r  u_pe/g_pure.u_core/s_r[54]_i_164/O
+                         net (fo=2, unplaced)         0.159     0.690    u_pe/g_pure.u_core/s_r[54]_i_164_n_0
+                         LUT3 (Prop_LUT3_I0_O)        0.100     0.790 r  u_pe/g_pure.u_core/s_r[54]_i_119/O
+                         net (fo=7, unplaced)         0.239     1.029    u_pe/g_pure.u_core/s_r[54]_i_119_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.039     1.068 r  u_pe/g_pure.u_core/s_r[54]_i_115/O
+                         net (fo=9, unplaced)         0.245     1.313    u_pe/g_pure.u_core/s_r[54]_i_115_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.039     1.352 r  u_pe/g_pure.u_core/s_r[54]_i_94/O
+                         net (fo=5, unplaced)         0.232     1.584    u_pe/g_pure.u_core/s_r[54]_i_94_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.039     1.623 r  u_pe/g_pure.u_core/s_r[48]_i_17/O
+                         net (fo=10, unplaced)        0.247     1.870    u_pe/g_pure.u_core/s_r[48]_i_17_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.039     1.909 r  u_pe/g_pure.u_core/s_r[54]_i_137/O
+                         net (fo=2, unplaced)         0.161     2.070    u_pe/g_pure.u_core/s_r[54]_i_137_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.115     2.185 r  u_pe/g_pure.u_core/s_r[49]_i_21/O
+                         net (fo=4, unplaced)         0.173     2.358    u_pe/g_pure.u_core/s_r[49]_i_21_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.115     2.473 r  u_pe/g_pure.u_core/s_r[54]_i_31/O
+                         net (fo=3, unplaced)         0.220     2.693    u_pe/g_pure.u_core/s_r[54]_i_31_n_0
+                         LUT5 (Prop_LUT5_I3_O)        0.039     2.732 r  u_pe/g_pure.u_core/s_r[51]_i_15/O
+                         net (fo=2, unplaced)         0.161     2.893    u_pe/g_pure.u_core/s_r[51]_i_15_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.115     3.008 r  u_pe/g_pure.u_core/s_r[51]_i_5/O
+                         net (fo=4, unplaced)         0.171     3.179    u_pe/g_pure.u_core/s_r[51]_i_5_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.100     3.279 r  u_pe/g_pure.u_core/s_r[51]_i_6/O
+                         net (fo=2, unplaced)         0.214     3.493    u_pe/g_pure.u_core/s_r[51]_i_6_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.039     3.532 r  u_pe/g_pure.u_core/s_r[54]_i_2/O
+                         net (fo=3, unplaced)         0.220     3.752    u_pe/g_pure.u_core/s_r[54]_i_2_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.039     3.791 r  u_pe/g_pure.u_core/s_r[52]_i_1/O
+                         net (fo=1, unplaced)         0.058     3.849    u_pe/g_pure.u_core/s_r24029_out[4]
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[52]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  
+                                                      0.000     2.500 r  clk (IN)
+                         net (fo=665, unset)          0.024     2.524    u_pe/g_pure.u_core/clk
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[52]/C
+                         clock pessimism              0.000     2.524    
+                         clock uncertainty           -0.035     2.489    
+                         FDRE (Setup_FDRE_C_D)        0.027     2.516    u_pe/g_pure.u_core/s_r_reg[52]
+  -------------------------------------------------------------------
+                         required time                          2.516    
+                         arrival time                          -3.849    
+  -------------------------------------------------------------------
+                         slack                                 -1.333    
+
+Slack (VIOLATED) :        -1.333ns  (required time - arrival time)
+  Source:                 b_r_reg[22]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/g_pure.u_core/s_r_reg[53]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        3.814ns  (logic 1.092ns (28.631%)  route 2.722ns (71.369%))
+  Logic Levels:           13  (LUT3=1 LUT5=4 LUT6=8)
+  Clock Path Skew:        -0.011ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.024ns = ( 2.524 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.035ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.035     0.035    clk
+                         FDRE                                         r  b_r_reg[22]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.096     0.131 r  b_r_reg[22]/Q
+                         net (fo=17, unplaced)        0.222     0.353    u_pe/g_pure.u_core/Q[22]
+                         LUT6 (Prop_LUT6_I0_O)        0.178     0.531 r  u_pe/g_pure.u_core/s_r[54]_i_164/O
+                         net (fo=2, unplaced)         0.159     0.690    u_pe/g_pure.u_core/s_r[54]_i_164_n_0
+                         LUT3 (Prop_LUT3_I0_O)        0.100     0.790 r  u_pe/g_pure.u_core/s_r[54]_i_119/O
+                         net (fo=7, unplaced)         0.239     1.029    u_pe/g_pure.u_core/s_r[54]_i_119_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.039     1.068 r  u_pe/g_pure.u_core/s_r[54]_i_115/O
+                         net (fo=9, unplaced)         0.245     1.313    u_pe/g_pure.u_core/s_r[54]_i_115_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.039     1.352 r  u_pe/g_pure.u_core/s_r[54]_i_94/O
+                         net (fo=5, unplaced)         0.232     1.584    u_pe/g_pure.u_core/s_r[54]_i_94_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.039     1.623 r  u_pe/g_pure.u_core/s_r[48]_i_17/O
+                         net (fo=10, unplaced)        0.247     1.870    u_pe/g_pure.u_core/s_r[48]_i_17_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.039     1.909 r  u_pe/g_pure.u_core/s_r[54]_i_137/O
+                         net (fo=2, unplaced)         0.161     2.070    u_pe/g_pure.u_core/s_r[54]_i_137_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.115     2.185 r  u_pe/g_pure.u_core/s_r[49]_i_21/O
+                         net (fo=4, unplaced)         0.173     2.358    u_pe/g_pure.u_core/s_r[49]_i_21_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.115     2.473 r  u_pe/g_pure.u_core/s_r[54]_i_31/O
+                         net (fo=3, unplaced)         0.220     2.693    u_pe/g_pure.u_core/s_r[54]_i_31_n_0
+                         LUT5 (Prop_LUT5_I3_O)        0.039     2.732 r  u_pe/g_pure.u_core/s_r[51]_i_15/O
+                         net (fo=2, unplaced)         0.161     2.893    u_pe/g_pure.u_core/s_r[51]_i_15_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.115     3.008 r  u_pe/g_pure.u_core/s_r[51]_i_5/O
+                         net (fo=4, unplaced)         0.171     3.179    u_pe/g_pure.u_core/s_r[51]_i_5_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.100     3.279 r  u_pe/g_pure.u_core/s_r[51]_i_6/O
+                         net (fo=2, unplaced)         0.214     3.493    u_pe/g_pure.u_core/s_r[51]_i_6_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.039     3.532 r  u_pe/g_pure.u_core/s_r[54]_i_2/O
+                         net (fo=3, unplaced)         0.220     3.752    u_pe/g_pure.u_core/s_r[54]_i_2_n_0
+                         LUT5 (Prop_LUT5_I4_O)        0.039     3.791 r  u_pe/g_pure.u_core/s_r[53]_i_1/O
+                         net (fo=1, unplaced)         0.058     3.849    u_pe/g_pure.u_core/s_r24029_out[5]
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[53]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  
+                                                      0.000     2.500 r  clk (IN)
+                         net (fo=665, unset)          0.024     2.524    u_pe/g_pure.u_core/clk
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[53]/C
+                         clock pessimism              0.000     2.524    
+                         clock uncertainty           -0.035     2.489    
+                         FDRE (Setup_FDRE_C_D)        0.027     2.516    u_pe/g_pure.u_core/s_r_reg[53]
+  -------------------------------------------------------------------
+                         required time                          2.516    
+                         arrival time                          -3.849    
+  -------------------------------------------------------------------
+                         slack                                 -1.333    
+
+Slack (VIOLATED) :        -1.333ns  (required time - arrival time)
+  Source:                 b_r_reg[22]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/g_pure.u_core/s_r_reg[54]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        3.814ns  (logic 1.092ns (28.631%)  route 2.722ns (71.369%))
+  Logic Levels:           13  (LUT3=1 LUT5=3 LUT6=9)
+  Clock Path Skew:        -0.011ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.024ns = ( 2.524 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.035ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.035     0.035    clk
+                         FDRE                                         r  b_r_reg[22]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.096     0.131 r  b_r_reg[22]/Q
+                         net (fo=17, unplaced)        0.222     0.353    u_pe/g_pure.u_core/Q[22]
+                         LUT6 (Prop_LUT6_I0_O)        0.178     0.531 r  u_pe/g_pure.u_core/s_r[54]_i_164/O
+                         net (fo=2, unplaced)         0.159     0.690    u_pe/g_pure.u_core/s_r[54]_i_164_n_0
+                         LUT3 (Prop_LUT3_I0_O)        0.100     0.790 r  u_pe/g_pure.u_core/s_r[54]_i_119/O
+                         net (fo=7, unplaced)         0.239     1.029    u_pe/g_pure.u_core/s_r[54]_i_119_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.039     1.068 r  u_pe/g_pure.u_core/s_r[54]_i_115/O
+                         net (fo=9, unplaced)         0.245     1.313    u_pe/g_pure.u_core/s_r[54]_i_115_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.039     1.352 r  u_pe/g_pure.u_core/s_r[54]_i_94/O
+                         net (fo=5, unplaced)         0.232     1.584    u_pe/g_pure.u_core/s_r[54]_i_94_n_0
+                         LUT5 (Prop_LUT5_I0_O)        0.039     1.623 r  u_pe/g_pure.u_core/s_r[48]_i_17/O
+                         net (fo=10, unplaced)        0.247     1.870    u_pe/g_pure.u_core/s_r[48]_i_17_n_0
+                         LUT6 (Prop_LUT6_I4_O)        0.039     1.909 r  u_pe/g_pure.u_core/s_r[54]_i_137/O
+                         net (fo=2, unplaced)         0.161     2.070    u_pe/g_pure.u_core/s_r[54]_i_137_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.115     2.185 r  u_pe/g_pure.u_core/s_r[49]_i_21/O
+                         net (fo=4, unplaced)         0.173     2.358    u_pe/g_pure.u_core/s_r[49]_i_21_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.115     2.473 r  u_pe/g_pure.u_core/s_r[54]_i_31/O
+                         net (fo=3, unplaced)         0.220     2.693    u_pe/g_pure.u_core/s_r[54]_i_31_n_0
+                         LUT5 (Prop_LUT5_I3_O)        0.039     2.732 r  u_pe/g_pure.u_core/s_r[51]_i_15/O
+                         net (fo=2, unplaced)         0.161     2.893    u_pe/g_pure.u_core/s_r[51]_i_15_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.115     3.008 r  u_pe/g_pure.u_core/s_r[51]_i_5/O
+                         net (fo=4, unplaced)         0.171     3.179    u_pe/g_pure.u_core/s_r[51]_i_5_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.100     3.279 r  u_pe/g_pure.u_core/s_r[51]_i_6/O
+                         net (fo=2, unplaced)         0.214     3.493    u_pe/g_pure.u_core/s_r[51]_i_6_n_0
+                         LUT6 (Prop_LUT6_I5_O)        0.039     3.532 r  u_pe/g_pure.u_core/s_r[54]_i_2/O
+                         net (fo=3, unplaced)         0.220     3.752    u_pe/g_pure.u_core/s_r[54]_i_2_n_0
+                         LUT6 (Prop_LUT6_I0_O)        0.039     3.791 r  u_pe/g_pure.u_core/s_r[54]_i_1/O
+                         net (fo=1, unplaced)         0.058     3.849    u_pe/g_pure.u_core/s_r24029_out[6]
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[54]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  
+                                                      0.000     2.500 r  clk (IN)
+                         net (fo=665, unset)          0.024     2.524    u_pe/g_pure.u_core/clk
+                         FDRE                                         r  u_pe/g_pure.u_core/s_r_reg[54]/C
+                         clock pessimism              0.000     2.524    
+                         clock uncertainty           -0.035     2.489    
+                         FDRE (Setup_FDRE_C_D)        0.027     2.516    u_pe/g_pure.u_core/s_r_reg[54]
+  -------------------------------------------------------------------
+                         required time                          2.516    
+                         arrival time                          -3.849    
+  -------------------------------------------------------------------
+                         slack                                 -1.333    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.055ns  (arrival time - required time)
+  Source:                 u_pe/acc_reg[25]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/acc_reg[25]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.107ns  (logic 0.056ns (52.336%)  route 0.051ns (47.664%))
+  Logic Levels:           1  (CARRY8=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.018ns
+    Source Clock Delay      (SCD):    0.012ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.012     0.012    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[25]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.039     0.051 r  u_pe/acc_reg[25]/Q
+                         net (fo=1, unplaced)         0.044     0.095    u_pe/g_pure.u_core/acc[25]
+                         CARRY8 (Prop_CARRY8_S[1]_O[1])
+                                                      0.017     0.112 r  u_pe/g_pure.u_core/acc_reg[27]_i_2/O[1]
+                         net (fo=1, unplaced)         0.007     0.119    u_pe/g_pure.u_core_n_26
+                         FDRE                                         r  u_pe/acc_reg[25]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.018     0.018    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[25]/C
+                         clock pessimism              0.000     0.018    
+                         FDRE (Hold_FDRE_C_D)         0.046     0.064    u_pe/acc_reg[25]
+  -------------------------------------------------------------------
+                         required time                         -0.064    
+                         arrival time                           0.119    
+  -------------------------------------------------------------------
+                         slack                                  0.055    
+
+Slack (MET) :             0.056ns  (arrival time - required time)
+  Source:                 u_pe/acc_reg[22]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/acc_reg[22]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.108ns  (logic 0.056ns (51.852%)  route 0.052ns (48.148%))
+  Logic Levels:           1  (CARRY8=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.018ns
+    Source Clock Delay      (SCD):    0.012ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.012     0.012    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[22]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.039     0.051 r  u_pe/acc_reg[22]/Q
+                         net (fo=1, unplaced)         0.045     0.096    u_pe/g_pure.u_core/acc[22]
+                         CARRY8 (Prop_CARRY8_S[6]_O[6])
+                                                      0.017     0.113 r  u_pe/g_pure.u_core/acc_reg[23]_i_1/O[6]
+                         net (fo=1, unplaced)         0.007     0.120    u_pe/g_pure.u_core_n_17
+                         FDRE                                         r  u_pe/acc_reg[22]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.018     0.018    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[22]/C
+                         clock pessimism              0.000     0.018    
+                         FDRE (Hold_FDRE_C_D)         0.046     0.064    u_pe/acc_reg[22]
+  -------------------------------------------------------------------
+                         required time                         -0.064    
+                         arrival time                           0.120    
+  -------------------------------------------------------------------
+                         slack                                  0.056    
+
+Slack (MET) :             0.057ns  (arrival time - required time)
+  Source:                 u_pe/acc_reg[26]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/acc_reg[26]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.109ns  (logic 0.056ns (51.376%)  route 0.053ns (48.624%))
+  Logic Levels:           1  (CARRY8=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.018ns
+    Source Clock Delay      (SCD):    0.012ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.012     0.012    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[26]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.039     0.051 r  u_pe/acc_reg[26]/Q
+                         net (fo=1, unplaced)         0.046     0.097    u_pe/g_pure.u_core/acc[26]
+                         CARRY8 (Prop_CARRY8_S[2]_O[2])
+                                                      0.017     0.114 r  u_pe/g_pure.u_core/acc_reg[27]_i_2/O[2]
+                         net (fo=1, unplaced)         0.007     0.121    u_pe/g_pure.u_core_n_25
+                         FDRE                                         r  u_pe/acc_reg[26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.018     0.018    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[26]/C
+                         clock pessimism              0.000     0.018    
+                         FDRE (Hold_FDRE_C_D)         0.046     0.064    u_pe/acc_reg[26]
+  -------------------------------------------------------------------
+                         required time                         -0.064    
+                         arrival time                           0.121    
+  -------------------------------------------------------------------
+                         slack                                  0.057    
+
+Slack (MET) :             0.058ns  (arrival time - required time)
+  Source:                 u_pe/acc_reg[21]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/acc_reg[21]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.110ns  (logic 0.056ns (50.909%)  route 0.054ns (49.091%))
+  Logic Levels:           1  (CARRY8=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.018ns
+    Source Clock Delay      (SCD):    0.012ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.012     0.012    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[21]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.039     0.051 r  u_pe/acc_reg[21]/Q
+                         net (fo=1, unplaced)         0.047     0.098    u_pe/g_pure.u_core/acc[21]
+                         CARRY8 (Prop_CARRY8_S[5]_O[5])
+                                                      0.017     0.115 r  u_pe/g_pure.u_core/acc_reg[23]_i_1/O[5]
+                         net (fo=1, unplaced)         0.007     0.122    u_pe/g_pure.u_core_n_18
+                         FDRE                                         r  u_pe/acc_reg[21]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.018     0.018    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[21]/C
+                         clock pessimism              0.000     0.018    
+                         FDRE (Hold_FDRE_C_D)         0.046     0.064    u_pe/acc_reg[21]
+  -------------------------------------------------------------------
+                         required time                         -0.064    
+                         arrival time                           0.122    
+  -------------------------------------------------------------------
+                         slack                                  0.058    
+
+Slack (MET) :             0.059ns  (arrival time - required time)
+  Source:                 u_pe/acc_reg[24]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/acc_reg[24]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.111ns  (logic 0.057ns (51.351%)  route 0.054ns (48.649%))
+  Logic Levels:           1  (CARRY8=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.018ns
+    Source Clock Delay      (SCD):    0.012ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.012     0.012    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[24]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.039     0.051 r  u_pe/acc_reg[24]/Q
+                         net (fo=1, unplaced)         0.047     0.098    u_pe/g_pure.u_core/acc[24]
+                         CARRY8 (Prop_CARRY8_S[0]_O[0])
+                                                      0.018     0.116 r  u_pe/g_pure.u_core/acc_reg[27]_i_2/O[0]
+                         net (fo=1, unplaced)         0.007     0.123    u_pe/g_pure.u_core_n_27
+                         FDRE                                         r  u_pe/acc_reg[24]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.018     0.018    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[24]/C
+                         clock pessimism              0.000     0.018    
+                         FDRE (Hold_FDRE_C_D)         0.046     0.064    u_pe/acc_reg[24]
+  -------------------------------------------------------------------
+                         required time                         -0.064    
+                         arrival time                           0.123    
+  -------------------------------------------------------------------
+                         slack                                  0.059    
+
+Slack (MET) :             0.062ns  (arrival time - required time)
+  Source:                 u_pe/acc_reg[20]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/acc_reg[20]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.114ns  (logic 0.056ns (49.123%)  route 0.058ns (50.877%))
+  Logic Levels:           1  (CARRY8=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.018ns
+    Source Clock Delay      (SCD):    0.012ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.012     0.012    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.039     0.051 r  u_pe/acc_reg[20]/Q
+                         net (fo=1, unplaced)         0.051     0.102    u_pe/g_pure.u_core/acc[20]
+                         CARRY8 (Prop_CARRY8_S[4]_O[4])
+                                                      0.017     0.119 r  u_pe/g_pure.u_core/acc_reg[23]_i_1/O[4]
+                         net (fo=1, unplaced)         0.007     0.126    u_pe/g_pure.u_core_n_19
+                         FDRE                                         r  u_pe/acc_reg[20]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.018     0.018    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[20]/C
+                         clock pessimism              0.000     0.018    
+                         FDRE (Hold_FDRE_C_D)         0.046     0.064    u_pe/acc_reg[20]
+  -------------------------------------------------------------------
+                         required time                         -0.064    
+                         arrival time                           0.126    
+  -------------------------------------------------------------------
+                         slack                                  0.062    
+
+Slack (MET) :             0.065ns  (arrival time - required time)
+  Source:                 u_pe/acc_reg[22]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/acc_reg[23]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.117ns  (logic 0.065ns (55.556%)  route 0.052ns (44.444%))
+  Logic Levels:           1  (CARRY8=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.018ns
+    Source Clock Delay      (SCD):    0.012ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.012     0.012    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[22]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.039     0.051 r  u_pe/acc_reg[22]/Q
+                         net (fo=1, unplaced)         0.045     0.096    u_pe/g_pure.u_core/acc[22]
+                         CARRY8 (Prop_CARRY8_S[6]_O[7])
+                                                      0.026     0.122 r  u_pe/g_pure.u_core/acc_reg[23]_i_1/O[7]
+                         net (fo=1, unplaced)         0.007     0.129    u_pe/g_pure.u_core_n_16
+                         FDRE                                         r  u_pe/acc_reg[23]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.018     0.018    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[23]/C
+                         clock pessimism              0.000     0.018    
+                         FDRE (Hold_FDRE_C_D)         0.046     0.064    u_pe/acc_reg[23]
+  -------------------------------------------------------------------
+                         required time                         -0.064    
+                         arrival time                           0.129    
+  -------------------------------------------------------------------
+                         slack                                  0.065    
+
+Slack (MET) :             0.066ns  (arrival time - required time)
+  Source:                 u_pe/acc_reg[26]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/acc_reg[27]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.118ns  (logic 0.065ns (55.085%)  route 0.053ns (44.915%))
+  Logic Levels:           1  (CARRY8=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.018ns
+    Source Clock Delay      (SCD):    0.012ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.012     0.012    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[26]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.039     0.051 r  u_pe/acc_reg[26]/Q
+                         net (fo=1, unplaced)         0.046     0.097    u_pe/g_pure.u_core/acc[26]
+                         CARRY8 (Prop_CARRY8_S[2]_O[3])
+                                                      0.026     0.123 r  u_pe/g_pure.u_core/acc_reg[27]_i_2/O[3]
+                         net (fo=1, unplaced)         0.007     0.130    u_pe/g_pure.u_core_n_24
+                         FDRE                                         r  u_pe/acc_reg[27]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.018     0.018    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[27]/C
+                         clock pessimism              0.000     0.018    
+                         FDRE (Hold_FDRE_C_D)         0.046     0.064    u_pe/acc_reg[27]
+  -------------------------------------------------------------------
+                         required time                         -0.064    
+                         arrival time                           0.130    
+  -------------------------------------------------------------------
+                         slack                                  0.066    
+
+Slack (MET) :             0.071ns  (arrival time - required time)
+  Source:                 u_pe/g_pure.u_core/c_reg[9]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/acc_reg[10]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.123ns  (logic 0.069ns (56.098%)  route 0.054ns (43.902%))
+  Logic Levels:           1  (CARRY8=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.018ns
+    Source Clock Delay      (SCD):    0.012ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.012     0.012    u_pe/g_pure.u_core/clk
+                         FDRE                                         r  u_pe/g_pure.u_core/c_reg[9]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.039     0.051 r  u_pe/g_pure.u_core/c_reg[9]/Q
+                         net (fo=2, unplaced)         0.047     0.098    u_pe/g_pure.u_core/core_c[9]
+                         CARRY8 (Prop_CARRY8_DI[1]_O[2])
+                                                      0.030     0.128 r  u_pe/g_pure.u_core/acc_reg[15]_i_1/O[2]
+                         net (fo=1, unplaced)         0.007     0.135    u_pe/g_pure.u_core_n_13
+                         FDRE                                         r  u_pe/acc_reg[10]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.018     0.018    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[10]/C
+                         clock pessimism              0.000     0.018    
+                         FDRE (Hold_FDRE_C_D)         0.046     0.064    u_pe/acc_reg[10]
+  -------------------------------------------------------------------
+                         required time                         -0.064    
+                         arrival time                           0.135    
+  -------------------------------------------------------------------
+                         slack                                  0.071    
+
+Slack (MET) :             0.071ns  (arrival time - required time)
+  Source:                 u_pe/g_pure.u_core/c_reg[16]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_pe/acc_reg[17]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.123ns  (logic 0.069ns (56.098%)  route 0.054ns (43.902%))
+  Logic Levels:           1  (CARRY8=1)
+  Clock Path Skew:        0.006ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.018ns
+    Source Clock Delay      (SCD):    0.012ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.012     0.012    u_pe/g_pure.u_core/clk
+                         FDRE                                         r  u_pe/g_pure.u_core/c_reg[16]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.039     0.051 r  u_pe/g_pure.u_core/c_reg[16]/Q
+                         net (fo=2, unplaced)         0.047     0.098    u_pe/g_pure.u_core/core_c[16]
+                         CARRY8 (Prop_CARRY8_DI[0]_O[1])
+                                                      0.030     0.128 r  u_pe/g_pure.u_core/acc_reg[23]_i_1/O[1]
+                         net (fo=1, unplaced)         0.007     0.135    u_pe/g_pure.u_core_n_22
+                         FDRE                                         r  u_pe/acc_reg[17]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=665, unset)          0.018     0.018    u_pe/clk
+                         FDRE                                         r  u_pe/acc_reg[17]/C
+                         clock pessimism              0.000     0.018    
+                         FDRE (Hold_FDRE_C_D)         0.046     0.064    u_pe/acc_reg[17]
+  -------------------------------------------------------------------
+                         required time                         -0.064    
+                         arrival time                           0.135    
+  -------------------------------------------------------------------
+                         slack                                  0.071    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk
+Waveform(ns):       { 0.000 1.250 }
+Period(ns):         2.500
+Sources:            { clk }
+
+Check Type        Corner  Lib Pin  Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     FDRE/C   n/a            0.550         2.500       1.950                a_r_reg[0]/C
+Min Period        n/a     FDRE/C   n/a            0.550         2.500       1.950                a_r_reg[100]/C
+Min Period        n/a     FDRE/C   n/a            0.550         2.500       1.950                a_r_reg[101]/C
+Min Period        n/a     FDRE/C   n/a            0.550         2.500       1.950                a_r_reg[102]/C
+Min Period        n/a     FDRE/C   n/a            0.550         2.500       1.950                a_r_reg[103]/C
+Min Period        n/a     FDRE/C   n/a            0.550         2.500       1.950                a_r_reg[104]/C
+Min Period        n/a     FDRE/C   n/a            0.550         2.500       1.950                a_r_reg[105]/C
+Min Period        n/a     FDRE/C   n/a            0.550         2.500       1.950                a_r_reg[106]/C
+Min Period        n/a     FDRE/C   n/a            0.550         2.500       1.950                a_r_reg[107]/C
+Min Period        n/a     FDRE/C   n/a            0.550         2.500       1.950                a_r_reg[108]/C
+Low Pulse Width   Slow    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[0]/C
+Low Pulse Width   Fast    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[0]/C
+Low Pulse Width   Slow    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[100]/C
+Low Pulse Width   Fast    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[100]/C
+Low Pulse Width   Slow    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[101]/C
+Low Pulse Width   Fast    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[101]/C
+Low Pulse Width   Slow    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[102]/C
+Low Pulse Width   Fast    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[102]/C
+Low Pulse Width   Slow    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[103]/C
+Low Pulse Width   Fast    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[103]/C
+High Pulse Width  Slow    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[0]/C
+High Pulse Width  Fast    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[0]/C
+High Pulse Width  Slow    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[100]/C
+High Pulse Width  Fast    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[100]/C
+High Pulse Width  Slow    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[101]/C
+High Pulse Width  Fast    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[101]/C
+High Pulse Width  Slow    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[102]/C
+High Pulse Width  Fast    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[102]/C
+High Pulse Width  Slow    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[103]/C
+High Pulse Width  Fast    FDRE/C   n/a            0.275         1.250       0.975                a_r_reg[103]/C
+
+
+

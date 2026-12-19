@@ -1,0 +1,29 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
+| Date         : Fri Dec 18 23:33:13 2026
+| Host         : LAPTOP-I4PE0NMP running 64-bit major release  (build 9200)
+| Command      : report_design_analysis -logic_level_distribution -file C:/Users/Legion/Downloads/Run7_package/results_run7/reports/pe_prop_g2_s1_logic_levels.rpt
+| Design       : pe_wrap
+| Device       : xczu5ev
+| Design State : Routed
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Design Analysis
+
+Table of Contents
+-----------------
+1. Logic Level Distribution
+
+1. Logic Level Distribution
+---------------------------
+
++-----------------+-------------+-----+----+----+----+----+---+---+---+----+---+----+----+----+----+----+
+| End Point Clock | Requirement |  0  |  1 |  2 |  3 |  4 | 5 | 6 | 7 |  8 | 9 | 10 | 11 | 12 | 13 | 14 |
++-----------------+-------------+-----+----+----+----+----+---+---+---+----+---+----+----+----+----+----+
+| clk             | 2.500ns     | 674 | 29 | 14 | 12 | 11 | 9 | 3 | 9 | 12 | 7 |  9 | 15 | 17 | 19 | 16 |
++-----------------+-------------+-----+----+----+----+----+---+---+---+----+---+----+----+----+----+----+
+* Columns represent the logic levels per end point clock
+** Distribution is for top worst 856 paths
+
+

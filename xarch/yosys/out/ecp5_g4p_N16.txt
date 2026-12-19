@@ -1,0 +1,19 @@
+
+14. Printing statistics.
+
+=== pe_wrap ===
+
+   Number of wires:               7451
+   Number of wire bits:          27426
+   Number of public wires:        7451
+   Number of public wire bits:   27426
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               9291
+     CCU2C                         270
+     L6MUX21                       605
+     LUT4                         4900
+     PFUMX                        1751
+     TRELLIS_FF                   1765
+

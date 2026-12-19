@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\caption{LUT cost of the building blocks of the conventional and the bit-level cores on the XCZU5EV (Vivado synthesis, unpipelined, unsigned)}\label{tab:parts}
+\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{205pt}rrr@{}}
+\toprule
+Block (N = 16, K = 8 unless stated) & LUTs & CARRY8 & LUTs per retired bit \\
+\midrule
+One 8 $\times$ 8 LUT multiplier (64 partial products to 16 bits) & 76 & 6 & 1.58 \\
+One plane-pair count, AND gates and adders (pure digital) & 21 & 0 & 1.91 \\
+One plane-pair count, tables G = 2 & 30 & 0 & 2.73 \\
+One plane-pair count, tables G = 3 & 23 & 0 & 2.09 \\
+One plane-pair count, tables G = 4 & 30 & 0 & 2.73 \\
+\addlinespace[2pt]
+Conventional core: 16 multipliers and adder tree & 1,351 & 120 & 1.35 \\
+Bit-level core, pure digital & 1,790 & 14 & 1.78 \\
+Bit-level core, tables G = 2 & 2,410 & 14 & 2.40 \\
+Bit-level core, tables G = 3 & 1,819 & 14 & 1.81 \\
+Bit-level core, tables G = 4 & 2,335 & 14 & 2.33 \\
+\botrule
+\end{tabular}
+\footnotetext{Note: Retired bits: input bits minus output bits of the block. One multiplier reduces 64 partial-product bits to 16 (48 retired); one plane pair reduces 16 product bits to a 5-bit count (11 retired); a complete core reduces N$\cdot$K$^2$ = 1,024 partial-product bits to a 20-bit result (1,004 retired). The cores exclude the accumulator and the operand registers of the PE. Synthesis optimizes across block boundaries, so the costs of the blocks do not add up exactly to those of the cores.}
+\end{table}

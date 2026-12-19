@@ -1,0 +1,23 @@
+
+8. Printing statistics.
+
+=== mac_pure ===
+
+   Number of wires:               1010
+   Number of wire bits:           4810
+   Number of public wires:        1010
+   Number of public wire bits:    4810
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2781
+     MISTRAL_ALUT2                 411
+     MISTRAL_ALUT3                 392
+     MISTRAL_ALUT4                 361
+     MISTRAL_ALUT5                 685
+     MISTRAL_ALUT6                 512
+     MISTRAL_CLKBUF                  1
+     MISTRAL_FF                    139
+     MISTRAL_IB                    259
+     MISTRAL_OB                     21
+

@@ -1,0 +1,11 @@
+block,top,generics,options,LUTs,FFs,CARRY8,F7,F8,DSPs
+mult_8x8_one,mac_conv,N=1 K=8 PIPE=0 SIGNED=0,-max_dsp 0,76,34,6,0,0,0
+conv_core_N16,mac_conv,N=16 K=8 PIPE=0 SIGNED=0,-max_dsp 0,1351,278,120,0,0,0
+pure_pair_count,mac_pure,N=16 K=1 PIPE=0,,21,12,0,0,0,0
+table_pair_G2,mac_lut,N=16 K=1 G=2 PIPE=0 SIGNED=0,,30,12,0,0,0,0
+table_pair_G3,mac_lut,N=16 K=1 G=3 PIPE=0 SIGNED=0,,23,12,0,0,0,0
+table_pair_G4,mac_lut,N=16 K=1 G=4 PIPE=0 SIGNED=0,,30,12,0,0,0,0
+pure_core_N16,mac_pure,N=16 K=8 PIPE=0,,1790,120,14,0,0,0
+table_core_G2,mac_lut,N=16 K=8 G=2 PIPE=0 SIGNED=0,,2410,128,14,0,0,0
+table_core_G3,mac_lut,N=16 K=8 G=3 PIPE=0 SIGNED=0,,1819,120,14,0,0,0
+table_core_G4,mac_lut,N=16 K=8 G=4 PIPE=0 SIGNED=0,,2335,132,14,0,0,0

@@ -207,7 +207,7 @@ def fig6():
     fig, ax = plt.subplots(figsize=(FULL, 3.2)); ax.set_xlim(0, 150); ax.set_ylim(0, 64); ax.axis('off')
     w, h = 44, 13
     B = [(2, 47, 'Reference model', ['Python model of every variant', '20,000 random vectors'], False),
-         (2, 26, 'Parameterised Verilog RTL', ['Conv-LUT/DSP, Base-PD/AC/All', 'G2, G3, BRAM, G3P; signed', 'PE and R × C array'], True),
+         (2, 26, 'Parameterized Verilog RTL', ['Conv-LUT/DSP, Base-PD/AC/All', 'G2, G3, BRAM, G3P; signed', 'PE and R × C array'], True),
          (2, 5, 'Self-checking simulation', ['Icarus Verilog and Vivado simulator', '2,008 results per core;', 'arrays 3 × 3 and 2 × 4'], False),
          (104, 5, 'Out-of-context implementation', ['Vivado 2023.2, XCZU5EV', 'registered wrappers', 'synthesis, place, route'], False),
          (104, 26, 'Post-route simulation', ['functional netlist, 2,000 cycles', 'random operands → SAIF'], False),

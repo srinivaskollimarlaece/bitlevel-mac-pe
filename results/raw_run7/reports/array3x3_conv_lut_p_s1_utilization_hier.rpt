@@ -1,0 +1,63 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
+| Date         : Sat Dec 19 01:45:29 2026
+| Host         : LAPTOP-I4PE0NMP running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 8 -file C:/Users/Legion/Downloads/Run7_package/results_run7/reports/array3x3_conv_lut_p_s1_utilization_hier.rpt
+| Design       : array_wrap
+| Device       : xczu5ev-sfvc784-1-e
+| Speed File   : -1
+| Design State : Routed
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|          Instance          |            Module            | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++----------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| array_wrap                 |                        (top) |      12074 |      12074 |       0 |    0 | 6505 |      0 |      0 |    0 |          0 |
+|   (array_wrap)             |                        (top) |          0 |          0 |       0 |    0 |  802 |      0 |      0 |    0 |          0 |
+|   u_array                  |               systolic_array |      12074 |      12074 |       0 |    0 | 5703 |      0 |      0 |    0 |          0 |
+|     g_col_skew[1].u_skew   |   delay_line__parameterized0 |        656 |        656 |       0 |    0 |  128 |      0 |      0 |    0 |          0 |
+|     g_col_skew[2].u_skew   |   delay_line__parameterized1 |        657 |        657 |       0 |    0 |  256 |      0 |      0 |    0 |          0 |
+|     g_r[0].g_c[0].u_pe     |                           pe |       2157 |       2157 |       0 |    0 |  635 |      0 |      0 |    0 |          0 |
+|       (g_r[0].g_c[0].u_pe) |                           pe |        432 |        432 |       0 |    0 |  284 |      0 |      0 |    0 |          0 |
+|       g_conv.u_core        |                  mac_conv_17 |       1805 |       1805 |       0 |    0 |  351 |      0 |      0 |    0 |          0 |
+|     g_r[0].g_c[1].u_pe     |                         pe_0 |       1438 |       1438 |       0 |    0 |  632 |      0 |      0 |    0 |          0 |
+|       (g_r[0].g_c[1].u_pe) |                         pe_0 |        432 |        432 |       0 |    0 |  284 |      0 |      0 |    0 |          0 |
+|       g_conv.u_core        |                  mac_conv_16 |       1006 |       1006 |       0 |    0 |  348 |      0 |      0 |    0 |          0 |
+|     g_r[0].g_c[2].u_pe     |                         pe_1 |       1277 |       1277 |       0 |    0 |  504 |      0 |      0 |    0 |          0 |
+|       (g_r[0].g_c[2].u_pe) |                         pe_1 |        432 |        432 |       0 |    0 |  156 |      0 |      0 |    0 |          0 |
+|       g_conv.u_core        |                  mac_conv_15 |        845 |        845 |       0 |    0 |  348 |      0 |      0 |    0 |          0 |
+|     g_r[1].g_c[0].u_pe     |                         pe_2 |       1437 |       1437 |       0 |    0 |  633 |      0 |      0 |    0 |          0 |
+|       (g_r[1].g_c[0].u_pe) |                         pe_2 |        432 |        432 |       0 |    0 |  284 |      0 |      0 |    0 |          0 |
+|       g_conv.u_core        |                  mac_conv_14 |       1005 |       1005 |       0 |    0 |  349 |      0 |      0 |    0 |          0 |
+|     g_r[1].g_c[1].u_pe     |                         pe_3 |       1437 |       1437 |       0 |    0 |  632 |      0 |      0 |    0 |          0 |
+|       (g_r[1].g_c[1].u_pe) |                         pe_3 |        432 |        432 |       0 |    0 |  284 |      0 |      0 |    0 |          0 |
+|       g_conv.u_core        |                  mac_conv_13 |       1005 |       1005 |       0 |    0 |  348 |      0 |      0 |    0 |          0 |
+|     g_r[1].g_c[2].u_pe     |                         pe_4 |       1278 |       1278 |       0 |    0 |  504 |      0 |      0 |    0 |          0 |
+|       (g_r[1].g_c[2].u_pe) |                         pe_4 |        432 |        432 |       0 |    0 |  156 |      0 |      0 |    0 |          0 |
+|       g_conv.u_core        |                  mac_conv_12 |        846 |        846 |       0 |    0 |  348 |      0 |      0 |    0 |          0 |
+|     g_r[2].g_c[0].u_pe     |                         pe_5 |        781 |        781 |       0 |    0 |  505 |      0 |      0 |    0 |          0 |
+|       (g_r[2].g_c[0].u_pe) |                         pe_5 |        432 |        432 |       0 |    0 |  156 |      0 |      0 |    0 |          0 |
+|       g_conv.u_core        |                  mac_conv_11 |        349 |        349 |       0 |    0 |  349 |      0 |      0 |    0 |          0 |
+|     g_r[2].g_c[1].u_pe     |                         pe_6 |        781 |        781 |       0 |    0 |  505 |      0 |      0 |    0 |          0 |
+|       (g_r[2].g_c[1].u_pe) |                         pe_6 |        432 |        432 |       0 |    0 |  156 |      0 |      0 |    0 |          0 |
+|       g_conv.u_core        |                  mac_conv_10 |        349 |        349 |       0 |    0 |  349 |      0 |      0 |    0 |          0 |
+|     g_r[2].g_c[2].u_pe     |                         pe_7 |        622 |        622 |       0 |    0 |  377 |      0 |      0 |    0 |          0 |
+|       (g_r[2].g_c[2].u_pe) |                         pe_7 |        433 |        433 |       0 |    0 |   28 |      0 |      0 |    0 |          0 |
+|       g_conv.u_core        |                     mac_conv |        189 |        189 |       0 |    0 |  349 |      0 |      0 |    0 |          0 |
+|     g_row_skew[1].u_skew   | delay_line__parameterized0_8 |        160 |        160 |       0 |    0 |  128 |      0 |      0 |    0 |          0 |
+|     g_row_skew[2].u_skew   | delay_line__parameterized1_9 |        160 |        160 |       0 |    0 |  256 |      0 |      0 |    0 |          0 |
+|     u_done                 |   delay_line__parameterized2 |          1 |          1 |       0 |    0 |    8 |      0 |      0 |    0 |          0 |
++----------------------------+------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

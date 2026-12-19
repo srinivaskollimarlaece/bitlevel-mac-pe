@@ -1,0 +1,56 @@
+RUN 7 - ADDITIONAL VIVADO EXPERIMENTS FOR THE MAJOR REVISION (Discover Electronics)
+==================================================================================
+
+What it does (about 5-6 hours; start it in the evening and let it run overnight)
+  Part C  technology mapping of one count table, G = 2, 3, 4          (~5 min)
+  Part D  LUT cost of the building blocks (synthesis only)             (~15 min)
+  Part A  12 PEs (16 values x 8 bits) at 2.5 ns, 3 implementation
+          strategies each: G = 2/3/4 with and without the pipeline
+          register, and pipelined versions of Conv-LUT, Conv-DSP and the
+          pure digital PE; full timing; power at 150 MHz with random and
+          application (FIR-like) activity                              (~3-4 h)
+  Part B  the complete 16-tap FIR filter with 4 different MAC cores    (~1 h)
+  Part E  3 x 3 arrays of the pipelined Conv-LUT and pure digital PE   (~1 h)
+
+STEP 1  Unzip
+  Unzip  Run7_package.zip  into a NEW folder without spaces, for example
+      C:\work\run7
+  (so that you have C:\work\run7\rtl, C:\work\run7\scripts, ...).
+
+STEP 2  Settings in Windows
+  Settings -> System -> Power -> Sleep: Never  (a sleeping PC stops Vivado).
+
+STEP 3  Start Vivado 2023.2 (the normal window, NOT a project).
+  In the Tcl Console at the bottom type, line by line:
+
+      cd C:/work/run7
+      source scripts/run7.tcl
+
+  (forward slashes / in the path, even on Windows)
+  The console shows "RUN 7, PART A, DESIGN 3 of 12 ..." so you can follow it.
+  To stop: create an empty file STOP.txt in C:\work\run7 (it stops after the
+  current step), or close Vivado.  To continue later: repeat STEP 3; finished
+  designs are skipped.
+
+  Part C opens a schematic window for each table and saves it as a PDF.
+  If a schematic window stays open, just leave it; the run continues.
+
+STEP 4  The waveform (10 minutes, can be done before or after Run 7, NOT while
+        it is running)
+  In a fresh Vivado window, Tcl Console:
+
+      cd C:/work/run7
+      source scripts/wave_g3p.tcl
+
+  The waveform window opens.  Click "Zoom Fit" (the magnifier icon with the
+  square), widen the window so that the values are readable, and take a
+  screenshot (Win + Shift + S).  Save it as  wave_g3p.png.
+  Then close the simulation (File -> Close Simulation) and the project.
+
+STEP 5  Send back
+  1. Zip the folder  C:\work\run7\results_run7  WITHOUT its "dcp" sub-folder
+     (the dcp files are large and not needed): results_run7.zip
+  2. wave_g3p.png
+  3. If the console printed any ERROR line, a copy of the last 50 lines.
+
+Do not change any file in rtl/, tb/ or scripts/.

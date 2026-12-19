@@ -1,0 +1,35 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (win64) Build 4029153 Fri Oct 13 20:14:34 MDT 2023
+| Date         : Fri Dec 18 23:21:18 2026
+| Host         : LAPTOP-I4PE0NMP running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 8 -file C:/Users/Legion/Downloads/Run7_package/results_run7/reports/pe_base_pure_p_s1_utilization_hier.rpt
+| Design       : pe_wrap
+| Device       : xczu5ev-sfvc784-1-e
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------+-----------+------------+------------+---------+------+-----+--------+--------+------+------------+
+|        Instance       |   Module  | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-----------------------+-----------+------------+------------+---------+------+-----+--------+--------+------+------------+
+| pe_wrap               |     (top) |       1783 |       1783 |       0 |    0 | 995 |      0 |      0 |    0 |          0 |
+|   (pe_wrap)           |     (top) |          0 |          0 |       0 |    0 | 260 |      0 |      0 |    0 |          0 |
+|   u_pe                |        pe |       1783 |       1783 |       0 |    0 | 735 |      0 |      0 |    0 |          0 |
+|     (u_pe)            |        pe |          1 |          1 |       0 |    0 | 286 |      0 |      0 |    0 |          0 |
+|     g_pure.u_core     |  mac_pure |       1782 |       1782 |       0 |    0 | 449 |      0 |      0 |    0 |          0 |
+|       (g_pure.u_core) |  mac_pure |       1696 |       1696 |       0 |    0 | 449 |      0 |      0 |    0 |          0 |
+|       u_shift_add     | shift_add |         86 |         86 |       0 |    0 |   0 |      0 |      0 |    0 |          0 |
++-----------------------+-----------+------------+------------+---------+------+-----+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

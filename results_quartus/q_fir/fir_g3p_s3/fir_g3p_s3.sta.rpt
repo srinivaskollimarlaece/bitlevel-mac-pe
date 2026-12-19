@@ -1,0 +1,1557 @@
+Timing Analyzer report for fir_g3p_s3
+Sat Dec 19 19:42:44 2026
+Quartus Prime Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Parallel Compilation
+  4. SDC File List
+  5. Clocks
+  6. Slow 1100mV 85C Model Fmax Summary
+  7. Timing Closure Recommendations
+  8. Slow 1100mV 85C Model Setup Summary
+  9. Slow 1100mV 85C Model Hold Summary
+ 10. Slow 1100mV 85C Model Recovery Summary
+ 11. Slow 1100mV 85C Model Removal Summary
+ 12. Slow 1100mV 85C Model Minimum Pulse Width Summary
+ 13. Slow 1100mV 85C Model Setup: 'clk'
+ 14. Slow 1100mV 85C Model Hold: 'clk'
+ 15. Slow 1100mV 85C Model Metastability Summary
+ 16. Slow 1100mV 0C Model Fmax Summary
+ 17. Slow 1100mV 0C Model Setup Summary
+ 18. Slow 1100mV 0C Model Hold Summary
+ 19. Slow 1100mV 0C Model Recovery Summary
+ 20. Slow 1100mV 0C Model Removal Summary
+ 21. Slow 1100mV 0C Model Minimum Pulse Width Summary
+ 22. Slow 1100mV 0C Model Setup: 'clk'
+ 23. Slow 1100mV 0C Model Hold: 'clk'
+ 24. Slow 1100mV 0C Model Metastability Summary
+ 25. Fast 1100mV 85C Model Setup Summary
+ 26. Fast 1100mV 85C Model Hold Summary
+ 27. Fast 1100mV 85C Model Recovery Summary
+ 28. Fast 1100mV 85C Model Removal Summary
+ 29. Fast 1100mV 85C Model Minimum Pulse Width Summary
+ 30. Fast 1100mV 85C Model Setup: 'clk'
+ 31. Fast 1100mV 85C Model Hold: 'clk'
+ 32. Fast 1100mV 85C Model Metastability Summary
+ 33. Fast 1100mV 0C Model Setup Summary
+ 34. Fast 1100mV 0C Model Hold Summary
+ 35. Fast 1100mV 0C Model Recovery Summary
+ 36. Fast 1100mV 0C Model Removal Summary
+ 37. Fast 1100mV 0C Model Minimum Pulse Width Summary
+ 38. Fast 1100mV 0C Model Setup: 'clk'
+ 39. Fast 1100mV 0C Model Hold: 'clk'
+ 40. Fast 1100mV 0C Model Metastability Summary
+ 41. Multicorner Timing Analysis Summary
+ 42. Board Trace Model Assignments
+ 43. Input Transition Times
+ 44. Signal Integrity Metrics (Slow 1100mv 0c Model)
+ 45. Signal Integrity Metrics (Slow 1100mv 85c Model)
+ 46. Signal Integrity Metrics (Fast 1100mv 0c Model)
+ 47. Signal Integrity Metrics (Fast 1100mv 85c Model)
+ 48. Setup Transfers
+ 49. Hold Transfers
+ 50. Report TCCS
+ 51. Report RSKM
+ 52. Unconstrained Paths Summary
+ 53. Clock Status Summary
+ 54. Unconstrained Input Ports
+ 55. Unconstrained Output Ports
+ 56. Unconstrained Input Ports
+ 57. Unconstrained Output Ports
+ 58. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++---------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                         ;
++-----------------------+---------------------------------------------------------+
+; Quartus Prime Version ; Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition ;
+; Timing Analyzer       ; Legacy Timing Analyzer                                  ;
+; Revision Name         ; fir_g3p_s3                                              ;
+; Device Family         ; Cyclone V                                               ;
+; Device Name           ; 5CSEMA5F31C6                                            ;
+; Timing Models         ; Final                                                   ;
+; Delay Model           ; Combined                                                ;
+; Rise/Fall Delays      ; Enabled                                                 ;
++-----------------------+---------------------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 8           ;
+;                            ;             ;
+; Average used               ; 2.46        ;
+; Maximum used               ; 8           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;  25.5%      ;
+;     Processor 3            ;  25.2%      ;
+;     Processor 4            ;  24.9%      ;
+;     Processor 5            ;  17.7%      ;
+;     Processor 6            ;  17.7%      ;
+;     Processor 7            ;  17.7%      ;
+;     Processor 8            ;  17.7%      ;
++----------------------------+-------------+
+
+
++---------------------------------------------------+
+; SDC File List                                     ;
++---------------+--------+--------------------------+
+; SDC File Path ; Status ; Read at                  ;
++---------------+--------+--------------------------+
+; clk.sdc       ; OK     ; Sat Dec 19 19:42:41 2026 ;
++---------------+--------+--------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                         ;
++------------+------+--------+-----------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name ; Type ; Period ; Frequency ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++------------+------+--------+-----------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; clk        ; Base ; 2.500  ; 400.0 MHz ; 0.000 ; 1.250 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk } ;
++------------+------+--------+-----------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+
++--------------------------------------------------+
+; Slow 1100mV 85C Model Fmax Summary               ;
++------------+-----------------+------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 151.24 MHz ; 151.24 MHz      ; clk        ;      ;
++------------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
+----------------------------------
+; Timing Closure Recommendations ;
+----------------------------------
+HTML report is unavailable in plain text report export.
+
+
++-------------------------------------+
+; Slow 1100mV 85C Model Setup Summary ;
++-------+--------+--------------------+
+; Clock ; Slack  ; End Point TNS      ;
++-------+--------+--------------------+
+; clk   ; -4.112 ; -1695.678          ;
++-------+--------+--------------------+
+
+
++------------------------------------+
+; Slow 1100mV 85C Model Hold Summary ;
++-------+-------+--------------------+
+; Clock ; Slack ; End Point TNS      ;
++-------+-------+--------------------+
+; clk   ; 0.244 ; 0.000              ;
++-------+-------+--------------------+
+
+
+------------------------------------------
+; Slow 1100mV 85C Model Recovery Summary ;
+------------------------------------------
+No paths to report.
+
+
+-----------------------------------------
+; Slow 1100mV 85C Model Removal Summary ;
+-----------------------------------------
+No paths to report.
+
+
++---------------------------------------------------+
+; Slow 1100mV 85C Model Minimum Pulse Width Summary ;
++-------+-------+-----------------------------------+
+; Clock ; Slack ; End Point TNS                     ;
++-------+-------+-----------------------------------+
+; clk   ; 0.617 ; 0.000                             ;
++-------+-------+-----------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow 1100mV 85C Model Setup: 'clk'                                                                                                                 ;
++--------+------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                    ; To Node                              ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+; -4.112 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.361      ;
+; -4.063 ; mac_lut:g_lut.u_core|s_r[29] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.074     ; 6.319      ;
+; -4.056 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.305      ;
+; -4.051 ; mac_lut:g_lut.u_core|s_r[28] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.076     ; 6.305      ;
+; -4.015 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.260      ;
+; -4.007 ; mac_lut:g_lut.u_core|s_r[29] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.074     ; 6.263      ;
+; -3.995 ; mac_lut:g_lut.u_core|s_r[28] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.076     ; 6.249      ;
+; -3.987 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.232      ;
+; -3.976 ; mac_lut:g_lut.u_core|s_r[19] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.225      ;
+; -3.966 ; mac_lut:g_lut.u_core|s_r[29] ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.078     ; 6.218      ;
+; -3.964 ; mac_lut:g_lut.u_core|s_r[17] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.076     ; 6.218      ;
+; -3.962 ; mac_lut:g_lut.u_core|s_r[74] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.211      ;
+; -3.958 ; mac_lut:g_lut.u_core|s_r[30] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.075     ; 6.213      ;
+; -3.954 ; mac_lut:g_lut.u_core|s_r[28] ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.080     ; 6.204      ;
+; -3.951 ; mac_lut:g_lut.u_core|s_r[26] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.200      ;
+; -3.942 ; mac_lut:g_lut.u_core|s_r[18] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.076     ; 6.196      ;
+; -3.939 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[14]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.188      ;
+; -3.938 ; mac_lut:g_lut.u_core|s_r[29] ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.078     ; 6.190      ;
+; -3.928 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[15]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.173      ;
+; -3.926 ; mac_lut:g_lut.u_core|s_r[28] ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.080     ; 6.176      ;
+; -3.926 ; mac_lut:g_lut.u_core|s_r[25] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.175      ;
+; -3.921 ; mac_lut:g_lut.u_core|s_r[21] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.076     ; 6.175      ;
+; -3.920 ; mac_lut:g_lut.u_core|s_r[19] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.169      ;
+; -3.908 ; mac_lut:g_lut.u_core|s_r[17] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.076     ; 6.162      ;
+; -3.906 ; mac_lut:g_lut.u_core|s_r[74] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.155      ;
+; -3.902 ; mac_lut:g_lut.u_core|s_r[30] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.075     ; 6.157      ;
+; -3.901 ; mac_lut:g_lut.u_core|s_r[57] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.092     ; 6.139      ;
+; -3.896 ; mac_lut:g_lut.u_core|s_r[73] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.079     ; 6.147      ;
+; -3.895 ; mac_lut:g_lut.u_core|s_r[26] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.144      ;
+; -3.892 ; mac_lut:g_lut.u_core|s_r[72] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.141      ;
+; -3.892 ; mac_lut:g_lut.u_core|s_r[20] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.141      ;
+; -3.892 ; h[102]                       ; mac_lut:g_lut.u_core|g_pipe.p_r[274] ; clk          ; clk         ; 2.500        ; -0.094     ; 6.128      ;
+; -3.886 ; mac_lut:g_lut.u_core|s_r[18] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.076     ; 6.140      ;
+; -3.879 ; mac_lut:g_lut.u_core|s_r[19] ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.124      ;
+; -3.879 ; mac_lut:g_lut.u_core|s_r[29] ; mac_lut:g_lut.u_core|c[15]           ; clk          ; clk         ; 2.500        ; -0.078     ; 6.131      ;
+; -3.877 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[12]           ; clk          ; clk         ; 2.500        ; -0.084     ; 6.123      ;
+; -3.876 ; mac_lut:g_lut.u_core|s_r[24] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.125      ;
+; -3.870 ; mac_lut:g_lut.u_core|s_r[25] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.119      ;
+; -3.867 ; mac_lut:g_lut.u_core|s_r[28] ; mac_lut:g_lut.u_core|c[15]           ; clk          ; clk         ; 2.500        ; -0.080     ; 6.117      ;
+; -3.867 ; mac_lut:g_lut.u_core|s_r[17] ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.080     ; 6.117      ;
+; -3.865 ; mac_lut:g_lut.u_core|s_r[21] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.076     ; 6.119      ;
+; -3.865 ; mac_lut:g_lut.u_core|s_r[74] ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.110      ;
+; -3.861 ; mac_lut:g_lut.u_core|s_r[30] ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.079     ; 6.112      ;
+; -3.854 ; mac_lut:g_lut.u_core|s_r[26] ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.099      ;
+; -3.851 ; mac_lut:g_lut.u_core|s_r[19] ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.096      ;
+; -3.845 ; mac_lut:g_lut.u_core|s_r[18] ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.080     ; 6.095      ;
+; -3.845 ; mac_lut:g_lut.u_core|s_r[57] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.092     ; 6.083      ;
+; -3.840 ; mac_lut:g_lut.u_core|s_r[73] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.079     ; 6.091      ;
+; -3.839 ; mac_lut:g_lut.u_core|s_r[17] ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.080     ; 6.089      ;
+; -3.837 ; h[103]~DUPLICATE             ; mac_lut:g_lut.u_core|g_pipe.p_r[159] ; clk          ; clk         ; 2.500        ; -0.465     ; 5.702      ;
+; -3.837 ; mac_lut:g_lut.u_core|s_r[74] ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.082      ;
+; -3.836 ; mac_lut:g_lut.u_core|s_r[72] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.085      ;
+; -3.836 ; mac_lut:g_lut.u_core|s_r[20] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.085      ;
+; -3.835 ; mac_lut:g_lut.u_core|s_r[64] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.106     ; 6.059      ;
+; -3.833 ; mac_lut:g_lut.u_core|s_r[30] ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.079     ; 6.084      ;
+; -3.829 ; mac_lut:g_lut.u_core|s_r[25] ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.074      ;
+; -3.826 ; mac_lut:g_lut.u_core|s_r[26] ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.071      ;
+; -3.824 ; mac_lut:g_lut.u_core|s_r[21] ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.080     ; 6.074      ;
+; -3.821 ; mac_lut:g_lut.u_core|s_r[22] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.076     ; 6.075      ;
+; -3.820 ; mac_lut:g_lut.u_core|s_r[24] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.069      ;
+; -3.819 ; mac_lut:g_lut.u_core|s_r[17] ; mac_lut:g_lut.u_core|c[14]           ; clk          ; clk         ; 2.500        ; -0.076     ; 6.073      ;
+; -3.817 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[13]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.062      ;
+; -3.817 ; mac_lut:g_lut.u_core|s_r[18] ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.080     ; 6.067      ;
+; -3.811 ; mac_lut:g_lut.u_core|s_r[57] ; mac_lut:g_lut.u_core|c[14]           ; clk          ; clk         ; 2.500        ; -0.092     ; 6.049      ;
+; -3.803 ; mac_lut:g_lut.u_core|s_r[19] ; mac_lut:g_lut.u_core|c[14]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.052      ;
+; -3.801 ; mac_lut:g_lut.u_core|s_r[25] ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.046      ;
+; -3.801 ; mac_lut:g_lut.u_core|s_r[50] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.092     ; 6.039      ;
+; -3.799 ; mac_lut:g_lut.u_core|s_r[73] ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.083     ; 6.046      ;
+; -3.799 ; mac_lut:g_lut.u_core|s_r[57] ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.096     ; 6.033      ;
+; -3.796 ; mac_lut:g_lut.u_core|s_r[21] ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.080     ; 6.046      ;
+; -3.796 ; mac_lut:g_lut.u_core|s_r[28] ; mac_lut:g_lut.u_core|c[14]           ; clk          ; clk         ; 2.500        ; -0.076     ; 6.050      ;
+; -3.795 ; mac_lut:g_lut.u_core|s_r[72] ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.040      ;
+; -3.795 ; mac_lut:g_lut.u_core|s_r[20] ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.040      ;
+; -3.792 ; mac_lut:g_lut.u_core|s_r[19] ; mac_lut:g_lut.u_core|c[15]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.037      ;
+; -3.789 ; mac_lut:g_lut.u_core|s_r[29] ; mac_lut:g_lut.u_core|c[14]           ; clk          ; clk         ; 2.500        ; -0.074     ; 6.045      ;
+; -3.786 ; mac_lut:g_lut.u_core|s_r[59] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.099     ; 6.017      ;
+; -3.781 ; mac_lut:g_lut.u_core|s_r[25] ; mac_lut:g_lut.u_core|c[14]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.030      ;
+; -3.780 ; mac_lut:g_lut.u_core|s_r[17] ; mac_lut:g_lut.u_core|c[15]           ; clk          ; clk         ; 2.500        ; -0.080     ; 6.030      ;
+; -3.779 ; mac_lut:g_lut.u_core|s_r[24] ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.024      ;
+; -3.779 ; mac_lut:g_lut.u_core|s_r[64] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.106     ; 6.003      ;
+; -3.778 ; mac_lut:g_lut.u_core|s_r[74] ; mac_lut:g_lut.u_core|c[15]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.023      ;
+; -3.778 ; mac_lut:g_lut.u_core|s_r[78] ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.027      ;
+; -3.778 ; mac_lut:g_lut.u_core|s_r[26] ; mac_lut:g_lut.u_core|c[14]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.027      ;
+; -3.776 ; mac_lut:g_lut.u_core|s_r[57] ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.096     ; 6.010      ;
+; -3.775 ; mac_lut:g_lut.u_core|s_r[60] ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.097     ; 6.008      ;
+; -3.774 ; mac_lut:g_lut.u_core|s_r[30] ; mac_lut:g_lut.u_core|c[15]           ; clk          ; clk         ; 2.500        ; -0.079     ; 6.025      ;
+; -3.771 ; mac_lut:g_lut.u_core|s_r[73] ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.083     ; 6.018      ;
+; -3.769 ; mac_lut:g_lut.u_core|s_r[18] ; mac_lut:g_lut.u_core|c[14]           ; clk          ; clk         ; 2.500        ; -0.076     ; 6.023      ;
+; -3.767 ; mac_lut:g_lut.u_core|s_r[72] ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.012      ;
+; -3.767 ; mac_lut:g_lut.u_core|s_r[20] ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.012      ;
+; -3.767 ; mac_lut:g_lut.u_core|s_r[26] ; mac_lut:g_lut.u_core|c[15]           ; clk          ; clk         ; 2.500        ; -0.085     ; 6.012      ;
+; -3.765 ; mac_lut:g_lut.u_core|s_r[22] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.076     ; 6.019      ;
+; -3.758 ; mac_lut:g_lut.u_core|s_r[18] ; mac_lut:g_lut.u_core|c[15]           ; clk          ; clk         ; 2.500        ; -0.080     ; 6.008      ;
+; -3.757 ; mac_lut:g_lut.u_core|s_r[17] ; mac_lut:g_lut.u_core|c[12]           ; clk          ; clk         ; 2.500        ; -0.079     ; 6.008      ;
+; -3.752 ; mac_lut:g_lut.u_core|s_r[24] ; mac_lut:g_lut.u_core|c[14]           ; clk          ; clk         ; 2.500        ; -0.081     ; 6.001      ;
+; -3.751 ; mac_lut:g_lut.u_core|s_r[24] ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.085     ; 5.996      ;
+; -3.747 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[11]           ; clk          ; clk         ; 2.500        ; -0.085     ; 5.992      ;
+; -3.745 ; mac_lut:g_lut.u_core|s_r[50] ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.092     ; 5.983      ;
+; -3.745 ; mac_lut:g_lut.u_core|s_r[64] ; mac_lut:g_lut.u_core|c[14]           ; clk          ; clk         ; 2.500        ; -0.106     ; 5.969      ;
+; -3.742 ; mac_lut:g_lut.u_core|s_r[25] ; mac_lut:g_lut.u_core|c[15]           ; clk          ; clk         ; 2.500        ; -0.085     ; 5.987      ;
++--------+------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow 1100mV 85C Model Hold: 'clk'                                                                                                                         ;
++-------+--------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                            ; To Node                              ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+--------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.244 ; mac_lut:g_lut.u_core|g_pipe.p_r[282] ; mac_lut:g_lut.u_core|sn_r[58]        ; clk          ; clk         ; 0.000        ; 0.075      ; 0.319      ;
+; 0.382 ; mac_lut:g_lut.u_core|g_pipe.p_r[274] ; mac_lut:g_lut.u_core|s_r[100]        ; clk          ; clk         ; 0.000        ; 0.075      ; 0.457      ;
+; 0.387 ; win_v                                ; mac_lut:g_lut.u_core|g_pipe.v0       ; clk          ; clk         ; 0.000        ; 0.078      ; 0.465      ;
+; 0.388 ; mac_lut:g_lut.u_core|g_pipe.v0       ; mac_lut:g_lut.u_core|v1              ; clk          ; clk         ; 0.000        ; 0.068      ; 0.456      ;
+; 0.391 ; x_r[4]                               ; win[4]                               ; clk          ; clk         ; 0.000        ; 0.435      ; 0.826      ;
+; 0.401 ; mac_lut:g_lut.u_core|g_pipe.p_r[43]  ; mac_lut:g_lut.u_core|s_r[11]         ; clk          ; clk         ; 0.000        ; 0.075      ; 0.476      ;
+; 0.403 ; win[17]~DUPLICATE                    ; win[25]                              ; clk          ; clk         ; 0.000        ; 0.471      ; 0.874      ;
+; 0.408 ; win[17]~DUPLICATE                    ; win[25]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.465      ; 0.873      ;
+; 0.413 ; win[103]~DUPLICATE                   ; win[111]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.092      ; 0.505      ;
+; 0.418 ; win[103]~DUPLICATE                   ; win[111]                             ; clk          ; clk         ; 0.000        ; 0.085      ; 0.503      ;
+; 0.421 ; mac_lut:g_lut.u_core|v1              ; mac_lut:g_lut.u_core|valid_out       ; clk          ; clk         ; 0.000        ; 0.076      ; 0.497      ;
+; 0.423 ; win[72]                              ; win[80]                              ; clk          ; clk         ; 0.000        ; 0.084      ; 0.507      ;
+; 0.424 ; mac_lut:g_lut.u_core|g_pipe.p_r[283] ; mac_lut:g_lut.u_core|sn_r[59]        ; clk          ; clk         ; 0.000        ; 0.065      ; 0.489      ;
+; 0.424 ; win[10]~DUPLICATE                    ; win[18]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.083      ; 0.507      ;
+; 0.424 ; win[6]                               ; win[14]                              ; clk          ; clk         ; 0.000        ; 0.484      ; 0.908      ;
+; 0.426 ; win[1]                               ; win[9]                               ; clk          ; clk         ; 0.000        ; 0.084      ; 0.510      ;
+; 0.427 ; win[34]~DUPLICATE                    ; win[42]                              ; clk          ; clk         ; 0.000        ; 0.084      ; 0.511      ;
+; 0.428 ; win[53]                              ; win[61]                              ; clk          ; clk         ; 0.000        ; 0.086      ; 0.514      ;
+; 0.428 ; win[10]~DUPLICATE                    ; win[18]                              ; clk          ; clk         ; 0.000        ; 0.080      ; 0.508      ;
+; 0.429 ; win[6]                               ; win[14]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.478      ; 0.907      ;
+; 0.432 ; win[59]                              ; win[67]                              ; clk          ; clk         ; 0.000        ; 0.090      ; 0.522      ;
+; 0.433 ; win[51]                              ; win[59]                              ; clk          ; clk         ; 0.000        ; 0.087      ; 0.520      ;
+; 0.433 ; win[74]                              ; win[82]                              ; clk          ; clk         ; 0.000        ; 0.085      ; 0.518      ;
+; 0.436 ; win[59]                              ; win[67]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.087      ; 0.523      ;
+; 0.436 ; win[106]                             ; win[114]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.090      ; 0.526      ;
+; 0.439 ; hd_r[6]                              ; h[126]                               ; clk          ; clk         ; 0.000        ; 0.083      ; 0.522      ;
+; 0.440 ; win[106]                             ; win[114]                             ; clk          ; clk         ; 0.000        ; 0.087      ; 0.527      ;
+; 0.441 ; hd_r[6]                              ; h[78]~DUPLICATE                      ; clk          ; clk         ; 0.000        ; 0.077      ; 0.518      ;
+; 0.444 ; win[107]                             ; win[115]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.092      ; 0.536      ;
+; 0.445 ; win[54]~DUPLICATE                    ; win[62]                              ; clk          ; clk         ; 0.000        ; 0.086      ; 0.531      ;
+; 0.445 ; hd_r[6]                              ; h[78]                                ; clk          ; clk         ; 0.000        ; 0.075      ; 0.520      ;
+; 0.448 ; win[107]                             ; win[115]                             ; clk          ; clk         ; 0.000        ; 0.086      ; 0.534      ;
+; 0.449 ; win[54]~DUPLICATE                    ; win[62]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.083      ; 0.532      ;
+; 0.451 ; win[33]                              ; win[41]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.087      ; 0.538      ;
+; 0.452 ; win[110]                             ; win[118]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.090      ; 0.542      ;
+; 0.454 ; win[99]                              ; win[107]                             ; clk          ; clk         ; 0.000        ; 0.083      ; 0.537      ;
+; 0.455 ; win[102]~DUPLICATE                   ; win[110]                             ; clk          ; clk         ; 0.000        ; 0.080      ; 0.535      ;
+; 0.455 ; win[19]~DUPLICATE                    ; win[27]                              ; clk          ; clk         ; 0.000        ; 0.485      ; 0.940      ;
+; 0.456 ; win[30]                              ; win[38]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.088      ; 0.544      ;
+; 0.456 ; win[33]                              ; win[41]                              ; clk          ; clk         ; 0.000        ; 0.084      ; 0.540      ;
+; 0.457 ; win[110]                             ; win[118]                             ; clk          ; clk         ; 0.000        ; 0.083      ; 0.540      ;
+; 0.457 ; win[37]                              ; win[45]                              ; clk          ; clk         ; 0.000        ; 0.088      ; 0.545      ;
+; 0.460 ; win[30]                              ; win[38]                              ; clk          ; clk         ; 0.000        ; 0.085      ; 0.545      ;
+; 0.471 ; win[55]                              ; win[63]                              ; clk          ; clk         ; 0.000        ; 0.090      ; 0.561      ;
+; 0.473 ; win[26]                              ; win[34]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.088      ; 0.561      ;
+; 0.474 ; win[63]~DUPLICATE                    ; win[71]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.091      ; 0.565      ;
+; 0.475 ; win[55]                              ; win[63]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.087      ; 0.562      ;
+; 0.476 ; win[58]                              ; win[66]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.090      ; 0.566      ;
+; 0.477 ; win[26]                              ; win[34]                              ; clk          ; clk         ; 0.000        ; 0.082      ; 0.559      ;
+; 0.478 ; win[63]~DUPLICATE                    ; win[71]                              ; clk          ; clk         ; 0.000        ; 0.085      ; 0.563      ;
+; 0.480 ; win[58]                              ; win[66]                              ; clk          ; clk         ; 0.000        ; 0.087      ; 0.567      ;
+; 0.482 ; win[49]                              ; win[57]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.086      ; 0.568      ;
+; 0.483 ; hd_r[7]                              ; h[23]~DUPLICATE                      ; clk          ; clk         ; 0.000        ; 0.410      ; 0.893      ;
+; 0.484 ; win[32]                              ; win[40]                              ; clk          ; clk         ; 0.000        ; 0.087      ; 0.571      ;
+; 0.486 ; win[62]~DUPLICATE                    ; win[70]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.093      ; 0.579      ;
+; 0.486 ; hd_r[7]                              ; h[23]                                ; clk          ; clk         ; 0.000        ; 0.408      ; 0.894      ;
+; 0.486 ; win[49]                              ; win[57]                              ; clk          ; clk         ; 0.000        ; 0.083      ; 0.569      ;
+; 0.487 ; win[2]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[85]  ; clk          ; clk         ; 0.000        ; 0.472      ; 0.959      ;
+; 0.487 ; win[2]                               ; win[10]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.089      ; 0.576      ;
+; 0.489 ; win[32]                              ; win[40]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.080      ; 0.569      ;
+; 0.491 ; win[62]~DUPLICATE                    ; win[70]                              ; clk          ; clk         ; 0.000        ; 0.086      ; 0.577      ;
+; 0.491 ; win[2]                               ; win[10]                              ; clk          ; clk         ; 0.000        ; 0.083      ; 0.574      ;
+; 0.495 ; h[16]                                ; mac_lut:g_lut.u_core|g_pipe.p_r[160] ; clk          ; clk         ; 0.000        ; 0.478      ; 0.973      ;
+; 0.496 ; win[81]                              ; win[89]                              ; clk          ; clk         ; 0.000        ; 0.090      ; 0.586      ;
+; 0.500 ; win[81]                              ; win[89]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.084      ; 0.584      ;
+; 0.503 ; win[56]                              ; win[64]                              ; clk          ; clk         ; 0.000        ; 0.087      ; 0.590      ;
+; 0.505 ; hd_r[7]                              ; h[15]~DUPLICATE                      ; clk          ; clk         ; 0.000        ; 0.423      ; 0.928      ;
+; 0.506 ; hd_r[7]                              ; h[7]~DUPLICATE                       ; clk          ; clk         ; 0.000        ; 0.425      ; 0.931      ;
+; 0.509 ; hd_r[7]                              ; h[15]                                ; clk          ; clk         ; 0.000        ; 0.420      ; 0.929      ;
+; 0.509 ; hd_r[7]                              ; h[7]                                 ; clk          ; clk         ; 0.000        ; 0.423      ; 0.932      ;
+; 0.509 ; win[23]~DUPLICATE                    ; win[31]                              ; clk          ; clk         ; 0.000        ; 0.480      ; 0.989      ;
+; 0.513 ; win[16]~DUPLICATE                    ; win[24]                              ; clk          ; clk         ; 0.000        ; 0.492      ; 1.005      ;
+; 0.515 ; win[60]                              ; win[68]                              ; clk          ; clk         ; 0.000        ; 0.087      ; 0.602      ;
+; 0.515 ; mac_lut:g_lut.u_core|g_pipe.p_r[280] ; mac_lut:g_lut.u_core|sn_r[56]        ; clk          ; clk         ; 0.000        ; 0.072      ; 0.587      ;
+; 0.518 ; win[16]~DUPLICATE                    ; win[24]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.489      ; 1.007      ;
+; 0.518 ; win[18]~DUPLICATE                    ; win[26]                              ; clk          ; clk         ; 0.000        ; 0.474      ; 0.992      ;
+; 0.520 ; win[21]~DUPLICATE                    ; win[29]                              ; clk          ; clk         ; 0.000        ; 0.467      ; 0.987      ;
+; 0.525 ; win[21]~DUPLICATE                    ; win[29]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.461      ; 0.986      ;
+; 0.530 ; mac_lut:g_lut.u_core|g_pipe.p_r[272] ; mac_lut:g_lut.u_core|s_r[98]         ; clk          ; clk         ; 0.000        ; 0.072      ; 0.602      ;
+; 0.534 ; win[98]~DUPLICATE                    ; win[106]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.092      ; 0.626      ;
+; 0.538 ; win[98]~DUPLICATE                    ; win[106]                             ; clk          ; clk         ; 0.000        ; 0.089      ; 0.627      ;
+; 0.546 ; win[15]                              ; mac_lut:g_lut.u_core|g_pipe.p_r[300] ; clk          ; clk         ; 0.000        ; 0.461      ; 1.007      ;
+; 0.547 ; win[52]~DUPLICATE                    ; win[60]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.089      ; 0.636      ;
+; 0.547 ; win[22]                              ; win[30]                              ; clk          ; clk         ; 0.000        ; 0.491      ; 1.038      ;
+; 0.551 ; win[52]~DUPLICATE                    ; win[60]                              ; clk          ; clk         ; 0.000        ; 0.083      ; 0.634      ;
+; 0.552 ; mac_lut:g_lut.u_core|g_pipe.p_r[44]  ; mac_lut:g_lut.u_core|s_r[12]         ; clk          ; clk         ; 0.000        ; 0.078      ; 0.630      ;
+; 0.554 ; mac_lut:g_lut.u_core|g_pipe.p_r[41]  ; mac_lut:g_lut.u_core|s_r[9]          ; clk          ; clk         ; 0.000        ; 0.068      ; 0.622      ;
+; 0.556 ; h[7]~DUPLICATE                       ; mac_lut:g_lut.u_core|g_pipe.p_r[275] ; clk          ; clk         ; 0.000        ; 0.464      ; 1.020      ;
+; 0.557 ; win[31]                              ; win[39]                              ; clk          ; clk         ; 0.000        ; 0.079      ; 0.636      ;
+; 0.569 ; mac_lut:g_lut.u_core|g_pipe.p_r[281] ; mac_lut:g_lut.u_core|sn_r[57]        ; clk          ; clk         ; 0.000        ; 0.065      ; 0.634      ;
+; 0.572 ; win[27]                              ; win[35]                              ; clk          ; clk         ; 0.000        ; 0.103      ; 0.675      ;
+; 0.580 ; win[25]~DUPLICATE                    ; win[33]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.089      ; 0.669      ;
+; 0.584 ; win[25]~DUPLICATE                    ; win[33]                              ; clk          ; clk         ; 0.000        ; 0.086      ; 0.670      ;
+; 0.587 ; h[19]~DUPLICATE                      ; mac_lut:g_lut.u_core|g_pipe.p_r[135] ; clk          ; clk         ; 0.000        ; 0.469      ; 1.056      ;
+; 0.604 ; win[50]                              ; win[58]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.087      ; 0.691      ;
+; 0.604 ; win[48]                              ; win[56]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.088      ; 0.692      ;
+; 0.606 ; win[4]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[160] ; clk          ; clk         ; 0.000        ; 0.466      ; 1.072      ;
+; 0.607 ; win[15]~DUPLICATE                    ; mac_lut:g_lut.u_core|g_pipe.p_r[285] ; clk          ; clk         ; 0.000        ; 0.471      ; 1.078      ;
+; 0.609 ; win[50]                              ; win[58]                              ; clk          ; clk         ; 0.000        ; 0.084      ; 0.693      ;
+; 0.609 ; win[48]                              ; win[56]                              ; clk          ; clk         ; 0.000        ; 0.085      ; 0.694      ;
++-------+--------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
+-----------------------------------------------
+; Slow 1100mV 85C Model Metastability Summary ;
+-----------------------------------------------
+Design MTBF is not calculated because the design doesn't meet its timing requirements.
+
+
+
++--------------------------------------------------+
+; Slow 1100mV 0C Model Fmax Summary                ;
++------------+-----------------+------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 144.36 MHz ; 144.36 MHz      ; clk        ;      ;
++------------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++------------------------------------+
+; Slow 1100mV 0C Model Setup Summary ;
++-------+--------+-------------------+
+; Clock ; Slack  ; End Point TNS     ;
++-------+--------+-------------------+
+; clk   ; -4.427 ; -1626.203         ;
++-------+--------+-------------------+
+
+
++-----------------------------------+
+; Slow 1100mV 0C Model Hold Summary ;
++-------+-------+-------------------+
+; Clock ; Slack ; End Point TNS     ;
++-------+-------+-------------------+
+; clk   ; 0.232 ; 0.000             ;
++-------+-------+-------------------+
+
+
+-----------------------------------------
+; Slow 1100mV 0C Model Recovery Summary ;
+-----------------------------------------
+No paths to report.
+
+
+----------------------------------------
+; Slow 1100mV 0C Model Removal Summary ;
+----------------------------------------
+No paths to report.
+
+
++--------------------------------------------------+
+; Slow 1100mV 0C Model Minimum Pulse Width Summary ;
++-------+-------+----------------------------------+
+; Clock ; Slack ; End Point TNS                    ;
++-------+-------+----------------------------------+
+; clk   ; 0.534 ; 0.000                            ;
++-------+-------+----------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow 1100mV 0C Model Setup: 'clk'                                                                                                        ;
++--------+------------------------------+----------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                    ; To Node                    ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+------------------------------+----------------------------+--------------+-------------+--------------+------------+------------+
+; -4.427 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.672      ;
+; -4.363 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.608      ;
+; -4.362 ; mac_lut:g_lut.u_core|s_r[28] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.079     ; 6.613      ;
+; -4.314 ; mac_lut:g_lut.u_core|s_r[29] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.079     ; 6.565      ;
+; -4.298 ; mac_lut:g_lut.u_core|s_r[28] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.079     ; 6.549      ;
+; -4.293 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[19] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.533      ;
+; -4.276 ; mac_lut:g_lut.u_core|s_r[19] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.521      ;
+; -4.274 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[17] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.514      ;
+; -4.273 ; mac_lut:g_lut.u_core|s_r[74] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.518      ;
+; -4.265 ; mac_lut:g_lut.u_core|s_r[17] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.079     ; 6.516      ;
+; -4.252 ; mac_lut:g_lut.u_core|s_r[30] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.080     ; 6.502      ;
+; -4.250 ; mac_lut:g_lut.u_core|s_r[29] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.079     ; 6.501      ;
+; -4.248 ; mac_lut:g_lut.u_core|s_r[26] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.493      ;
+; -4.230 ; mac_lut:g_lut.u_core|s_r[18] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.079     ; 6.481      ;
+; -4.228 ; mac_lut:g_lut.u_core|s_r[28] ; mac_lut:g_lut.u_core|c[19] ; clk          ; clk         ; 2.500        ; -0.084     ; 6.474      ;
+; -4.224 ; mac_lut:g_lut.u_core|s_r[25] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.469      ;
+; -4.222 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[15] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.462      ;
+; -4.217 ; mac_lut:g_lut.u_core|s_r[21] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.079     ; 6.468      ;
+; -4.213 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[14] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.458      ;
+; -4.212 ; mac_lut:g_lut.u_core|s_r[19] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.457      ;
+; -4.209 ; mac_lut:g_lut.u_core|s_r[74] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.454      ;
+; -4.209 ; mac_lut:g_lut.u_core|s_r[28] ; mac_lut:g_lut.u_core|c[17] ; clk          ; clk         ; 2.500        ; -0.084     ; 6.455      ;
+; -4.201 ; mac_lut:g_lut.u_core|s_r[17] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.079     ; 6.452      ;
+; -4.188 ; mac_lut:g_lut.u_core|s_r[30] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.080     ; 6.438      ;
+; -4.187 ; mac_lut:g_lut.u_core|s_r[72] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.432      ;
+; -4.184 ; mac_lut:g_lut.u_core|s_r[26] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.429      ;
+; -4.181 ; mac_lut:g_lut.u_core|s_r[20] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.426      ;
+; -4.180 ; mac_lut:g_lut.u_core|s_r[29] ; mac_lut:g_lut.u_core|c[19] ; clk          ; clk         ; 2.500        ; -0.084     ; 6.426      ;
+; -4.171 ; mac_lut:g_lut.u_core|s_r[73] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.084     ; 6.417      ;
+; -4.166 ; mac_lut:g_lut.u_core|s_r[18] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.079     ; 6.417      ;
+; -4.161 ; mac_lut:g_lut.u_core|s_r[29] ; mac_lut:g_lut.u_core|c[17] ; clk          ; clk         ; 2.500        ; -0.084     ; 6.407      ;
+; -4.160 ; mac_lut:g_lut.u_core|s_r[25] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.405      ;
+; -4.157 ; mac_lut:g_lut.u_core|s_r[28] ; mac_lut:g_lut.u_core|c[15] ; clk          ; clk         ; 2.500        ; -0.084     ; 6.403      ;
+; -4.153 ; mac_lut:g_lut.u_core|s_r[21] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.079     ; 6.404      ;
+; -4.142 ; mac_lut:g_lut.u_core|s_r[19] ; mac_lut:g_lut.u_core|c[19] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.382      ;
+; -4.141 ; mac_lut:g_lut.u_core|s_r[24] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.386      ;
+; -4.140 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[12] ; clk          ; clk         ; 2.500        ; -0.089     ; 6.381      ;
+; -4.139 ; mac_lut:g_lut.u_core|s_r[74] ; mac_lut:g_lut.u_core|c[19] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.379      ;
+; -4.131 ; mac_lut:g_lut.u_core|s_r[17] ; mac_lut:g_lut.u_core|c[19] ; clk          ; clk         ; 2.500        ; -0.084     ; 6.377      ;
+; -4.126 ; mac_lut:g_lut.u_core|s_r[57] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.094     ; 6.362      ;
+; -4.123 ; mac_lut:g_lut.u_core|s_r[72] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.368      ;
+; -4.123 ; mac_lut:g_lut.u_core|s_r[19] ; mac_lut:g_lut.u_core|c[17] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.363      ;
+; -4.120 ; mac_lut:g_lut.u_core|s_r[74] ; mac_lut:g_lut.u_core|c[17] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.360      ;
+; -4.118 ; mac_lut:g_lut.u_core|s_r[30] ; mac_lut:g_lut.u_core|c[19] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.363      ;
+; -4.117 ; mac_lut:g_lut.u_core|s_r[20] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.362      ;
+; -4.116 ; mac_lut:g_lut.u_core|s_r[22] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.079     ; 6.367      ;
+; -4.115 ; mac_lut:g_lut.u_core|s_r[28] ; mac_lut:g_lut.u_core|c[14] ; clk          ; clk         ; 2.500        ; -0.079     ; 6.366      ;
+; -4.114 ; mac_lut:g_lut.u_core|s_r[26] ; mac_lut:g_lut.u_core|c[19] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.354      ;
+; -4.113 ; mac_lut:g_lut.u_core|s_r[64] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.109     ; 6.334      ;
+; -4.112 ; mac_lut:g_lut.u_core|s_r[17] ; mac_lut:g_lut.u_core|c[17] ; clk          ; clk         ; 2.500        ; -0.084     ; 6.358      ;
+; -4.110 ; mac_lut:g_lut.u_core|s_r[17] ; mac_lut:g_lut.u_core|c[14] ; clk          ; clk         ; 2.500        ; -0.079     ; 6.361      ;
+; -4.109 ; mac_lut:g_lut.u_core|s_r[29] ; mac_lut:g_lut.u_core|c[15] ; clk          ; clk         ; 2.500        ; -0.084     ; 6.355      ;
+; -4.107 ; mac_lut:g_lut.u_core|s_r[73] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.084     ; 6.353      ;
+; -4.099 ; mac_lut:g_lut.u_core|s_r[30] ; mac_lut:g_lut.u_core|c[17] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.344      ;
+; -4.096 ; mac_lut:g_lut.u_core|s_r[18] ; mac_lut:g_lut.u_core|c[19] ; clk          ; clk         ; 2.500        ; -0.084     ; 6.342      ;
+; -4.095 ; mac_lut:g_lut.u_core|s_r[26] ; mac_lut:g_lut.u_core|c[17] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.335      ;
+; -4.090 ; mac_lut:g_lut.u_core|s_r[25] ; mac_lut:g_lut.u_core|c[19] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.330      ;
+; -4.083 ; mac_lut:g_lut.u_core|s_r[21] ; mac_lut:g_lut.u_core|c[19] ; clk          ; clk         ; 2.500        ; -0.084     ; 6.329      ;
+; -4.077 ; mac_lut:g_lut.u_core|s_r[24] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.322      ;
+; -4.077 ; mac_lut:g_lut.u_core|s_r[18] ; mac_lut:g_lut.u_core|c[17] ; clk          ; clk         ; 2.500        ; -0.084     ; 6.323      ;
+; -4.076 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[13] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.316      ;
+; -4.072 ; mac_lut:g_lut.u_core|s_r[50] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.095     ; 6.307      ;
+; -4.071 ; mac_lut:g_lut.u_core|s_r[19] ; mac_lut:g_lut.u_core|c[15] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.311      ;
+; -4.071 ; mac_lut:g_lut.u_core|s_r[25] ; mac_lut:g_lut.u_core|c[17] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.311      ;
+; -4.070 ; mac_lut:g_lut.u_core|s_r[59] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.100     ; 6.300      ;
+; -4.069 ; mac_lut:g_lut.u_core|s_r[25] ; mac_lut:g_lut.u_core|c[14] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.314      ;
+; -4.068 ; mac_lut:g_lut.u_core|s_r[74] ; mac_lut:g_lut.u_core|c[15] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.308      ;
+; -4.064 ; mac_lut:g_lut.u_core|s_r[21] ; mac_lut:g_lut.u_core|c[17] ; clk          ; clk         ; 2.500        ; -0.084     ; 6.310      ;
+; -4.062 ; mac_lut:g_lut.u_core|s_r[19] ; mac_lut:g_lut.u_core|c[14] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.307      ;
+; -4.062 ; mac_lut:g_lut.u_core|s_r[57] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.094     ; 6.298      ;
+; -4.060 ; mac_lut:g_lut.u_core|s_r[17] ; mac_lut:g_lut.u_core|c[15] ; clk          ; clk         ; 2.500        ; -0.084     ; 6.306      ;
+; -4.053 ; mac_lut:g_lut.u_core|s_r[72] ; mac_lut:g_lut.u_core|c[19] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.293      ;
+; -4.052 ; mac_lut:g_lut.u_core|s_r[22] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.079     ; 6.303      ;
+; -4.049 ; mac_lut:g_lut.u_core|s_r[64] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.109     ; 6.270      ;
+; -4.047 ; mac_lut:g_lut.u_core|s_r[30] ; mac_lut:g_lut.u_core|c[15] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.292      ;
+; -4.047 ; mac_lut:g_lut.u_core|s_r[20] ; mac_lut:g_lut.u_core|c[19] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.287      ;
+; -4.043 ; mac_lut:g_lut.u_core|s_r[26] ; mac_lut:g_lut.u_core|c[15] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.283      ;
+; -4.043 ; mac_lut:g_lut.u_core|s_r[66] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.109     ; 6.264      ;
+; -4.038 ; mac_lut:g_lut.u_core|s_r[18] ; mac_lut:g_lut.u_core|c[14] ; clk          ; clk         ; 2.500        ; -0.079     ; 6.289      ;
+; -4.037 ; mac_lut:g_lut.u_core|s_r[73] ; mac_lut:g_lut.u_core|c[19] ; clk          ; clk         ; 2.500        ; -0.089     ; 6.278      ;
+; -4.037 ; mac_lut:g_lut.u_core|s_r[17] ; mac_lut:g_lut.u_core|c[12] ; clk          ; clk         ; 2.500        ; -0.083     ; 6.284      ;
+; -4.034 ; mac_lut:g_lut.u_core|s_r[72] ; mac_lut:g_lut.u_core|c[17] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.274      ;
+; -4.034 ; mac_lut:g_lut.u_core|s_r[26] ; mac_lut:g_lut.u_core|c[14] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.279      ;
+; -4.032 ; mac_lut:g_lut.u_core|s_r[57] ; mac_lut:g_lut.u_core|c[14] ; clk          ; clk         ; 2.500        ; -0.094     ; 6.268      ;
+; -4.030 ; mac_lut:g_lut.u_core|s_r[29] ; mac_lut:g_lut.u_core|c[14] ; clk          ; clk         ; 2.500        ; -0.079     ; 6.281      ;
+; -4.028 ; mac_lut:g_lut.u_core|s_r[20] ; mac_lut:g_lut.u_core|c[17] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.268      ;
+; -4.025 ; mac_lut:g_lut.u_core|s_r[18] ; mac_lut:g_lut.u_core|c[15] ; clk          ; clk         ; 2.500        ; -0.084     ; 6.271      ;
+; -4.025 ; mac_lut:g_lut.u_core|s_r[60] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.099     ; 6.256      ;
+; -4.019 ; mac_lut:g_lut.u_core|s_r[25] ; mac_lut:g_lut.u_core|c[15] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.259      ;
+; -4.019 ; mac_lut:g_lut.u_core|s_r[64] ; mac_lut:g_lut.u_core|c[14] ; clk          ; clk         ; 2.500        ; -0.109     ; 6.240      ;
+; -4.018 ; mac_lut:g_lut.u_core|s_r[73] ; mac_lut:g_lut.u_core|c[17] ; clk          ; clk         ; 2.500        ; -0.089     ; 6.259      ;
+; -4.012 ; mac_lut:g_lut.u_core|s_r[21] ; mac_lut:g_lut.u_core|c[15] ; clk          ; clk         ; 2.500        ; -0.084     ; 6.258      ;
+; -4.008 ; mac_lut:g_lut.u_core|s_r[50] ; mac_lut:g_lut.u_core|c[16] ; clk          ; clk         ; 2.500        ; -0.095     ; 6.243      ;
+; -4.007 ; mac_lut:g_lut.u_core|s_r[24] ; mac_lut:g_lut.u_core|c[19] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.247      ;
+; -3.999 ; mac_lut:g_lut.u_core|s_r[24] ; mac_lut:g_lut.u_core|c[14] ; clk          ; clk         ; 2.500        ; -0.085     ; 6.244      ;
+; -3.998 ; mac_lut:g_lut.u_core|s_r[27] ; mac_lut:g_lut.u_core|c[11] ; clk          ; clk         ; 2.500        ; -0.090     ; 6.238      ;
+; -3.996 ; mac_lut:g_lut.u_core|s_r[75] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.079     ; 6.247      ;
+; -3.996 ; mac_lut:g_lut.u_core|s_r[25] ; mac_lut:g_lut.u_core|c[12] ; clk          ; clk         ; 2.500        ; -0.089     ; 6.237      ;
+; -3.996 ; mac_lut:g_lut.u_core|s_r[51] ; mac_lut:g_lut.u_core|c[18] ; clk          ; clk         ; 2.500        ; -0.109     ; 6.217      ;
+; -3.992 ; mac_lut:g_lut.u_core|s_r[57] ; mac_lut:g_lut.u_core|c[19] ; clk          ; clk         ; 2.500        ; -0.099     ; 6.223      ;
++--------+------------------------------+----------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow 1100mV 0C Model Hold: 'clk'                                                                                                                          ;
++-------+--------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                            ; To Node                              ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+--------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.232 ; mac_lut:g_lut.u_core|g_pipe.p_r[282] ; mac_lut:g_lut.u_core|sn_r[58]        ; clk          ; clk         ; 0.000        ; 0.075      ; 0.307      ;
+; 0.327 ; x_r[4]                               ; win[4]                               ; clk          ; clk         ; 0.000        ; 0.435      ; 0.762      ;
+; 0.367 ; win[17]~DUPLICATE                    ; win[25]                              ; clk          ; clk         ; 0.000        ; 0.475      ; 0.842      ;
+; 0.372 ; win[17]~DUPLICATE                    ; win[25]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.469      ; 0.841      ;
+; 0.376 ; mac_lut:g_lut.u_core|g_pipe.p_r[274] ; mac_lut:g_lut.u_core|s_r[100]        ; clk          ; clk         ; 0.000        ; 0.074      ; 0.450      ;
+; 0.384 ; mac_lut:g_lut.u_core|g_pipe.v0       ; mac_lut:g_lut.u_core|v1              ; clk          ; clk         ; 0.000        ; 0.066      ; 0.450      ;
+; 0.385 ; win_v                                ; mac_lut:g_lut.u_core|g_pipe.v0       ; clk          ; clk         ; 0.000        ; 0.077      ; 0.462      ;
+; 0.400 ; mac_lut:g_lut.u_core|g_pipe.p_r[43]  ; mac_lut:g_lut.u_core|s_r[11]         ; clk          ; clk         ; 0.000        ; 0.074      ; 0.474      ;
+; 0.403 ; win[6]                               ; win[14]                              ; clk          ; clk         ; 0.000        ; 0.490      ; 0.893      ;
+; 0.408 ; win[6]                               ; win[14]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.484      ; 0.892      ;
+; 0.413 ; win[19]~DUPLICATE                    ; win[27]                              ; clk          ; clk         ; 0.000        ; 0.491      ; 0.904      ;
+; 0.413 ; win[103]~DUPLICATE                   ; win[111]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.088      ; 0.501      ;
+; 0.414 ; win[72]                              ; win[80]                              ; clk          ; clk         ; 0.000        ; 0.079      ; 0.493      ;
+; 0.416 ; win[59]                              ; win[67]                              ; clk          ; clk         ; 0.000        ; 0.088      ; 0.504      ;
+; 0.416 ; win[1]                               ; win[9]                               ; clk          ; clk         ; 0.000        ; 0.079      ; 0.495      ;
+; 0.418 ; win[51]                              ; win[59]                              ; clk          ; clk         ; 0.000        ; 0.084      ; 0.502      ;
+; 0.418 ; win[103]~DUPLICATE                   ; win[111]                             ; clk          ; clk         ; 0.000        ; 0.082      ; 0.500      ;
+; 0.420 ; mac_lut:g_lut.u_core|g_pipe.p_r[283] ; mac_lut:g_lut.u_core|sn_r[59]        ; clk          ; clk         ; 0.000        ; 0.065      ; 0.485      ;
+; 0.421 ; win[59]                              ; win[67]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.084      ; 0.505      ;
+; 0.421 ; mac_lut:g_lut.u_core|v1              ; mac_lut:g_lut.u_core|valid_out       ; clk          ; clk         ; 0.000        ; 0.076      ; 0.497      ;
+; 0.421 ; win[106]                             ; win[114]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.089      ; 0.510      ;
+; 0.422 ; h[16]                                ; mac_lut:g_lut.u_core|g_pipe.p_r[160] ; clk          ; clk         ; 0.000        ; 0.484      ; 0.906      ;
+; 0.426 ; win[106]                             ; win[114]                             ; clk          ; clk         ; 0.000        ; 0.085      ; 0.511      ;
+; 0.426 ; win[34]~DUPLICATE                    ; win[42]                              ; clk          ; clk         ; 0.000        ; 0.080      ; 0.506      ;
+; 0.426 ; win[10]~DUPLICATE                    ; win[18]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.079      ; 0.505      ;
+; 0.430 ; win[53]                              ; win[61]                              ; clk          ; clk         ; 0.000        ; 0.083      ; 0.513      ;
+; 0.432 ; win[10]~DUPLICATE                    ; win[18]                              ; clk          ; clk         ; 0.000        ; 0.074      ; 0.506      ;
+; 0.433 ; win[74]                              ; win[82]                              ; clk          ; clk         ; 0.000        ; 0.080      ; 0.513      ;
+; 0.438 ; hd_r[6]                              ; h[126]                               ; clk          ; clk         ; 0.000        ; 0.083      ; 0.521      ;
+; 0.439 ; win[54]~DUPLICATE                    ; win[62]                              ; clk          ; clk         ; 0.000        ; 0.084      ; 0.523      ;
+; 0.439 ; win[107]                             ; win[115]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.089      ; 0.528      ;
+; 0.440 ; hd_r[6]                              ; h[78]~DUPLICATE                      ; clk          ; clk         ; 0.000        ; 0.077      ; 0.517      ;
+; 0.442 ; win[33]                              ; win[41]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.084      ; 0.526      ;
+; 0.444 ; win[54]~DUPLICATE                    ; win[62]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.080      ; 0.524      ;
+; 0.444 ; hd_r[6]                              ; h[78]                                ; clk          ; clk         ; 0.000        ; 0.074      ; 0.518      ;
+; 0.445 ; win[107]                             ; win[115]                             ; clk          ; clk         ; 0.000        ; 0.082      ; 0.527      ;
+; 0.447 ; win[102]~DUPLICATE                   ; win[110]                             ; clk          ; clk         ; 0.000        ; 0.075      ; 0.522      ;
+; 0.447 ; win[33]                              ; win[41]                              ; clk          ; clk         ; 0.000        ; 0.080      ; 0.527      ;
+; 0.447 ; win[2]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[85]  ; clk          ; clk         ; 0.000        ; 0.478      ; 0.925      ;
+; 0.451 ; win[30]                              ; win[38]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.085      ; 0.536      ;
+; 0.451 ; win[99]                              ; win[107]                             ; clk          ; clk         ; 0.000        ; 0.078      ; 0.529      ;
+; 0.452 ; win[37]                              ; win[45]                              ; clk          ; clk         ; 0.000        ; 0.086      ; 0.538      ;
+; 0.456 ; win[30]                              ; win[38]                              ; clk          ; clk         ; 0.000        ; 0.081      ; 0.537      ;
+; 0.460 ; win[110]                             ; win[118]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.085      ; 0.545      ;
+; 0.461 ; hd_r[7]                              ; h[23]~DUPLICATE                      ; clk          ; clk         ; 0.000        ; 0.412      ; 0.873      ;
+; 0.462 ; win[55]                              ; win[63]                              ; clk          ; clk         ; 0.000        ; 0.088      ; 0.550      ;
+; 0.465 ; win[110]                             ; win[118]                             ; clk          ; clk         ; 0.000        ; 0.079      ; 0.544      ;
+; 0.465 ; hd_r[7]                              ; h[23]                                ; clk          ; clk         ; 0.000        ; 0.409      ; 0.874      ;
+; 0.466 ; win[26]                              ; win[34]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.085      ; 0.551      ;
+; 0.467 ; win[58]                              ; win[66]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.089      ; 0.556      ;
+; 0.467 ; win[23]~DUPLICATE                    ; win[31]                              ; clk          ; clk         ; 0.000        ; 0.486      ; 0.953      ;
+; 0.468 ; win[55]                              ; win[63]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.083      ; 0.551      ;
+; 0.470 ; win[16]~DUPLICATE                    ; win[24]                              ; clk          ; clk         ; 0.000        ; 0.499      ; 0.969      ;
+; 0.471 ; win[26]                              ; win[34]                              ; clk          ; clk         ; 0.000        ; 0.079      ; 0.550      ;
+; 0.472 ; win[58]                              ; win[66]                              ; clk          ; clk         ; 0.000        ; 0.085      ; 0.557      ;
+; 0.473 ; win[32]                              ; win[40]                              ; clk          ; clk         ; 0.000        ; 0.082      ; 0.555      ;
+; 0.474 ; win[49]                              ; win[57]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.083      ; 0.557      ;
+; 0.475 ; win[16]~DUPLICATE                    ; win[24]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.495      ; 0.970      ;
+; 0.476 ; win[63]~DUPLICATE                    ; win[71]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.089      ; 0.565      ;
+; 0.476 ; win[18]~DUPLICATE                    ; win[26]                              ; clk          ; clk         ; 0.000        ; 0.478      ; 0.954      ;
+; 0.478 ; win[62]~DUPLICATE                    ; win[70]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.090      ; 0.568      ;
+; 0.478 ; win[32]                              ; win[40]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.076      ; 0.554      ;
+; 0.479 ; win[49]                              ; win[57]                              ; clk          ; clk         ; 0.000        ; 0.079      ; 0.558      ;
+; 0.481 ; win[21]~DUPLICATE                    ; win[29]                              ; clk          ; clk         ; 0.000        ; 0.471      ; 0.952      ;
+; 0.481 ; win[2]                               ; win[10]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.085      ; 0.566      ;
+; 0.482 ; win[63]~DUPLICATE                    ; win[71]                              ; clk          ; clk         ; 0.000        ; 0.082      ; 0.564      ;
+; 0.482 ; win[15]                              ; mac_lut:g_lut.u_core|g_pipe.p_r[300] ; clk          ; clk         ; 0.000        ; 0.467      ; 0.949      ;
+; 0.482 ; win[81]                              ; win[89]                              ; clk          ; clk         ; 0.000        ; 0.086      ; 0.568      ;
+; 0.483 ; win[62]~DUPLICATE                    ; win[70]                              ; clk          ; clk         ; 0.000        ; 0.084      ; 0.567      ;
+; 0.486 ; hd_r[7]                              ; h[15]~DUPLICATE                      ; clk          ; clk         ; 0.000        ; 0.424      ; 0.910      ;
+; 0.486 ; win[21]~DUPLICATE                    ; win[29]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.465      ; 0.951      ;
+; 0.487 ; hd_r[7]                              ; h[7]~DUPLICATE                       ; clk          ; clk         ; 0.000        ; 0.427      ; 0.914      ;
+; 0.487 ; win[2]                               ; win[10]                              ; clk          ; clk         ; 0.000        ; 0.078      ; 0.565      ;
+; 0.488 ; win[81]                              ; win[89]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.079      ; 0.567      ;
+; 0.489 ; hd_r[7]                              ; h[15]                                ; clk          ; clk         ; 0.000        ; 0.421      ; 0.910      ;
+; 0.491 ; hd_r[7]                              ; h[7]                                 ; clk          ; clk         ; 0.000        ; 0.423      ; 0.914      ;
+; 0.491 ; win[22]                              ; win[30]                              ; clk          ; clk         ; 0.000        ; 0.497      ; 0.988      ;
+; 0.494 ; win[56]                              ; win[64]                              ; clk          ; clk         ; 0.000        ; 0.083      ; 0.577      ;
+; 0.497 ; h[7]~DUPLICATE                       ; mac_lut:g_lut.u_core|g_pipe.p_r[275] ; clk          ; clk         ; 0.000        ; 0.469      ; 0.966      ;
+; 0.504 ; mac_lut:g_lut.u_core|g_pipe.p_r[280] ; mac_lut:g_lut.u_core|sn_r[56]        ; clk          ; clk         ; 0.000        ; 0.071      ; 0.575      ;
+; 0.505 ; win[60]                              ; win[68]                              ; clk          ; clk         ; 0.000        ; 0.084      ; 0.589      ;
+; 0.517 ; h[19]~DUPLICATE                      ; mac_lut:g_lut.u_core|g_pipe.p_r[135] ; clk          ; clk         ; 0.000        ; 0.474      ; 0.991      ;
+; 0.525 ; mac_lut:g_lut.u_core|g_pipe.p_r[272] ; mac_lut:g_lut.u_core|s_r[98]         ; clk          ; clk         ; 0.000        ; 0.070      ; 0.595      ;
+; 0.526 ; win[98]~DUPLICATE                    ; win[106]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.090      ; 0.616      ;
+; 0.531 ; win[98]~DUPLICATE                    ; win[106]                             ; clk          ; clk         ; 0.000        ; 0.086      ; 0.617      ;
+; 0.534 ; win[52]~DUPLICATE                    ; win[60]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.085      ; 0.619      ;
+; 0.539 ; win[52]~DUPLICATE                    ; win[60]                              ; clk          ; clk         ; 0.000        ; 0.079      ; 0.618      ;
+; 0.542 ; win[27]                              ; win[35]                              ; clk          ; clk         ; 0.000        ; 0.103      ; 0.645      ;
+; 0.547 ; win[15]~DUPLICATE                    ; mac_lut:g_lut.u_core|g_pipe.p_r[285] ; clk          ; clk         ; 0.000        ; 0.478      ; 1.025      ;
+; 0.551 ; win[31]                              ; win[39]                              ; clk          ; clk         ; 0.000        ; 0.075      ; 0.626      ;
+; 0.562 ; mac_lut:g_lut.u_core|g_pipe.p_r[44]  ; mac_lut:g_lut.u_core|s_r[12]         ; clk          ; clk         ; 0.000        ; 0.078      ; 0.640      ;
+; 0.563 ; mac_lut:g_lut.u_core|g_pipe.p_r[41]  ; mac_lut:g_lut.u_core|s_r[9]          ; clk          ; clk         ; 0.000        ; 0.068      ; 0.631      ;
+; 0.572 ; win[25]~DUPLICATE                    ; win[33]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.085      ; 0.657      ;
+; 0.575 ; mac_lut:g_lut.u_core|g_pipe.p_r[281] ; mac_lut:g_lut.u_core|sn_r[57]        ; clk          ; clk         ; 0.000        ; 0.065      ; 0.640      ;
+; 0.577 ; win[25]~DUPLICATE                    ; win[33]                              ; clk          ; clk         ; 0.000        ; 0.081      ; 0.658      ;
+; 0.578 ; win[4]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[160] ; clk          ; clk         ; 0.000        ; 0.470      ; 1.048      ;
+; 0.585 ; h[15]                                ; mac_lut:g_lut.u_core|g_pipe.p_r[275] ; clk          ; clk         ; 0.000        ; 0.475      ; 1.060      ;
+; 0.593 ; win[50]                              ; win[58]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.085      ; 0.678      ;
+; 0.596 ; mac_lut:g_lut.u_core|g_pipe.p_r[273] ; mac_lut:g_lut.u_core|s_r[99]         ; clk          ; clk         ; 0.000        ; 0.080      ; 0.676      ;
+; 0.598 ; win[50]                              ; win[58]                              ; clk          ; clk         ; 0.000        ; 0.081      ; 0.679      ;
++-------+--------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
+----------------------------------------------
+; Slow 1100mV 0C Model Metastability Summary ;
+----------------------------------------------
+Design MTBF is not calculated because the design doesn't meet its timing requirements.
+
+
+
++-------------------------------------+
+; Fast 1100mV 85C Model Setup Summary ;
++-------+--------+--------------------+
+; Clock ; Slack  ; End Point TNS      ;
++-------+--------+--------------------+
+; clk   ; -1.424 ; -404.528           ;
++-------+--------+--------------------+
+
+
++------------------------------------+
+; Fast 1100mV 85C Model Hold Summary ;
++-------+-------+--------------------+
+; Clock ; Slack ; End Point TNS      ;
++-------+-------+--------------------+
+; clk   ; 0.152 ; 0.000              ;
++-------+-------+--------------------+
+
+
+------------------------------------------
+; Fast 1100mV 85C Model Recovery Summary ;
+------------------------------------------
+No paths to report.
+
+
+-----------------------------------------
+; Fast 1100mV 85C Model Removal Summary ;
+-----------------------------------------
+No paths to report.
+
+
++---------------------------------------------------+
+; Fast 1100mV 85C Model Minimum Pulse Width Summary ;
++-------+-------+-----------------------------------+
+; Clock ; Slack ; End Point TNS                     ;
++-------+-------+-----------------------------------+
+; clk   ; 0.663 ; 0.000                             ;
++-------+-------+-----------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast 1100mV 85C Model Setup: 'clk'                                                                                                                        ;
++--------+-------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                           ; To Node                              ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+; -1.424 ; h[102]                              ; mac_lut:g_lut.u_core|g_pipe.p_r[273] ; clk          ; clk         ; 2.500        ; -0.030     ; 3.724      ;
+; -1.413 ; h[102]                              ; mac_lut:g_lut.u_core|g_pipe.p_r[274] ; clk          ; clk         ; 2.500        ; -0.029     ; 3.714      ;
+; -1.329 ; h[102]                              ; mac_lut:g_lut.u_core|g_pipe.p_r[272] ; clk          ; clk         ; 2.500        ; -0.028     ; 3.631      ;
+; -1.281 ; rst_r                               ; win[65]                              ; clk          ; clk         ; 2.500        ; -0.047     ; 3.564      ;
+; -1.260 ; win[103]~DUPLICATE                  ; mac_lut:g_lut.u_core|g_pipe.p_r[288] ; clk          ; clk         ; 2.500        ; -0.073     ; 3.517      ;
+; -1.247 ; win[103]~DUPLICATE                  ; mac_lut:g_lut.u_core|g_pipe.p_r[289] ; clk          ; clk         ; 2.500        ; -0.071     ; 3.506      ;
+; -1.228 ; win[111]~DUPLICATE                  ; mac_lut:g_lut.u_core|g_pipe.p_r[288] ; clk          ; clk         ; 2.500        ; -0.074     ; 3.484      ;
+; -1.215 ; win[111]~DUPLICATE                  ; mac_lut:g_lut.u_core|g_pipe.p_r[289] ; clk          ; clk         ; 2.500        ; -0.072     ; 3.473      ;
+; -1.210 ; h[92]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[303] ; clk          ; clk         ; 2.500        ; -0.056     ; 3.484      ;
+; -1.209 ; h[103]~DUPLICATE                    ; mac_lut:g_lut.u_core|g_pipe.p_r[158] ; clk          ; clk         ; 2.500        ; -0.243     ; 3.296      ;
+; -1.197 ; h[92]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[304] ; clk          ; clk         ; 2.500        ; -0.054     ; 3.473      ;
+; -1.192 ; h[103]~DUPLICATE                    ; mac_lut:g_lut.u_core|g_pipe.p_r[159] ; clk          ; clk         ; 2.500        ; -0.242     ; 3.280      ;
+; -1.168 ; h[102]                              ; mac_lut:g_lut.u_core|g_pipe.p_r[271] ; clk          ; clk         ; 2.500        ; -0.030     ; 3.468      ;
+; -1.168 ; rst_r                               ; win[95]                              ; clk          ; clk         ; 2.500        ; -0.046     ; 3.452      ;
+; -1.168 ; rst_r                               ; win[90]                              ; clk          ; clk         ; 2.500        ; -0.044     ; 3.454      ;
+; -1.168 ; rst_r                               ; win[95]~DUPLICATE                    ; clk          ; clk         ; 2.500        ; -0.044     ; 3.454      ;
+; -1.168 ; rst_r                               ; win[91]~DUPLICATE                    ; clk          ; clk         ; 2.500        ; -0.046     ; 3.452      ;
+; -1.168 ; rst_r                               ; win[91]                              ; clk          ; clk         ; 2.500        ; -0.044     ; 3.454      ;
+; -1.168 ; rst_r                               ; win[75]                              ; clk          ; clk         ; 2.500        ; -0.046     ; 3.452      ;
+; -1.168 ; rst_r                               ; win[90]~DUPLICATE                    ; clk          ; clk         ; 2.500        ; -0.046     ; 3.452      ;
+; -1.132 ; h[103]~DUPLICATE                    ; mac_lut:g_lut.u_core|g_pipe.p_r[157] ; clk          ; clk         ; 2.500        ; -0.242     ; 3.220      ;
+; -1.131 ; h[84]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[23]  ; clk          ; clk         ; 2.500        ; -0.051     ; 3.410      ;
+; -1.126 ; mac_lut:g_lut.u_core|s_r[57]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.046     ; 3.410      ;
+; -1.121 ; win[103]~DUPLICATE                  ; mac_lut:g_lut.u_core|g_pipe.p_r[287] ; clk          ; clk         ; 2.500        ; -0.072     ; 3.379      ;
+; -1.118 ; h[84]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[24]  ; clk          ; clk         ; 2.500        ; -0.049     ; 3.399      ;
+; -1.117 ; h[92]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[302] ; clk          ; clk         ; 2.500        ; -0.055     ; 3.392      ;
+; -1.108 ; h[102]                              ; mac_lut:g_lut.u_core|g_pipe.p_r[193] ; clk          ; clk         ; 2.500        ; -0.069     ; 3.369      ;
+; -1.107 ; rst_r                               ; win[79]~DUPLICATE                    ; clk          ; clk         ; 2.500        ; -0.045     ; 3.392      ;
+; -1.107 ; rst_r                               ; win[73]                              ; clk          ; clk         ; 2.500        ; -0.046     ; 3.391      ;
+; -1.106 ; mac_lut:g_lut.u_core|s_r[29]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.036     ; 3.400      ;
+; -1.106 ; rst_r                               ; win[79]                              ; clk          ; clk         ; 2.500        ; -0.045     ; 3.391      ;
+; -1.105 ; win[75]                             ; mac_lut:g_lut.u_core|g_pipe.p_r[158] ; clk          ; clk         ; 2.500        ; -0.272     ; 3.163      ;
+; -1.103 ; h[84]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[21]  ; clk          ; clk         ; 2.500        ; -0.049     ; 3.384      ;
+; -1.095 ; h[92]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[23]  ; clk          ; clk         ; 2.500        ; -0.049     ; 3.376      ;
+; -1.095 ; h[102]                              ; mac_lut:g_lut.u_core|g_pipe.p_r[194] ; clk          ; clk         ; 2.500        ; -0.067     ; 3.358      ;
+; -1.093 ; win[109]~DUPLICATE                  ; mac_lut:g_lut.u_core|g_pipe.p_r[223] ; clk          ; clk         ; 2.500        ; -0.035     ; 3.388      ;
+; -1.093 ; win[75]                             ; mac_lut:g_lut.u_core|g_pipe.p_r[159] ; clk          ; clk         ; 2.500        ; -0.271     ; 3.152      ;
+; -1.093 ; h[111]~DUPLICATE                    ; mac_lut:g_lut.u_core|g_pipe.p_r[158] ; clk          ; clk         ; 2.500        ; -0.262     ; 3.161      ;
+; -1.091 ; rst_r                               ; win[69]                              ; clk          ; clk         ; 2.500        ; -0.057     ; 3.364      ;
+; -1.091 ; rst_r                               ; win[69]~DUPLICATE                    ; clk          ; clk         ; 2.500        ; -0.056     ; 3.365      ;
+; -1.091 ; rst_r                               ; win[53]                              ; clk          ; clk         ; 2.500        ; -0.057     ; 3.364      ;
+; -1.091 ; h[95]~DUPLICATE                     ; mac_lut:g_lut.u_core|g_pipe.p_r[158] ; clk          ; clk         ; 2.500        ; -0.269     ; 3.152      ;
+; -1.090 ; h[84]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[22]  ; clk          ; clk         ; 2.500        ; -0.049     ; 3.371      ;
+; -1.090 ; rst_r                               ; win[61]                              ; clk          ; clk         ; 2.500        ; -0.057     ; 3.363      ;
+; -1.089 ; mac_lut:g_lut.u_core|s_r[57]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.044     ; 3.375      ;
+; -1.089 ; win[111]~DUPLICATE                  ; mac_lut:g_lut.u_core|g_pipe.p_r[287] ; clk          ; clk         ; 2.500        ; -0.073     ; 3.346      ;
+; -1.088 ; win[11]                             ; mac_lut:g_lut.u_core|g_pipe.p_r[143] ; clk          ; clk         ; 2.500        ; -0.180     ; 3.238      ;
+; -1.087 ; rst_r                               ; win[56]~DUPLICATE                    ; clk          ; clk         ; 2.500        ; -0.060     ; 3.357      ;
+; -1.087 ; rst_r                               ; win[64]                              ; clk          ; clk         ; 2.500        ; -0.061     ; 3.356      ;
+; -1.087 ; rst_r                               ; win[56]                              ; clk          ; clk         ; 2.500        ; -0.061     ; 3.356      ;
+; -1.087 ; rst_r                               ; win[48]                              ; clk          ; clk         ; 2.500        ; -0.060     ; 3.357      ;
+; -1.086 ; h[80]~DUPLICATE                     ; mac_lut:g_lut.u_core|g_pipe.p_r[283] ; clk          ; clk         ; 2.500        ; -0.085     ; 3.331      ;
+; -1.082 ; h[92]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[24]  ; clk          ; clk         ; 2.500        ; -0.047     ; 3.365      ;
+; -1.081 ; mac_lut:g_lut.u_core|s_r[27]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.038     ; 3.373      ;
+; -1.079 ; h[95]~DUPLICATE                     ; mac_lut:g_lut.u_core|g_pipe.p_r[159] ; clk          ; clk         ; 2.500        ; -0.268     ; 3.141      ;
+; -1.077 ; h[84]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[303] ; clk          ; clk         ; 2.500        ; -0.058     ; 3.349      ;
+; -1.077 ; win[109]~DUPLICATE                  ; mac_lut:g_lut.u_core|g_pipe.p_r[224] ; clk          ; clk         ; 2.500        ; -0.036     ; 3.371      ;
+; -1.076 ; h[111]~DUPLICATE                    ; mac_lut:g_lut.u_core|g_pipe.p_r[159] ; clk          ; clk         ; 2.500        ; -0.261     ; 3.145      ;
+; -1.075 ; win[11]                             ; mac_lut:g_lut.u_core|g_pipe.p_r[144] ; clk          ; clk         ; 2.500        ; -0.178     ; 3.227      ;
+; -1.074 ; h[80]~DUPLICATE                     ; mac_lut:g_lut.u_core|g_pipe.p_r[284] ; clk          ; clk         ; 2.500        ; -0.085     ; 3.319      ;
+; -1.070 ; h[88]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[283] ; clk          ; clk         ; 2.500        ; -0.083     ; 3.317      ;
+; -1.070 ; mac_lut:g_lut.u_core|g_pipe.p_r[16] ; mac_lut:g_lut.u_core|s_r[28]         ; clk          ; clk         ; 2.500        ; -0.175     ; 3.225      ;
+; -1.069 ; mac_lut:g_lut.u_core|s_r[29]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.034     ; 3.365      ;
+; -1.067 ; h[92]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[21]  ; clk          ; clk         ; 2.500        ; -0.047     ; 3.350      ;
+; -1.067 ; win[75]                             ; mac_lut:g_lut.u_core|g_pipe.p_r[156] ; clk          ; clk         ; 2.500        ; -0.272     ; 3.125      ;
+; -1.064 ; h[84]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[304] ; clk          ; clk         ; 2.500        ; -0.056     ; 3.338      ;
+; -1.064 ; win[91]~DUPLICATE                   ; mac_lut:g_lut.u_core|g_pipe.p_r[158] ; clk          ; clk         ; 2.500        ; -0.272     ; 3.122      ;
+; -1.059 ; h[80]~DUPLICATE                     ; mac_lut:g_lut.u_core|g_pipe.p_r[281] ; clk          ; clk         ; 2.500        ; -0.085     ; 3.304      ;
+; -1.058 ; mac_lut:g_lut.u_core|s_r[60]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.048     ; 3.340      ;
+; -1.058 ; h[88]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[284] ; clk          ; clk         ; 2.500        ; -0.083     ; 3.305      ;
+; -1.055 ; rst_r                               ; win[70]~DUPLICATE                    ; clk          ; clk         ; 2.500        ; -0.050     ; 3.335      ;
+; -1.055 ; rst_r                               ; win[62]                              ; clk          ; clk         ; 2.500        ; -0.051     ; 3.334      ;
+; -1.055 ; rst_r                               ; win[62]~DUPLICATE                    ; clk          ; clk         ; 2.500        ; -0.052     ; 3.333      ;
+; -1.055 ; rst_r                               ; win[54]~DUPLICATE                    ; clk          ; clk         ; 2.500        ; -0.050     ; 3.335      ;
+; -1.054 ; h[92]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[22]  ; clk          ; clk         ; 2.500        ; -0.047     ; 3.337      ;
+; -1.054 ; rst_r                               ; win[54]                              ; clk          ; clk         ; 2.500        ; -0.052     ; 3.332      ;
+; -1.054 ; rst_r                               ; win[70]                              ; clk          ; clk         ; 2.500        ; -0.052     ; 3.332      ;
+; -1.054 ; win[75]                             ; mac_lut:g_lut.u_core|g_pipe.p_r[157] ; clk          ; clk         ; 2.500        ; -0.271     ; 3.113      ;
+; -1.053 ; h[95]~DUPLICATE                     ; mac_lut:g_lut.u_core|g_pipe.p_r[156] ; clk          ; clk         ; 2.500        ; -0.269     ; 3.114      ;
+; -1.052 ; win[101]                            ; mac_lut:g_lut.u_core|g_pipe.p_r[223] ; clk          ; clk         ; 2.500        ; -0.063     ; 3.319      ;
+; -1.052 ; win[91]~DUPLICATE                   ; mac_lut:g_lut.u_core|g_pipe.p_r[159] ; clk          ; clk         ; 2.500        ; -0.271     ; 3.111      ;
+; -1.048 ; h[87]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[158] ; clk          ; clk         ; 2.500        ; -0.271     ; 3.107      ;
+; -1.048 ; h[80]~DUPLICATE                     ; mac_lut:g_lut.u_core|g_pipe.p_r[282] ; clk          ; clk         ; 2.500        ; -0.086     ; 3.292      ;
+; -1.047 ; win[11]                             ; mac_lut:g_lut.u_core|g_pipe.p_r[142] ; clk          ; clk         ; 2.500        ; -0.178     ; 3.199      ;
+; -1.047 ; win[119]                            ; mac_lut:g_lut.u_core|g_pipe.p_r[288] ; clk          ; clk         ; 2.500        ; -0.072     ; 3.305      ;
+; -1.046 ; h[103]~DUPLICATE                    ; mac_lut:g_lut.u_core|g_pipe.p_r[156] ; clk          ; clk         ; 2.500        ; -0.243     ; 3.133      ;
+; -1.046 ; mac_lut:g_lut.u_core|s_r[28]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.036     ; 3.340      ;
+; -1.045 ; win[109]~DUPLICATE                  ; mac_lut:g_lut.u_core|g_pipe.p_r[222] ; clk          ; clk         ; 2.500        ; -0.036     ; 3.339      ;
+; -1.044 ; mac_lut:g_lut.u_core|s_r[27]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.036     ; 3.338      ;
+; -1.043 ; h[88]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[281] ; clk          ; clk         ; 2.500        ; -0.083     ; 3.290      ;
+; -1.042 ; h[64]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[283] ; clk          ; clk         ; 2.500        ; -0.068     ; 3.304      ;
+; -1.040 ; h[95]~DUPLICATE                     ; mac_lut:g_lut.u_core|g_pipe.p_r[157] ; clk          ; clk         ; 2.500        ; -0.268     ; 3.102      ;
+; -1.039 ; rst_r                               ; win[52]                              ; clk          ; clk         ; 2.500        ; -0.056     ; 3.313      ;
+; -1.039 ; rst_r                               ; win[52]~DUPLICATE                    ; clk          ; clk         ; 2.500        ; -0.055     ; 3.314      ;
+; -1.039 ; rst_r                               ; win[67]~DUPLICATE                    ; clk          ; clk         ; 2.500        ; -0.056     ; 3.313      ;
+; -1.039 ; rst_r                               ; win[67]                              ; clk          ; clk         ; 2.500        ; -0.055     ; 3.314      ;
+; -1.039 ; rst_r                               ; win[59]                              ; clk          ; clk         ; 2.500        ; -0.056     ; 3.313      ;
+; -1.039 ; rst_r                               ; win[51]                              ; clk          ; clk         ; 2.500        ; -0.056     ; 3.313      ;
+; -1.038 ; rst_r                               ; win[60]~DUPLICATE                    ; clk          ; clk         ; 2.500        ; -0.054     ; 3.314      ;
+; -1.038 ; rst_r                               ; win[68]                              ; clk          ; clk         ; 2.500        ; -0.056     ; 3.312      ;
++--------+-------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast 1100mV 85C Model Hold: 'clk'                                                                                                                         ;
++-------+--------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                            ; To Node                              ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+--------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.152 ; mac_lut:g_lut.u_core|g_pipe.p_r[282] ; mac_lut:g_lut.u_core|sn_r[58]        ; clk          ; clk         ; 0.000        ; 0.032      ; 0.184      ;
+; 0.220 ; mac_lut:g_lut.u_core|g_pipe.p_r[43]  ; mac_lut:g_lut.u_core|s_r[11]         ; clk          ; clk         ; 0.000        ; 0.034      ; 0.254      ;
+; 0.238 ; mac_lut:g_lut.u_core|g_pipe.p_r[283] ; mac_lut:g_lut.u_core|sn_r[59]        ; clk          ; clk         ; 0.000        ; 0.029      ; 0.267      ;
+; 0.244 ; mac_lut:g_lut.u_core|g_pipe.p_r[274] ; mac_lut:g_lut.u_core|s_r[100]        ; clk          ; clk         ; 0.000        ; 0.033      ; 0.277      ;
+; 0.245 ; mac_lut:g_lut.u_core|g_pipe.v0       ; mac_lut:g_lut.u_core|v1              ; clk          ; clk         ; 0.000        ; 0.031      ; 0.276      ;
+; 0.252 ; win_v                                ; mac_lut:g_lut.u_core|g_pipe.v0       ; clk          ; clk         ; 0.000        ; 0.034      ; 0.286      ;
+; 0.260 ; win[72]                              ; win[80]                              ; clk          ; clk         ; 0.000        ; 0.035      ; 0.295      ;
+; 0.265 ; win[103]~DUPLICATE                   ; win[111]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.039      ; 0.304      ;
+; 0.267 ; mac_lut:g_lut.u_core|v1              ; mac_lut:g_lut.u_core|valid_out       ; clk          ; clk         ; 0.000        ; 0.033      ; 0.300      ;
+; 0.267 ; win[103]~DUPLICATE                   ; win[111]                             ; clk          ; clk         ; 0.000        ; 0.037      ; 0.304      ;
+; 0.268 ; win[34]~DUPLICATE                    ; win[42]                              ; clk          ; clk         ; 0.000        ; 0.035      ; 0.303      ;
+; 0.270 ; win[53]                              ; win[61]                              ; clk          ; clk         ; 0.000        ; 0.038      ; 0.308      ;
+; 0.270 ; x_r[4]                               ; win[4]                               ; clk          ; clk         ; 0.000        ; 0.218      ; 0.488      ;
+; 0.270 ; win[1]                               ; win[9]                               ; clk          ; clk         ; 0.000        ; 0.036      ; 0.306      ;
+; 0.270 ; win[74]                              ; win[82]                              ; clk          ; clk         ; 0.000        ; 0.036      ; 0.306      ;
+; 0.271 ; win[51]                              ; win[59]                              ; clk          ; clk         ; 0.000        ; 0.037      ; 0.308      ;
+; 0.271 ; win[106]                             ; win[114]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.037      ; 0.308      ;
+; 0.271 ; win[10]~DUPLICATE                    ; win[18]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.037      ; 0.308      ;
+; 0.272 ; win[59]                              ; win[67]                              ; clk          ; clk         ; 0.000        ; 0.038      ; 0.310      ;
+; 0.272 ; win[106]                             ; win[114]                             ; clk          ; clk         ; 0.000        ; 0.037      ; 0.309      ;
+; 0.272 ; win[10]~DUPLICATE                    ; win[18]                              ; clk          ; clk         ; 0.000        ; 0.036      ; 0.308      ;
+; 0.273 ; hd_r[6]                              ; h[78]~DUPLICATE                      ; clk          ; clk         ; 0.000        ; 0.035      ; 0.308      ;
+; 0.274 ; win[59]                              ; win[67]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.037      ; 0.311      ;
+; 0.275 ; hd_r[6]                              ; h[78]                                ; clk          ; clk         ; 0.000        ; 0.034      ; 0.309      ;
+; 0.277 ; hd_r[6]                              ; h[126]                               ; clk          ; clk         ; 0.000        ; 0.037      ; 0.314      ;
+; 0.278 ; win[107]                             ; win[115]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.040      ; 0.318      ;
+; 0.279 ; win[102]~DUPLICATE                   ; win[110]                             ; clk          ; clk         ; 0.000        ; 0.035      ; 0.314      ;
+; 0.281 ; win[54]~DUPLICATE                    ; win[62]                              ; clk          ; clk         ; 0.000        ; 0.036      ; 0.317      ;
+; 0.281 ; win[54]~DUPLICATE                    ; win[62]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.036      ; 0.317      ;
+; 0.281 ; win[107]                             ; win[115]                             ; clk          ; clk         ; 0.000        ; 0.037      ; 0.318      ;
+; 0.283 ; win[110]                             ; win[118]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.038      ; 0.321      ;
+; 0.284 ; win[6]                               ; win[14]                              ; clk          ; clk         ; 0.000        ; 0.246      ; 0.530      ;
+; 0.285 ; win[110]                             ; win[118]                             ; clk          ; clk         ; 0.000        ; 0.036      ; 0.321      ;
+; 0.286 ; win[6]                               ; win[14]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.244      ; 0.530      ;
+; 0.287 ; mac_lut:g_lut.u_core|g_pipe.p_r[44]  ; mac_lut:g_lut.u_core|s_r[12]         ; clk          ; clk         ; 0.000        ; 0.034      ; 0.321      ;
+; 0.289 ; win[33]                              ; win[41]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.037      ; 0.326      ;
+; 0.289 ; mac_lut:g_lut.u_core|g_pipe.p_r[280] ; mac_lut:g_lut.u_core|sn_r[56]        ; clk          ; clk         ; 0.000        ; 0.031      ; 0.320      ;
+; 0.289 ; win[99]                              ; win[107]                             ; clk          ; clk         ; 0.000        ; 0.036      ; 0.325      ;
+; 0.290 ; win[30]                              ; win[38]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.037      ; 0.327      ;
+; 0.290 ; mac_lut:g_lut.u_core|g_pipe.p_r[41]  ; mac_lut:g_lut.u_core|s_r[9]          ; clk          ; clk         ; 0.000        ; 0.031      ; 0.321      ;
+; 0.291 ; win[30]                              ; win[38]                              ; clk          ; clk         ; 0.000        ; 0.037      ; 0.328      ;
+; 0.291 ; win[33]                              ; win[41]                              ; clk          ; clk         ; 0.000        ; 0.036      ; 0.327      ;
+; 0.292 ; win[55]                              ; win[63]                              ; clk          ; clk         ; 0.000        ; 0.038      ; 0.330      ;
+; 0.293 ; win[55]                              ; win[63]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.037      ; 0.330      ;
+; 0.294 ; win[37]                              ; win[45]                              ; clk          ; clk         ; 0.000        ; 0.037      ; 0.331      ;
+; 0.296 ; win[17]~DUPLICATE                    ; win[25]                              ; clk          ; clk         ; 0.000        ; 0.240      ; 0.536      ;
+; 0.298 ; win[17]~DUPLICATE                    ; win[25]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.238      ; 0.536      ;
+; 0.298 ; win[26]                              ; win[34]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.037      ; 0.335      ;
+; 0.299 ; mac_lut:g_lut.u_core|g_pipe.p_r[281] ; mac_lut:g_lut.u_core|sn_r[57]        ; clk          ; clk         ; 0.000        ; 0.029      ; 0.328      ;
+; 0.300 ; win[26]                              ; win[34]                              ; clk          ; clk         ; 0.000        ; 0.035      ; 0.335      ;
+; 0.300 ; win[2]                               ; win[10]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.040      ; 0.340      ;
+; 0.301 ; win[63]~DUPLICATE                    ; win[71]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.039      ; 0.340      ;
+; 0.302 ; win[32]                              ; win[40]                              ; clk          ; clk         ; 0.000        ; 0.038      ; 0.340      ;
+; 0.303 ; win[2]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[85]  ; clk          ; clk         ; 0.000        ; 0.242      ; 0.545      ;
+; 0.303 ; win[2]                               ; win[10]                              ; clk          ; clk         ; 0.000        ; 0.037      ; 0.340      ;
+; 0.304 ; win[63]~DUPLICATE                    ; win[71]                              ; clk          ; clk         ; 0.000        ; 0.036      ; 0.340      ;
+; 0.304 ; win[32]                              ; win[40]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.036      ; 0.340      ;
+; 0.304 ; win[81]                              ; win[89]                              ; clk          ; clk         ; 0.000        ; 0.039      ; 0.343      ;
+; 0.305 ; win[62]~DUPLICATE                    ; win[70]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.039      ; 0.344      ;
+; 0.305 ; h[16]                                ; mac_lut:g_lut.u_core|g_pipe.p_r[160] ; clk          ; clk         ; 0.000        ; 0.246      ; 0.551      ;
+; 0.305 ; win[49]                              ; win[57]                              ; clk          ; clk         ; 0.000        ; 0.036      ; 0.341      ;
+; 0.305 ; win[49]                              ; win[57]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.036      ; 0.341      ;
+; 0.306 ; win[58]                              ; win[66]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.038      ; 0.344      ;
+; 0.307 ; win[58]                              ; win[66]                              ; clk          ; clk         ; 0.000        ; 0.038      ; 0.345      ;
+; 0.307 ; win[62]~DUPLICATE                    ; win[70]                              ; clk          ; clk         ; 0.000        ; 0.037      ; 0.344      ;
+; 0.307 ; win[81]                              ; win[89]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.036      ; 0.343      ;
+; 0.311 ; hd_r[7]                              ; h[23]~DUPLICATE                      ; clk          ; clk         ; 0.000        ; 0.204      ; 0.515      ;
+; 0.313 ; hd_r[7]                              ; h[23]                                ; clk          ; clk         ; 0.000        ; 0.203      ; 0.516      ;
+; 0.314 ; win[60]                              ; win[68]                              ; clk          ; clk         ; 0.000        ; 0.036      ; 0.350      ;
+; 0.317 ; win[19]~DUPLICATE                    ; win[27]                              ; clk          ; clk         ; 0.000        ; 0.247      ; 0.564      ;
+; 0.319 ; win[56]                              ; win[64]                              ; clk          ; clk         ; 0.000        ; 0.037      ; 0.356      ;
+; 0.321 ; win[27]                              ; win[35]                              ; clk          ; clk         ; 0.000        ; 0.044      ; 0.365      ;
+; 0.325 ; hd_r[7]                              ; h[15]~DUPLICATE                      ; clk          ; clk         ; 0.000        ; 0.211      ; 0.536      ;
+; 0.326 ; hd_r[7]                              ; h[15]                                ; clk          ; clk         ; 0.000        ; 0.211      ; 0.537      ;
+; 0.327 ; hd_r[7]                              ; h[7]~DUPLICATE                       ; clk          ; clk         ; 0.000        ; 0.213      ; 0.540      ;
+; 0.329 ; mac_lut:g_lut.u_core|g_pipe.p_r[272] ; mac_lut:g_lut.u_core|s_r[98]         ; clk          ; clk         ; 0.000        ; 0.032      ; 0.361      ;
+; 0.329 ; hd_r[7]                              ; h[7]                                 ; clk          ; clk         ; 0.000        ; 0.212      ; 0.541      ;
+; 0.329 ; win[98]~DUPLICATE                    ; win[106]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.037      ; 0.366      ;
+; 0.330 ; win[98]~DUPLICATE                    ; win[106]                             ; clk          ; clk         ; 0.000        ; 0.037      ; 0.367      ;
+; 0.331 ; win[31]                              ; win[39]                              ; clk          ; clk         ; 0.000        ; 0.031      ; 0.362      ;
+; 0.335 ; win[52]~DUPLICATE                    ; win[60]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.037      ; 0.372      ;
+; 0.337 ; win[52]~DUPLICATE                    ; win[60]                              ; clk          ; clk         ; 0.000        ; 0.035      ; 0.372      ;
+; 0.342 ; mac_lut:g_lut.u_core|g_pipe.p_r[42]  ; mac_lut:g_lut.u_core|s_r[10]         ; clk          ; clk         ; 0.000        ; 0.033      ; 0.375      ;
+; 0.351 ; mac_lut:g_lut.u_core|g_pipe.p_r[284] ; mac_lut:g_lut.u_core|sn_r[60]        ; clk          ; clk         ; 0.000        ; 0.031      ; 0.382      ;
+; 0.353 ; h[7]~DUPLICATE                       ; mac_lut:g_lut.u_core|g_pipe.p_r[275] ; clk          ; clk         ; 0.000        ; 0.238      ; 0.591      ;
+; 0.355 ; win[25]~DUPLICATE                    ; win[33]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.037      ; 0.392      ;
+; 0.357 ; win[25]~DUPLICATE                    ; win[33]                              ; clk          ; clk         ; 0.000        ; 0.036      ; 0.393      ;
+; 0.358 ; win[4]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[160] ; clk          ; clk         ; 0.000        ; 0.241      ; 0.599      ;
+; 0.360 ; win[48]                              ; win[56]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.037      ; 0.397      ;
+; 0.361 ; win[23]~DUPLICATE                    ; win[31]                              ; clk          ; clk         ; 0.000        ; 0.247      ; 0.608      ;
+; 0.362 ; win[50]                              ; win[58]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.037      ; 0.399      ;
+; 0.362 ; win[48]                              ; win[56]                              ; clk          ; clk         ; 0.000        ; 0.036      ; 0.398      ;
+; 0.363 ; win[50]                              ; win[58]                              ; clk          ; clk         ; 0.000        ; 0.037      ; 0.400      ;
+; 0.368 ; win[15]                              ; mac_lut:g_lut.u_core|g_pipe.p_r[300] ; clk          ; clk         ; 0.000        ; 0.235      ; 0.603      ;
+; 0.368 ; win[18]~DUPLICATE                    ; win[26]                              ; clk          ; clk         ; 0.000        ; 0.245      ; 0.613      ;
+; 0.372 ; win[21]~DUPLICATE                    ; win[29]                              ; clk          ; clk         ; 0.000        ; 0.240      ; 0.612      ;
+; 0.374 ; win[21]~DUPLICATE                    ; win[29]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.238      ; 0.612      ;
+; 0.376 ; mac_lut:g_lut.u_core|g_pipe.p_r[273] ; mac_lut:g_lut.u_core|s_r[99]         ; clk          ; clk         ; 0.000        ; 0.035      ; 0.411      ;
+; 0.376 ; win[15]~DUPLICATE                    ; mac_lut:g_lut.u_core|g_pipe.p_r[285] ; clk          ; clk         ; 0.000        ; 0.239      ; 0.615      ;
+; 0.378 ; mac_lut:g_lut.u_core|g_pipe.p_r[0]   ; mac_lut:g_lut.u_core|s_r[0]          ; clk          ; clk         ; 0.000        ; 0.033      ; 0.411      ;
++-------+--------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
+-----------------------------------------------
+; Fast 1100mV 85C Model Metastability Summary ;
+-----------------------------------------------
+Design MTBF is not calculated because the design doesn't meet its timing requirements.
+
+
+
++------------------------------------+
+; Fast 1100mV 0C Model Setup Summary ;
++-------+--------+-------------------+
+; Clock ; Slack  ; End Point TNS     ;
++-------+--------+-------------------+
+; clk   ; -1.007 ; -225.777          ;
++-------+--------+-------------------+
+
+
++-----------------------------------+
+; Fast 1100mV 0C Model Hold Summary ;
++-------+-------+-------------------+
+; Clock ; Slack ; End Point TNS     ;
++-------+-------+-------------------+
+; clk   ; 0.141 ; 0.000             ;
++-------+-------+-------------------+
+
+
+-----------------------------------------
+; Fast 1100mV 0C Model Recovery Summary ;
+-----------------------------------------
+No paths to report.
+
+
+----------------------------------------
+; Fast 1100mV 0C Model Removal Summary ;
+----------------------------------------
+No paths to report.
+
+
++--------------------------------------------------+
+; Fast 1100mV 0C Model Minimum Pulse Width Summary ;
++-------+-------+----------------------------------+
+; Clock ; Slack ; End Point TNS                    ;
++-------+-------+----------------------------------+
+; clk   ; 0.663 ; 0.000                            ;
++-------+-------+----------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast 1100mV 0C Model Setup: 'clk'                                                                                                                         ;
++--------+-------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                           ; To Node                              ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+; -1.007 ; h[102]                              ; mac_lut:g_lut.u_core|g_pipe.p_r[273] ; clk          ; clk         ; 2.500        ; -0.035     ; 3.302      ;
+; -0.997 ; h[102]                              ; mac_lut:g_lut.u_core|g_pipe.p_r[274] ; clk          ; clk         ; 2.500        ; -0.034     ; 3.293      ;
+; -0.929 ; h[103]~DUPLICATE                    ; mac_lut:g_lut.u_core|g_pipe.p_r[158] ; clk          ; clk         ; 2.500        ; -0.238     ; 3.021      ;
+; -0.927 ; mac_lut:g_lut.u_core|s_r[57]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.040     ; 3.217      ;
+; -0.918 ; mac_lut:g_lut.u_core|s_r[27]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.034     ; 3.214      ;
+; -0.915 ; h[102]                              ; mac_lut:g_lut.u_core|g_pipe.p_r[272] ; clk          ; clk         ; 2.500        ; -0.034     ; 3.211      ;
+; -0.913 ; h[103]~DUPLICATE                    ; mac_lut:g_lut.u_core|g_pipe.p_r[159] ; clk          ; clk         ; 2.500        ; -0.236     ; 3.007      ;
+; -0.909 ; mac_lut:g_lut.u_core|s_r[29]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.032     ; 3.207      ;
+; -0.893 ; mac_lut:g_lut.u_core|s_r[57]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.039     ; 3.184      ;
+; -0.891 ; win[103]~DUPLICATE                  ; mac_lut:g_lut.u_core|g_pipe.p_r[288] ; clk          ; clk         ; 2.500        ; -0.072     ; 3.149      ;
+; -0.884 ; mac_lut:g_lut.u_core|s_r[27]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.033     ; 3.181      ;
+; -0.884 ; mac_lut:g_lut.u_core|s_r[28]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.032     ; 3.182      ;
+; -0.880 ; win[103]~DUPLICATE                  ; mac_lut:g_lut.u_core|g_pipe.p_r[289] ; clk          ; clk         ; 2.500        ; -0.071     ; 3.139      ;
+; -0.875 ; mac_lut:g_lut.u_core|s_r[29]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.031     ; 3.174      ;
+; -0.863 ; win[111]~DUPLICATE                  ; mac_lut:g_lut.u_core|g_pipe.p_r[288] ; clk          ; clk         ; 2.500        ; -0.073     ; 3.120      ;
+; -0.855 ; mac_lut:g_lut.u_core|s_r[17]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.032     ; 3.153      ;
+; -0.854 ; h[103]~DUPLICATE                    ; mac_lut:g_lut.u_core|g_pipe.p_r[157] ; clk          ; clk         ; 2.500        ; -0.236     ; 2.948      ;
+; -0.854 ; mac_lut:g_lut.u_core|s_r[19]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.034     ; 3.150      ;
+; -0.852 ; mac_lut:g_lut.u_core|s_r[30]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.033     ; 3.149      ;
+; -0.852 ; win[111]~DUPLICATE                  ; mac_lut:g_lut.u_core|g_pipe.p_r[289] ; clk          ; clk         ; 2.500        ; -0.072     ; 3.110      ;
+; -0.850 ; mac_lut:g_lut.u_core|s_r[28]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.031     ; 3.149      ;
+; -0.848 ; mac_lut:g_lut.u_core|s_r[26]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.034     ; 3.144      ;
+; -0.847 ; mac_lut:g_lut.u_core|s_r[18]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.032     ; 3.145      ;
+; -0.846 ; h[92]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[303] ; clk          ; clk         ; 2.500        ; -0.049     ; 3.127      ;
+; -0.845 ; mac_lut:g_lut.u_core|s_r[60]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.042     ; 3.133      ;
+; -0.841 ; mac_lut:g_lut.u_core|s_r[64]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.047     ; 3.124      ;
+; -0.840 ; mac_lut:g_lut.u_core|s_r[50]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.041     ; 3.129      ;
+; -0.838 ; mac_lut:g_lut.u_core|s_r[25]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.034     ; 3.134      ;
+; -0.835 ; h[92]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[304] ; clk          ; clk         ; 2.500        ; -0.048     ; 3.117      ;
+; -0.830 ; mac_lut:g_lut.u_core|s_r[57]        ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.040     ; 3.120      ;
+; -0.828 ; mac_lut:g_lut.u_core|s_r[74]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.034     ; 3.124      ;
+; -0.822 ; mac_lut:g_lut.u_core|s_r[21]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.032     ; 3.120      ;
+; -0.821 ; mac_lut:g_lut.u_core|s_r[27]        ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.034     ; 3.117      ;
+; -0.821 ; mac_lut:g_lut.u_core|s_r[17]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.031     ; 3.120      ;
+; -0.820 ; mac_lut:g_lut.u_core|s_r[19]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.033     ; 3.117      ;
+; -0.818 ; mac_lut:g_lut.u_core|s_r[30]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.032     ; 3.116      ;
+; -0.815 ; mac_lut:g_lut.u_core|s_r[51]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.047     ; 3.098      ;
+; -0.815 ; mac_lut:g_lut.u_core|s_r[61]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.040     ; 3.105      ;
+; -0.815 ; mac_lut:g_lut.u_core|s_r[20]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.034     ; 3.111      ;
+; -0.814 ; mac_lut:g_lut.u_core|s_r[26]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.033     ; 3.111      ;
+; -0.813 ; mac_lut:g_lut.u_core|s_r[18]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.031     ; 3.112      ;
+; -0.812 ; mac_lut:g_lut.u_core|s_r[29]        ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.032     ; 3.110      ;
+; -0.811 ; mac_lut:g_lut.u_core|s_r[60]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.041     ; 3.100      ;
+; -0.810 ; mac_lut:g_lut.u_core|s_r[24]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.034     ; 3.106      ;
+; -0.809 ; win[11]                             ; mac_lut:g_lut.u_core|g_pipe.p_r[143] ; clk          ; clk         ; 2.500        ; -0.175     ; 2.964      ;
+; -0.807 ; mac_lut:g_lut.u_core|s_r[64]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.046     ; 3.091      ;
+; -0.807 ; h[111]~DUPLICATE                    ; mac_lut:g_lut.u_core|g_pipe.p_r[158] ; clk          ; clk         ; 2.500        ; -0.262     ; 2.875      ;
+; -0.807 ; mac_lut:g_lut.u_core|g_pipe.p_r[16] ; mac_lut:g_lut.u_core|s_r[28]         ; clk          ; clk         ; 2.500        ; -0.173     ; 2.964      ;
+; -0.806 ; mac_lut:g_lut.u_core|s_r[50]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.040     ; 3.096      ;
+; -0.806 ; mac_lut:g_lut.u_core|s_r[73]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.033     ; 3.103      ;
+; -0.806 ; mac_lut:g_lut.u_core|s_r[72]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.034     ; 3.102      ;
+; -0.804 ; mac_lut:g_lut.u_core|s_r[25]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.033     ; 3.101      ;
+; -0.798 ; mac_lut:g_lut.u_core|s_r[57]        ; mac_lut:g_lut.u_core|c[15]           ; clk          ; clk         ; 2.500        ; -0.040     ; 3.088      ;
+; -0.798 ; mac_lut:g_lut.u_core|s_r[65]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.041     ; 3.087      ;
+; -0.798 ; win[11]                             ; mac_lut:g_lut.u_core|g_pipe.p_r[144] ; clk          ; clk         ; 2.500        ; -0.174     ; 2.954      ;
+; -0.795 ; mac_lut:g_lut.u_core|s_r[58]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.041     ; 3.084      ;
+; -0.794 ; mac_lut:g_lut.u_core|s_r[74]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.033     ; 3.091      ;
+; -0.794 ; h[102]                              ; mac_lut:g_lut.u_core|g_pipe.p_r[271] ; clk          ; clk         ; 2.500        ; -0.035     ; 3.089      ;
+; -0.793 ; mac_lut:g_lut.u_core|s_r[59]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.043     ; 3.080      ;
+; -0.792 ; win[109]~DUPLICATE                  ; mac_lut:g_lut.u_core|g_pipe.p_r[223] ; clk          ; clk         ; 2.500        ; -0.031     ; 3.091      ;
+; -0.791 ; rst_r                               ; win[65]                              ; clk          ; clk         ; 2.500        ; -0.040     ; 3.081      ;
+; -0.791 ; h[111]~DUPLICATE                    ; mac_lut:g_lut.u_core|g_pipe.p_r[159] ; clk          ; clk         ; 2.500        ; -0.260     ; 2.861      ;
+; -0.789 ; mac_lut:g_lut.u_core|s_r[27]        ; mac_lut:g_lut.u_core|c[15]           ; clk          ; clk         ; 2.500        ; -0.034     ; 3.085      ;
+; -0.788 ; mac_lut:g_lut.u_core|s_r[21]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.031     ; 3.087      ;
+; -0.787 ; mac_lut:g_lut.u_core|s_r[22]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.032     ; 3.085      ;
+; -0.787 ; mac_lut:g_lut.u_core|s_r[28]        ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.032     ; 3.085      ;
+; -0.786 ; h[84]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[23]  ; clk          ; clk         ; 2.500        ; -0.045     ; 3.071      ;
+; -0.783 ; mac_lut:g_lut.u_core|s_r[57]        ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.039     ; 3.074      ;
+; -0.781 ; mac_lut:g_lut.u_core|s_r[51]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.046     ; 3.065      ;
+; -0.781 ; mac_lut:g_lut.u_core|s_r[61]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.039     ; 3.072      ;
+; -0.781 ; mac_lut:g_lut.u_core|s_r[20]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.033     ; 3.078      ;
+; -0.780 ; mac_lut:g_lut.u_core|s_r[29]        ; mac_lut:g_lut.u_core|c[15]           ; clk          ; clk         ; 2.500        ; -0.032     ; 3.078      ;
+; -0.780 ; h[119]                              ; mac_lut:g_lut.u_core|g_pipe.p_r[158] ; clk          ; clk         ; 2.500        ; -0.261     ; 2.849      ;
+; -0.778 ; win[109]~DUPLICATE                  ; mac_lut:g_lut.u_core|g_pipe.p_r[224] ; clk          ; clk         ; 2.500        ; -0.032     ; 3.076      ;
+; -0.776 ; mac_lut:g_lut.u_core|s_r[24]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.033     ; 3.073      ;
+; -0.775 ; h[84]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[24]  ; clk          ; clk         ; 2.500        ; -0.044     ; 3.061      ;
+; -0.774 ; mac_lut:g_lut.u_core|s_r[27]        ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.033     ; 3.071      ;
+; -0.774 ; h[95]~DUPLICATE                     ; mac_lut:g_lut.u_core|g_pipe.p_r[158] ; clk          ; clk         ; 2.500        ; -0.264     ; 2.840      ;
+; -0.772 ; mac_lut:g_lut.u_core|s_r[73]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.032     ; 3.070      ;
+; -0.772 ; mac_lut:g_lut.u_core|s_r[72]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.033     ; 3.069      ;
+; -0.768 ; win[11]                             ; mac_lut:g_lut.u_core|g_pipe.p_r[142] ; clk          ; clk         ; 2.500        ; -0.174     ; 2.924      ;
+; -0.767 ; win[91]~DUPLICATE                   ; mac_lut:g_lut.u_core|g_pipe.p_r[158] ; clk          ; clk         ; 2.500        ; -0.268     ; 2.829      ;
+; -0.767 ; h[80]~DUPLICATE                     ; mac_lut:g_lut.u_core|g_pipe.p_r[283] ; clk          ; clk         ; 2.500        ; -0.079     ; 3.018      ;
+; -0.765 ; mac_lut:g_lut.u_core|s_r[29]        ; mac_lut:g_lut.u_core|c[16]           ; clk          ; clk         ; 2.500        ; -0.031     ; 3.064      ;
+; -0.764 ; mac_lut:g_lut.u_core|s_r[56]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.041     ; 3.053      ;
+; -0.764 ; mac_lut:g_lut.u_core|s_r[65]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.040     ; 3.054      ;
+; -0.764 ; h[119]                              ; mac_lut:g_lut.u_core|g_pipe.p_r[159] ; clk          ; clk         ; 2.500        ; -0.259     ; 2.835      ;
+; -0.763 ; win[101]                            ; mac_lut:g_lut.u_core|g_pipe.p_r[223] ; clk          ; clk         ; 2.500        ; -0.063     ; 3.030      ;
+; -0.762 ; h[95]~DUPLICATE                     ; mac_lut:g_lut.u_core|g_pipe.p_r[159] ; clk          ; clk         ; 2.500        ; -0.262     ; 2.830      ;
+; -0.761 ; mac_lut:g_lut.u_core|s_r[58]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.040     ; 3.051      ;
+; -0.760 ; win[75]                             ; mac_lut:g_lut.u_core|g_pipe.p_r[158] ; clk          ; clk         ; 2.500        ; -0.268     ; 2.822      ;
+; -0.759 ; h[92]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[302] ; clk          ; clk         ; 2.500        ; -0.048     ; 3.041      ;
+; -0.759 ; mac_lut:g_lut.u_core|s_r[59]        ; mac_lut:g_lut.u_core|c[18]           ; clk          ; clk         ; 2.500        ; -0.042     ; 3.047      ;
+; -0.758 ; h[92]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[23]  ; clk          ; clk         ; 2.500        ; -0.044     ; 3.044      ;
+; -0.758 ; mac_lut:g_lut.u_core|s_r[66]        ; mac_lut:g_lut.u_core|c[19]           ; clk          ; clk         ; 2.500        ; -0.047     ; 3.041      ;
+; -0.758 ; mac_lut:g_lut.u_core|s_r[17]        ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.032     ; 3.056      ;
+; -0.757 ; mac_lut:g_lut.u_core|s_r[19]        ; mac_lut:g_lut.u_core|c[17]           ; clk          ; clk         ; 2.500        ; -0.034     ; 3.053      ;
+; -0.757 ; h[80]~DUPLICATE                     ; mac_lut:g_lut.u_core|g_pipe.p_r[284] ; clk          ; clk         ; 2.500        ; -0.080     ; 3.007      ;
+; -0.756 ; h[84]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[21]  ; clk          ; clk         ; 2.500        ; -0.043     ; 3.043      ;
+; -0.755 ; h[64]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[283] ; clk          ; clk         ; 2.500        ; -0.068     ; 3.017      ;
++--------+-------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast 1100mV 0C Model Hold: 'clk'                                                                                                                          ;
++-------+--------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                            ; To Node                              ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+--------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.141 ; mac_lut:g_lut.u_core|g_pipe.p_r[282] ; mac_lut:g_lut.u_core|sn_r[58]        ; clk          ; clk         ; 0.000        ; 0.028      ; 0.169      ;
+; 0.204 ; mac_lut:g_lut.u_core|g_pipe.p_r[43]  ; mac_lut:g_lut.u_core|s_r[11]         ; clk          ; clk         ; 0.000        ; 0.032      ; 0.236      ;
+; 0.218 ; x_r[4]                               ; win[4]                               ; clk          ; clk         ; 0.000        ; 0.215      ; 0.433      ;
+; 0.222 ; mac_lut:g_lut.u_core|g_pipe.p_r[283] ; mac_lut:g_lut.u_core|sn_r[59]        ; clk          ; clk         ; 0.000        ; 0.025      ; 0.247      ;
+; 0.226 ; mac_lut:g_lut.u_core|g_pipe.p_r[274] ; mac_lut:g_lut.u_core|s_r[100]        ; clk          ; clk         ; 0.000        ; 0.031      ; 0.257      ;
+; 0.230 ; mac_lut:g_lut.u_core|g_pipe.v0       ; mac_lut:g_lut.u_core|v1              ; clk          ; clk         ; 0.000        ; 0.028      ; 0.258      ;
+; 0.238 ; win_v                                ; mac_lut:g_lut.u_core|g_pipe.v0       ; clk          ; clk         ; 0.000        ; 0.031      ; 0.269      ;
+; 0.247 ; win[72]                              ; win[80]                              ; clk          ; clk         ; 0.000        ; 0.032      ; 0.279      ;
+; 0.249 ; win[6]                               ; win[14]                              ; clk          ; clk         ; 0.000        ; 0.241      ; 0.490      ;
+; 0.250 ; win[6]                               ; win[14]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.239      ; 0.489      ;
+; 0.252 ; mac_lut:g_lut.u_core|v1              ; mac_lut:g_lut.u_core|valid_out       ; clk          ; clk         ; 0.000        ; 0.030      ; 0.282      ;
+; 0.252 ; win[34]~DUPLICATE                    ; win[42]                              ; clk          ; clk         ; 0.000        ; 0.031      ; 0.283      ;
+; 0.252 ; win[103]~DUPLICATE                   ; win[111]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.035      ; 0.287      ;
+; 0.253 ; win[1]                               ; win[9]                               ; clk          ; clk         ; 0.000        ; 0.033      ; 0.286      ;
+; 0.253 ; win[103]~DUPLICATE                   ; win[111]                             ; clk          ; clk         ; 0.000        ; 0.033      ; 0.286      ;
+; 0.253 ; win[74]                              ; win[82]                              ; clk          ; clk         ; 0.000        ; 0.033      ; 0.286      ;
+; 0.254 ; win[17]~DUPLICATE                    ; win[25]                              ; clk          ; clk         ; 0.000        ; 0.236      ; 0.490      ;
+; 0.255 ; win[17]~DUPLICATE                    ; win[25]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.234      ; 0.489      ;
+; 0.255 ; win[106]                             ; win[114]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.036      ; 0.291      ;
+; 0.255 ; win[2]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[85]  ; clk          ; clk         ; 0.000        ; 0.236      ; 0.491      ;
+; 0.256 ; win[106]                             ; win[114]                             ; clk          ; clk         ; 0.000        ; 0.036      ; 0.292      ;
+; 0.257 ; win[53]                              ; win[61]                              ; clk          ; clk         ; 0.000        ; 0.032      ; 0.289      ;
+; 0.257 ; win[51]                              ; win[59]                              ; clk          ; clk         ; 0.000        ; 0.034      ; 0.291      ;
+; 0.257 ; win[59]                              ; win[67]                              ; clk          ; clk         ; 0.000        ; 0.035      ; 0.292      ;
+; 0.257 ; h[16]                                ; mac_lut:g_lut.u_core|g_pipe.p_r[160] ; clk          ; clk         ; 0.000        ; 0.240      ; 0.497      ;
+; 0.257 ; hd_r[6]                              ; h[78]~DUPLICATE                      ; clk          ; clk         ; 0.000        ; 0.032      ; 0.289      ;
+; 0.257 ; win[10]~DUPLICATE                    ; win[18]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.031      ; 0.288      ;
+; 0.258 ; hd_r[6]                              ; h[78]                                ; clk          ; clk         ; 0.000        ; 0.032      ; 0.290      ;
+; 0.258 ; hd_r[6]                              ; h[126]                               ; clk          ; clk         ; 0.000        ; 0.035      ; 0.293      ;
+; 0.259 ; win[59]                              ; win[67]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.034      ; 0.293      ;
+; 0.259 ; win[10]~DUPLICATE                    ; win[18]                              ; clk          ; clk         ; 0.000        ; 0.030      ; 0.289      ;
+; 0.263 ; win[54]~DUPLICATE                    ; win[62]                              ; clk          ; clk         ; 0.000        ; 0.031      ; 0.294      ;
+; 0.264 ; win[54]~DUPLICATE                    ; win[62]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.031      ; 0.295      ;
+; 0.266 ; win[107]                             ; win[115]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.035      ; 0.301      ;
+; 0.268 ; win[102]~DUPLICATE                   ; win[110]                             ; clk          ; clk         ; 0.000        ; 0.032      ; 0.300      ;
+; 0.268 ; mac_lut:g_lut.u_core|g_pipe.p_r[280] ; mac_lut:g_lut.u_core|sn_r[56]        ; clk          ; clk         ; 0.000        ; 0.028      ; 0.296      ;
+; 0.268 ; win[107]                             ; win[115]                             ; clk          ; clk         ; 0.000        ; 0.032      ; 0.300      ;
+; 0.270 ; win[110]                             ; win[118]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.035      ; 0.305      ;
+; 0.270 ; win[30]                              ; win[38]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.035      ; 0.305      ;
+; 0.271 ; win[110]                             ; win[118]                             ; clk          ; clk         ; 0.000        ; 0.033      ; 0.304      ;
+; 0.271 ; win[30]                              ; win[38]                              ; clk          ; clk         ; 0.000        ; 0.035      ; 0.306      ;
+; 0.271 ; mac_lut:g_lut.u_core|g_pipe.p_r[44]  ; mac_lut:g_lut.u_core|s_r[12]         ; clk          ; clk         ; 0.000        ; 0.032      ; 0.303      ;
+; 0.272 ; win[55]                              ; win[63]                              ; clk          ; clk         ; 0.000        ; 0.033      ; 0.305      ;
+; 0.272 ; win[99]                              ; win[107]                             ; clk          ; clk         ; 0.000        ; 0.031      ; 0.303      ;
+; 0.273 ; mac_lut:g_lut.u_core|g_pipe.p_r[41]  ; mac_lut:g_lut.u_core|s_r[9]          ; clk          ; clk         ; 0.000        ; 0.029      ; 0.302      ;
+; 0.274 ; win[33]                              ; win[41]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.034      ; 0.308      ;
+; 0.274 ; win[55]                              ; win[63]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.032      ; 0.306      ;
+; 0.275 ; hd_r[7]                              ; h[23]~DUPLICATE                      ; clk          ; clk         ; 0.000        ; 0.201      ; 0.476      ;
+; 0.276 ; win[33]                              ; win[41]                              ; clk          ; clk         ; 0.000        ; 0.033      ; 0.309      ;
+; 0.276 ; win[19]~DUPLICATE                    ; win[27]                              ; clk          ; clk         ; 0.000        ; 0.242      ; 0.518      ;
+; 0.277 ; hd_r[7]                              ; h[23]                                ; clk          ; clk         ; 0.000        ; 0.200      ; 0.477      ;
+; 0.280 ; win[37]                              ; win[45]                              ; clk          ; clk         ; 0.000        ; 0.032      ; 0.312      ;
+; 0.280 ; win[26]                              ; win[34]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.033      ; 0.313      ;
+; 0.282 ; mac_lut:g_lut.u_core|g_pipe.p_r[281] ; mac_lut:g_lut.u_core|sn_r[57]        ; clk          ; clk         ; 0.000        ; 0.025      ; 0.307      ;
+; 0.282 ; win[26]                              ; win[34]                              ; clk          ; clk         ; 0.000        ; 0.031      ; 0.313      ;
+; 0.283 ; win[49]                              ; win[57]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.032      ; 0.315      ;
+; 0.283 ; win[81]                              ; win[89]                              ; clk          ; clk         ; 0.000        ; 0.035      ; 0.318      ;
+; 0.284 ; win[58]                              ; win[66]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.036      ; 0.320      ;
+; 0.284 ; win[49]                              ; win[57]                              ; clk          ; clk         ; 0.000        ; 0.032      ; 0.316      ;
+; 0.285 ; win[58]                              ; win[66]                              ; clk          ; clk         ; 0.000        ; 0.036      ; 0.321      ;
+; 0.285 ; win[2]                               ; win[10]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.034      ; 0.319      ;
+; 0.285 ; win[81]                              ; win[89]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.032      ; 0.317      ;
+; 0.286 ; win[32]                              ; win[40]                              ; clk          ; clk         ; 0.000        ; 0.032      ; 0.318      ;
+; 0.287 ; win[63]~DUPLICATE                    ; win[71]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.034      ; 0.321      ;
+; 0.287 ; win[32]                              ; win[40]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.030      ; 0.317      ;
+; 0.288 ; hd_r[7]                              ; h[15]~DUPLICATE                      ; clk          ; clk         ; 0.000        ; 0.207      ; 0.495      ;
+; 0.288 ; win[2]                               ; win[10]                              ; clk          ; clk         ; 0.000        ; 0.031      ; 0.319      ;
+; 0.289 ; win[63]~DUPLICATE                    ; win[71]                              ; clk          ; clk         ; 0.000        ; 0.031      ; 0.320      ;
+; 0.289 ; hd_r[7]                              ; h[15]                                ; clk          ; clk         ; 0.000        ; 0.207      ; 0.496      ;
+; 0.291 ; win[60]                              ; win[68]                              ; clk          ; clk         ; 0.000        ; 0.033      ; 0.324      ;
+; 0.291 ; win[27]                              ; win[35]                              ; clk          ; clk         ; 0.000        ; 0.039      ; 0.330      ;
+; 0.291 ; hd_r[7]                              ; h[7]~DUPLICATE                       ; clk          ; clk         ; 0.000        ; 0.208      ; 0.499      ;
+; 0.292 ; win[62]~DUPLICATE                    ; win[70]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.034      ; 0.326      ;
+; 0.292 ; hd_r[7]                              ; h[7]                                 ; clk          ; clk         ; 0.000        ; 0.208      ; 0.500      ;
+; 0.294 ; win[62]~DUPLICATE                    ; win[70]                              ; clk          ; clk         ; 0.000        ; 0.032      ; 0.326      ;
+; 0.298 ; win[56]                              ; win[64]                              ; clk          ; clk         ; 0.000        ; 0.032      ; 0.330      ;
+; 0.299 ; h[7]~DUPLICATE                       ; mac_lut:g_lut.u_core|g_pipe.p_r[275] ; clk          ; clk         ; 0.000        ; 0.233      ; 0.532      ;
+; 0.301 ; win[98]~DUPLICATE                    ; win[106]~DUPLICATE                   ; clk          ; clk         ; 0.000        ; 0.037      ; 0.338      ;
+; 0.302 ; win[98]~DUPLICATE                    ; win[106]                             ; clk          ; clk         ; 0.000        ; 0.037      ; 0.339      ;
+; 0.303 ; mac_lut:g_lut.u_core|g_pipe.p_r[272] ; mac_lut:g_lut.u_core|s_r[98]         ; clk          ; clk         ; 0.000        ; 0.031      ; 0.334      ;
+; 0.309 ; win[31]                              ; win[39]                              ; clk          ; clk         ; 0.000        ; 0.029      ; 0.338      ;
+; 0.311 ; win[52]~DUPLICATE                    ; win[60]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.034      ; 0.345      ;
+; 0.312 ; win[52]~DUPLICATE                    ; win[60]                              ; clk          ; clk         ; 0.000        ; 0.032      ; 0.344      ;
+; 0.313 ; win[23]~DUPLICATE                    ; win[31]                              ; clk          ; clk         ; 0.000        ; 0.242      ; 0.555      ;
+; 0.314 ; win[15]                              ; mac_lut:g_lut.u_core|g_pipe.p_r[300] ; clk          ; clk         ; 0.000        ; 0.229      ; 0.543      ;
+; 0.315 ; win[4]                               ; mac_lut:g_lut.u_core|g_pipe.p_r[160] ; clk          ; clk         ; 0.000        ; 0.234      ; 0.549      ;
+; 0.321 ; mac_lut:g_lut.u_core|g_pipe.p_r[42]  ; mac_lut:g_lut.u_core|s_r[10]         ; clk          ; clk         ; 0.000        ; 0.032      ; 0.353      ;
+; 0.321 ; win[15]~DUPLICATE                    ; mac_lut:g_lut.u_core|g_pipe.p_r[285] ; clk          ; clk         ; 0.000        ; 0.234      ; 0.555      ;
+; 0.324 ; win[21]~DUPLICATE                    ; win[29]                              ; clk          ; clk         ; 0.000        ; 0.234      ; 0.558      ;
+; 0.324 ; win[18]~DUPLICATE                    ; win[26]                              ; clk          ; clk         ; 0.000        ; 0.239      ; 0.563      ;
+; 0.325 ; win[21]~DUPLICATE                    ; win[29]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.232      ; 0.557      ;
+; 0.329 ; win[25]~DUPLICATE                    ; win[33]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.034      ; 0.363      ;
+; 0.331 ; win[25]~DUPLICATE                    ; win[33]                              ; clk          ; clk         ; 0.000        ; 0.033      ; 0.364      ;
+; 0.331 ; win[16]~DUPLICATE                    ; win[24]                              ; clk          ; clk         ; 0.000        ; 0.244      ; 0.575      ;
+; 0.332 ; win[16]~DUPLICATE                    ; win[24]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.244      ; 0.576      ;
+; 0.333 ; mac_lut:g_lut.u_core|g_pipe.p_r[284] ; mac_lut:g_lut.u_core|sn_r[60]        ; clk          ; clk         ; 0.000        ; 0.028      ; 0.361      ;
+; 0.335 ; h[15]                                ; mac_lut:g_lut.u_core|g_pipe.p_r[275] ; clk          ; clk         ; 0.000        ; 0.234      ; 0.569      ;
+; 0.337 ; win[50]                              ; win[58]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.035      ; 0.372      ;
+; 0.338 ; win[50]                              ; win[58]                              ; clk          ; clk         ; 0.000        ; 0.035      ; 0.373      ;
+; 0.339 ; win[48]                              ; win[56]~DUPLICATE                    ; clk          ; clk         ; 0.000        ; 0.032      ; 0.371      ;
++-------+--------------------------------------+--------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
+----------------------------------------------
+; Fast 1100mV 0C Model Metastability Summary ;
+----------------------------------------------
+Design MTBF is not calculated because the design doesn't meet its timing requirements.
+
+
+
++---------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                             ;
++------------------+-----------+-------+----------+---------+---------------------+
+; Clock            ; Setup     ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+-----------+-------+----------+---------+---------------------+
+; Worst-case Slack ; -4.427    ; 0.141 ; N/A      ; N/A     ; 0.534               ;
+;  clk             ; -4.427    ; 0.141 ; N/A      ; N/A     ; 0.534               ;
+; Design-wide TNS  ; -1695.678 ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
+;  clk             ; -1695.678 ; 0.000 ; N/A      ; N/A     ; 0.000               ;
++------------------+-----------+-------+----------+---------+---------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Board Trace Model Assignments                                                                                                                                                                                                                                                                                                                                                                          ;
++-----+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; Pin ; I/O Standard ; Near Tline Length ; Near Tline L per Length ; Near Tline C per Length ; Near Series R ; Near Differential R ; Near Pull-up R ; Near Pull-down R ; Near C ; Far Tline Length ; Far Tline L per Length ; Far Tline C per Length ; Far Series R ; Far Pull-up R ; Far Pull-down R ; Far C ; Termination Voltage ; Far Differential R ; EBD File Name ; EBD Signal Name ; EBD Far-end ;
++-----+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+
+
++--------------------------------------------------------+
+; Input Transition Times                                 ;
++-----+--------------+-----------------+-----------------+
+; Pin ; I/O Standard ; 10-90 Rise Time ; 90-10 Fall Time ;
++-----+--------------+-----------------+-----------------+
+; clk ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
++-----+--------------+-----------------+-----------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1100mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1100mv 85c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Fast 1100mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Fast 1100mv 85c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 346395   ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 346395   ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No non-DPA dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths Summary                    ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 23    ; 23   ;
+; Unconstrained Input Port Paths  ; 23    ; 23   ;
+; Unconstrained Output Ports      ; 21    ; 21   ;
+; Unconstrained Output Port Paths ; 21    ; 21   ;
++---------------------------------+-------+------+
+
+
++-------------------------------------+
+; Clock Status Summary                ;
++--------+-------+------+-------------+
+; Target ; Clock ; Type ; Status      ;
++--------+-------+------+-------------+
+; clk    ; clk   ; Base ; Constrained ;
++--------+-------+------+-------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Unconstrained Input Ports                                                                         ;
++------------+--------------------------------------------------------------------------------------+
+; Input Port ; Comment                                                                              ;
++------------+--------------------------------------------------------------------------------------+
+; h_addr[0]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_addr[1]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_addr[2]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_addr[3]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_data[0]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_data[1]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_data[2]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_data[3]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_data[4]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_data[5]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_data[6]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_data[7]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_we       ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rst        ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_in[0]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_in[1]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_in[2]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_in[3]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_in[4]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_in[5]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_in[6]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_in[7]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_valid    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
++------------+--------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Unconstrained Output Ports                                                                          ;
++-------------+---------------------------------------------------------------------------------------+
+; Output Port ; Comment                                                                               ;
++-------------+---------------------------------------------------------------------------------------+
+; y[0]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[1]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[2]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[3]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[4]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[5]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[6]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[7]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[8]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[9]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[10]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[11]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[12]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[13]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[14]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[15]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[16]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[17]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[18]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[19]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y_valid     ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
++-------------+---------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Unconstrained Input Ports                                                                         ;
++------------+--------------------------------------------------------------------------------------+
+; Input Port ; Comment                                                                              ;
++------------+--------------------------------------------------------------------------------------+
+; h_addr[0]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_addr[1]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_addr[2]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_addr[3]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_data[0]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_data[1]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_data[2]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_data[3]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_data[4]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_data[5]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_data[6]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_data[7]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; h_we       ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; rst        ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_in[0]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_in[1]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_in[2]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_in[3]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_in[4]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_in[5]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_in[6]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_in[7]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; x_valid    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
++------------+--------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Unconstrained Output Ports                                                                          ;
++-------------+---------------------------------------------------------------------------------------+
+; Output Port ; Comment                                                                               ;
++-------------+---------------------------------------------------------------------------------------+
+; y[0]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[1]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[2]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[3]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[4]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[5]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[6]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[7]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[8]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[9]        ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[10]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[11]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[12]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[13]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[14]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[15]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[16]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[17]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[18]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y[19]       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; y_valid     ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
++-------------+---------------------------------------------------------------------------------------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Timing Analyzer
+    Info: Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+    Info: Processing started: Sat Dec 19 19:42:40 2026
+Info: Command: quartus_sta fir_g3p_s3 -c fir_g3p_s3
+Info: qsta_default_script.tcl version: #1
+Info (20030): Parallel compilation is enabled and will use 8 of the 8 processors detected
+Info (21076): High junction temperature operating condition is not set. Assuming a default value of '85'.
+Info (21076): Low junction temperature operating condition is not set. Assuming a default value of '0'.
+Info (332104): Reading SDC File: 'clk.sdc'
+Info (332151): Clock uncertainty is not calculated until you update the timing netlist.
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow 1100mV 85C Model
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
+Info (332146): Worst-case setup slack is -4.112
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -4.112           -1695.678 clk 
+Info (332146): Worst-case hold slack is 0.244
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.244               0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 0.617
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.617               0.000 clk 
+Info (332114): Report Metastability: Found 8 synchronizer chains.
+    Info (332114): Design MTBF is not calculated because the design doesn't meet its timing requirements.
+Info: Analyzing Slow 1100mV 0C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
+Info (332146): Worst-case setup slack is -4.427
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -4.427           -1626.203 clk 
+Info (332146): Worst-case hold slack is 0.232
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.232               0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 0.534
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.534               0.000 clk 
+Info (332114): Report Metastability: Found 8 synchronizer chains.
+    Info (332114): Design MTBF is not calculated because the design doesn't meet its timing requirements.
+Info: Analyzing Fast 1100mV 85C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
+Info (332146): Worst-case setup slack is -1.424
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -1.424            -404.528 clk 
+Info (332146): Worst-case hold slack is 0.152
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.152               0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 0.663
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.663               0.000 clk 
+Info (332114): Report Metastability: Found 8 synchronizer chains.
+    Info (332114): Design MTBF is not calculated because the design doesn't meet its timing requirements.
+Info: Analyzing Fast 1100mV 0C Model
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
+Info (332146): Worst-case setup slack is -1.007
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -1.007            -225.777 clk 
+Info (332146): Worst-case hold slack is 0.141
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.141               0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 0.663
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.663               0.000 clk 
+Info (332114): Report Metastability: Found 8 synchronizer chains.
+    Info (332114): Design MTBF is not calculated because the design doesn't meet its timing requirements.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus Prime Timing Analyzer was successful. 0 errors, 4 warnings
+    Info: Peak virtual memory: 5276 megabytes
+    Info: Processing ended: Sat Dec 19 19:42:44 2026
+    Info: Elapsed time: 00:00:04
+    Info: Total CPU time (on all processors): 00:00:08
+
+

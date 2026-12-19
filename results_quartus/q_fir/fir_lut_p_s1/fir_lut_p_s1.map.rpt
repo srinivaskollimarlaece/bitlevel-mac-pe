@@ -1,0 +1,1293 @@
+Analysis & Synthesis report for fir_lut_p_s1
+Sat Dec 19 19:19:22 2026
+Quartus Prime Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Analysis & Synthesis Default Parameter Settings
+  5. Parallel Compilation
+  6. Analysis & Synthesis Source Files Read
+  7. Analysis & Synthesis Resource Usage Summary
+  8. Analysis & Synthesis Resource Utilization by Entity
+  9. Registers Removed During Synthesis
+ 10. General Register Statistics
+ 11. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 12. Parameter Settings for User Entity Instance: Top-level Entity: |fir_top
+ 13. Parameter Settings for User Entity Instance: mac_conv:g_conv.u_core
+ 14. Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult0_rtl_0
+ 15. Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult1_rtl_1
+ 16. Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult2_rtl_2
+ 17. Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult3_rtl_3
+ 18. Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult4_rtl_4
+ 19. Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult11_rtl_5
+ 20. Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult15_rtl_6
+ 21. Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult5_rtl_7
+ 22. Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult6_rtl_8
+ 23. Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult7_rtl_9
+ 24. Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult10_rtl_10
+ 25. Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult9_rtl_11
+ 26. Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult8_rtl_12
+ 27. Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult14_rtl_13
+ 28. Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult13_rtl_14
+ 29. Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult12_rtl_15
+ 30. lpm_mult Parameter Settings by Entity Instance
+ 31. Post-Synthesis Netlist Statistics for Top Partition
+ 32. Elapsed Time Per Partition
+ 33. Analysis & Synthesis Messages
+ 34. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++-----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                      ;
++---------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Sat Dec 19 19:19:22 2026           ;
+; Quartus Prime Version           ; 24.1std.0 Build 1077 03/04/2025 SC Lite Edition ;
+; Revision Name                   ; fir_lut_p_s1                                    ;
+; Top-level Entity Name           ; fir_top                                         ;
+; Family                          ; Cyclone V                                       ;
+; Logic utilization (in ALMs)     ; N/A                                             ;
+; Total registers                 ; 635                                             ;
+; Total pins                      ; 1                                               ;
+; Total virtual pins              ; 44                                              ;
+; Total block memory bits         ; 0                                               ;
+; Total DSP Blocks                ; 0                                               ;
+; Total HSSI RX PCSs              ; 0                                               ;
+; Total HSSI PMA RX Deserializers ; 0                                               ;
+; Total HSSI TX PCSs              ; 0                                               ;
+; Total HSSI PMA TX Serializers   ; 0                                               ;
+; Total PLLs                      ; 0                                               ;
+; Total DLLs                      ; 0                                               ;
++---------------------------------+-------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CSEMA5F31C6       ;                    ;
+; Top-level entity name                                                           ; fir_top            ; fir_lut_p_s1       ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; Maximum processors allowed for parallel compilation                             ; All                ;                    ;
+; Verilog Version                                                                 ; SystemVerilog_2005 ; Verilog_2001       ;
+; DSP Block Balancing                                                             ; Logic Elements     ; Auto               ;
+; Auto ROM Replacement                                                            ; Off                ; On                 ;
+; Auto RAM Replacement                                                            ; Off                ; On                 ;
+; Auto Shift Register Replacement                                                 ; Off                ; Auto               ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable             ; Enable             ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++-------------------------------------------------+
+; Analysis & Synthesis Default Parameter Settings ;
++------+------------------------------------------+
+; Name ; Setting                                  ;
++------+------------------------------------------+
+; CORE ; 0                                        ;
+; G    ; 3                                        ;
+; K    ; 8                                        ;
+; N    ; 16                                       ;
+; PIPE ; 1                                        ;
++------+------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 8           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 8           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.0%      ;
+;     Processor 3            ;   0.0%      ;
+;     Processor 4            ;   0.0%      ;
+;     Processor 5            ;   0.0%      ;
+;     Processor 6            ;   0.0%      ;
+;     Processor 7            ;   0.0%      ;
+;     Processor 8            ;   0.0%      ;
++----------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                             ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                                                         ; Library ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------------------------------------------------+---------+
+; ../../rtl/fir_top.v              ; yes             ; User Verilog HDL File        ; C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v                            ;         ;
+; ../../rtl/mac_conv.v             ; yes             ; User Verilog HDL File        ; C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v                           ;         ;
+; lpm_mult.tdf                     ; yes             ; Megafunction                 ; c:/altera_lite/24.1std/quartus/libraries/megafunctions/lpm_mult.tdf                                                  ;         ;
+; aglobal241.inc                   ; yes             ; Megafunction                 ; c:/altera_lite/24.1std/quartus/libraries/megafunctions/aglobal241.inc                                                ;         ;
+; lpm_add_sub.inc                  ; yes             ; Megafunction                 ; c:/altera_lite/24.1std/quartus/libraries/megafunctions/lpm_add_sub.inc                                               ;         ;
+; multcore.inc                     ; yes             ; Megafunction                 ; c:/altera_lite/24.1std/quartus/libraries/megafunctions/multcore.inc                                                  ;         ;
+; bypassff.inc                     ; yes             ; Megafunction                 ; c:/altera_lite/24.1std/quartus/libraries/megafunctions/bypassff.inc                                                  ;         ;
+; altshift.inc                     ; yes             ; Megafunction                 ; c:/altera_lite/24.1std/quartus/libraries/megafunctions/altshift.inc                                                  ;         ;
+; db/mult_3a11.v                   ; yes             ; Auto-Generated Megafunction  ; C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/quartus_work/fir_lut_p_s1/db/mult_3a11.v ;         ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary             ;
++---------------------------------------------+-----------+
+; Resource                                    ; Usage     ;
++---------------------------------------------+-----------+
+; Estimate of Logic utilization (ALMs needed) ; 684       ;
+;                                             ;           ;
+; Combinational ALUT usage for logic          ; 1213      ;
+;     -- 7 input functions                    ; 0         ;
+;     -- 6 input functions                    ; 0         ;
+;     -- 5 input functions                    ; 16        ;
+;     -- 4 input functions                    ; 448       ;
+;     -- <=3 input functions                  ; 749       ;
+;                                             ;           ;
+; Dedicated logic registers                   ; 635       ;
+;                                             ;           ;
+; Virtual pins                                ; 44        ;
+; I/O pins                                    ; 1         ;
+;                                             ;           ;
+; Total DSP Blocks                            ; 0         ;
+;                                             ;           ;
+; Maximum fan-out node                        ; clk~input ;
+; Maximum fan-out                             ; 635       ;
+; Total fan-out                               ; 6648      ;
+; Average fan-out                             ; 3.51      ;
++---------------------------------------------+-----------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                         ;
++-------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------------------------------------------------------------------+-------------+--------------+
+; Compilation Hierarchy Node          ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                             ; Entity Name ; Library Name ;
++-------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------------------------------------------------------------------+-------------+--------------+
+; |fir_top                            ; 1213 (17)           ; 635 (280)                 ; 0                 ; 0          ; 1    ; 44           ; |fir_top                                                                        ; fir_top     ; work         ;
+;    |mac_conv:g_conv.u_core|         ; 1196 (188)          ; 355 (355)                 ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core                                                 ; mac_conv    ; work         ;
+;       |lpm_mult:Mult0_rtl_0|        ; 63 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult0_rtl_0                            ; lpm_mult    ; work         ;
+;          |mult_3a11:auto_generated| ; 63 (63)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult0_rtl_0|mult_3a11:auto_generated   ; mult_3a11   ; work         ;
+;       |lpm_mult:Mult10_rtl_10|      ; 63 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult10_rtl_10                          ; lpm_mult    ; work         ;
+;          |mult_3a11:auto_generated| ; 63 (63)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult10_rtl_10|mult_3a11:auto_generated ; mult_3a11   ; work         ;
+;       |lpm_mult:Mult11_rtl_5|       ; 63 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult11_rtl_5                           ; lpm_mult    ; work         ;
+;          |mult_3a11:auto_generated| ; 63 (63)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult11_rtl_5|mult_3a11:auto_generated  ; mult_3a11   ; work         ;
+;       |lpm_mult:Mult12_rtl_15|      ; 63 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult12_rtl_15                          ; lpm_mult    ; work         ;
+;          |mult_3a11:auto_generated| ; 63 (63)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult12_rtl_15|mult_3a11:auto_generated ; mult_3a11   ; work         ;
+;       |lpm_mult:Mult13_rtl_14|      ; 63 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult13_rtl_14                          ; lpm_mult    ; work         ;
+;          |mult_3a11:auto_generated| ; 63 (63)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult13_rtl_14|mult_3a11:auto_generated ; mult_3a11   ; work         ;
+;       |lpm_mult:Mult14_rtl_13|      ; 63 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult14_rtl_13                          ; lpm_mult    ; work         ;
+;          |mult_3a11:auto_generated| ; 63 (63)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult14_rtl_13|mult_3a11:auto_generated ; mult_3a11   ; work         ;
+;       |lpm_mult:Mult15_rtl_6|       ; 63 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult15_rtl_6                           ; lpm_mult    ; work         ;
+;          |mult_3a11:auto_generated| ; 63 (63)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult15_rtl_6|mult_3a11:auto_generated  ; mult_3a11   ; work         ;
+;       |lpm_mult:Mult1_rtl_1|        ; 63 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult1_rtl_1                            ; lpm_mult    ; work         ;
+;          |mult_3a11:auto_generated| ; 63 (63)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult1_rtl_1|mult_3a11:auto_generated   ; mult_3a11   ; work         ;
+;       |lpm_mult:Mult2_rtl_2|        ; 63 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult2_rtl_2                            ; lpm_mult    ; work         ;
+;          |mult_3a11:auto_generated| ; 63 (63)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult2_rtl_2|mult_3a11:auto_generated   ; mult_3a11   ; work         ;
+;       |lpm_mult:Mult3_rtl_3|        ; 63 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult3_rtl_3                            ; lpm_mult    ; work         ;
+;          |mult_3a11:auto_generated| ; 63 (63)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult3_rtl_3|mult_3a11:auto_generated   ; mult_3a11   ; work         ;
+;       |lpm_mult:Mult4_rtl_4|        ; 63 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult4_rtl_4                            ; lpm_mult    ; work         ;
+;          |mult_3a11:auto_generated| ; 63 (63)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult4_rtl_4|mult_3a11:auto_generated   ; mult_3a11   ; work         ;
+;       |lpm_mult:Mult5_rtl_7|        ; 63 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult5_rtl_7                            ; lpm_mult    ; work         ;
+;          |mult_3a11:auto_generated| ; 63 (63)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult5_rtl_7|mult_3a11:auto_generated   ; mult_3a11   ; work         ;
+;       |lpm_mult:Mult6_rtl_8|        ; 63 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult6_rtl_8                            ; lpm_mult    ; work         ;
+;          |mult_3a11:auto_generated| ; 63 (63)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult6_rtl_8|mult_3a11:auto_generated   ; mult_3a11   ; work         ;
+;       |lpm_mult:Mult7_rtl_9|        ; 63 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult7_rtl_9                            ; lpm_mult    ; work         ;
+;          |mult_3a11:auto_generated| ; 63 (63)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult7_rtl_9|mult_3a11:auto_generated   ; mult_3a11   ; work         ;
+;       |lpm_mult:Mult8_rtl_12|       ; 63 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult8_rtl_12                           ; lpm_mult    ; work         ;
+;          |mult_3a11:auto_generated| ; 63 (63)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult8_rtl_12|mult_3a11:auto_generated  ; mult_3a11   ; work         ;
+;       |lpm_mult:Mult9_rtl_11|       ; 63 (0)              ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult9_rtl_11                           ; lpm_mult    ; work         ;
+;          |mult_3a11:auto_generated| ; 63 (63)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |fir_top|mac_conv:g_conv.u_core|lpm_mult:Mult9_rtl_11|mult_3a11:auto_generated  ; mult_3a11   ; work         ;
++-------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------------------------------------------------------------------+-------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                  ;
++---------------------------------------+---------------------------------------------+
+; Register name                         ; Reason for Removal                          ;
++---------------------------------------+---------------------------------------------+
+; mac_conv:g_conv.u_core|gs_r[59]       ; Merged with mac_conv:g_conv.u_core|gs_r[58] ;
+; mac_conv:g_conv.u_core|gs_r[79]       ; Merged with mac_conv:g_conv.u_core|gs_r[78] ;
+; mac_conv:g_conv.u_core|gs_r[39]       ; Merged with mac_conv:g_conv.u_core|gs_r[38] ;
+; mac_conv:g_conv.u_core|gs_r[19]       ; Merged with mac_conv:g_conv.u_core|gs_r[18] ;
+; Total Number of Removed Registers = 4 ;                                             ;
++---------------------------------------+---------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 635   ;
+; Number of registers using Synchronous Clear  ; 484   ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 256   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                           ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
+; 3:1                ; 128 bits  ; 256 LEs       ; 128 LEs              ; 128 LEs                ; Yes        ; |fir_top|win[25]           ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------+
+
+
++-------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Top-level Entity: |fir_top ;
++----------------+-------+------------------------------------------------+
+; Parameter Name ; Value ; Type                                           ;
++----------------+-------+------------------------------------------------+
+; N              ; 16    ; Untyped                                        ;
+; K              ; 8     ; Untyped                                        ;
+; CORE           ; 0     ; Untyped                                        ;
+; G              ; 3     ; Untyped                                        ;
+; PIPE           ; 1     ; Untyped                                        ;
++----------------+-------+------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mac_conv:g_conv.u_core ;
++----------------+-------+--------------------------------------------+
+; Parameter Name ; Value ; Type                                       ;
++----------------+-------+--------------------------------------------+
+; N              ; 16    ; Signed Integer                             ;
+; K              ; 8     ; Signed Integer                             ;
+; SIGNED         ; 1     ; Signed Integer                             ;
+; PIPE           ; 1     ; Signed Integer                             ;
++----------------+-------+--------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult0_rtl_0 ;
++------------------------------------------------+-----------+---------------------------------+
+; Parameter Name                                 ; Value     ; Type                            ;
++------------------------------------------------+-----------+---------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON        ; AUTO_CARRY                      ;
+; IGNORE_CARRY_BUFFERS                           ; OFF       ; IGNORE_CARRY                    ;
+; AUTO_CASCADE_CHAINS                            ; ON        ; AUTO_CASCADE                    ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF       ; IGNORE_CASCADE                  ;
+; LPM_WIDTHA                                     ; 8         ; Untyped                         ;
+; LPM_WIDTHB                                     ; 8         ; Untyped                         ;
+; LPM_WIDTHP                                     ; 16        ; Untyped                         ;
+; LPM_WIDTHR                                     ; 16        ; Untyped                         ;
+; LPM_WIDTHS                                     ; 1         ; Untyped                         ;
+; LPM_REPRESENTATION                             ; SIGNED    ; Untyped                         ;
+; LPM_PIPELINE                                   ; 0         ; Untyped                         ;
+; LATENCY                                        ; 0         ; Untyped                         ;
+; INPUT_A_IS_CONSTANT                            ; NO        ; Untyped                         ;
+; INPUT_B_IS_CONSTANT                            ; NO        ; Untyped                         ;
+; USE_EAB                                        ; OFF       ; Untyped                         ;
+; MAXIMIZE_SPEED                                 ; 5         ; Untyped                         ;
+; DEVICE_FAMILY                                  ; Cyclone V ; Untyped                         ;
+; CARRY_CHAIN                                    ; MANUAL    ; Untyped                         ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT       ; TECH_MAPPER_APEX20K             ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; NO        ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0         ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0         ; Untyped                         ;
+; CBXI_PARAMETER                                 ; mult_3a11 ; Untyped                         ;
+; INPUT_A_FIXED_VALUE                            ; Bx        ; Untyped                         ;
+; INPUT_B_FIXED_VALUE                            ; Bx        ; Untyped                         ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF       ; Untyped                         ;
++------------------------------------------------+-----------+---------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult1_rtl_1 ;
++------------------------------------------------+-----------+---------------------------------+
+; Parameter Name                                 ; Value     ; Type                            ;
++------------------------------------------------+-----------+---------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON        ; AUTO_CARRY                      ;
+; IGNORE_CARRY_BUFFERS                           ; OFF       ; IGNORE_CARRY                    ;
+; AUTO_CASCADE_CHAINS                            ; ON        ; AUTO_CASCADE                    ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF       ; IGNORE_CASCADE                  ;
+; LPM_WIDTHA                                     ; 8         ; Untyped                         ;
+; LPM_WIDTHB                                     ; 8         ; Untyped                         ;
+; LPM_WIDTHP                                     ; 16        ; Untyped                         ;
+; LPM_WIDTHR                                     ; 16        ; Untyped                         ;
+; LPM_WIDTHS                                     ; 1         ; Untyped                         ;
+; LPM_REPRESENTATION                             ; SIGNED    ; Untyped                         ;
+; LPM_PIPELINE                                   ; 0         ; Untyped                         ;
+; LATENCY                                        ; 0         ; Untyped                         ;
+; INPUT_A_IS_CONSTANT                            ; NO        ; Untyped                         ;
+; INPUT_B_IS_CONSTANT                            ; NO        ; Untyped                         ;
+; USE_EAB                                        ; OFF       ; Untyped                         ;
+; MAXIMIZE_SPEED                                 ; 5         ; Untyped                         ;
+; DEVICE_FAMILY                                  ; Cyclone V ; Untyped                         ;
+; CARRY_CHAIN                                    ; MANUAL    ; Untyped                         ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT       ; TECH_MAPPER_APEX20K             ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; NO        ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0         ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0         ; Untyped                         ;
+; CBXI_PARAMETER                                 ; mult_3a11 ; Untyped                         ;
+; INPUT_A_FIXED_VALUE                            ; Bx        ; Untyped                         ;
+; INPUT_B_FIXED_VALUE                            ; Bx        ; Untyped                         ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF       ; Untyped                         ;
++------------------------------------------------+-----------+---------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult2_rtl_2 ;
++------------------------------------------------+-----------+---------------------------------+
+; Parameter Name                                 ; Value     ; Type                            ;
++------------------------------------------------+-----------+---------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON        ; AUTO_CARRY                      ;
+; IGNORE_CARRY_BUFFERS                           ; OFF       ; IGNORE_CARRY                    ;
+; AUTO_CASCADE_CHAINS                            ; ON        ; AUTO_CASCADE                    ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF       ; IGNORE_CASCADE                  ;
+; LPM_WIDTHA                                     ; 8         ; Untyped                         ;
+; LPM_WIDTHB                                     ; 8         ; Untyped                         ;
+; LPM_WIDTHP                                     ; 16        ; Untyped                         ;
+; LPM_WIDTHR                                     ; 16        ; Untyped                         ;
+; LPM_WIDTHS                                     ; 1         ; Untyped                         ;
+; LPM_REPRESENTATION                             ; SIGNED    ; Untyped                         ;
+; LPM_PIPELINE                                   ; 0         ; Untyped                         ;
+; LATENCY                                        ; 0         ; Untyped                         ;
+; INPUT_A_IS_CONSTANT                            ; NO        ; Untyped                         ;
+; INPUT_B_IS_CONSTANT                            ; NO        ; Untyped                         ;
+; USE_EAB                                        ; OFF       ; Untyped                         ;
+; MAXIMIZE_SPEED                                 ; 5         ; Untyped                         ;
+; DEVICE_FAMILY                                  ; Cyclone V ; Untyped                         ;
+; CARRY_CHAIN                                    ; MANUAL    ; Untyped                         ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT       ; TECH_MAPPER_APEX20K             ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; NO        ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0         ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0         ; Untyped                         ;
+; CBXI_PARAMETER                                 ; mult_3a11 ; Untyped                         ;
+; INPUT_A_FIXED_VALUE                            ; Bx        ; Untyped                         ;
+; INPUT_B_FIXED_VALUE                            ; Bx        ; Untyped                         ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF       ; Untyped                         ;
++------------------------------------------------+-----------+---------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult3_rtl_3 ;
++------------------------------------------------+-----------+---------------------------------+
+; Parameter Name                                 ; Value     ; Type                            ;
++------------------------------------------------+-----------+---------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON        ; AUTO_CARRY                      ;
+; IGNORE_CARRY_BUFFERS                           ; OFF       ; IGNORE_CARRY                    ;
+; AUTO_CASCADE_CHAINS                            ; ON        ; AUTO_CASCADE                    ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF       ; IGNORE_CASCADE                  ;
+; LPM_WIDTHA                                     ; 8         ; Untyped                         ;
+; LPM_WIDTHB                                     ; 8         ; Untyped                         ;
+; LPM_WIDTHP                                     ; 16        ; Untyped                         ;
+; LPM_WIDTHR                                     ; 16        ; Untyped                         ;
+; LPM_WIDTHS                                     ; 1         ; Untyped                         ;
+; LPM_REPRESENTATION                             ; SIGNED    ; Untyped                         ;
+; LPM_PIPELINE                                   ; 0         ; Untyped                         ;
+; LATENCY                                        ; 0         ; Untyped                         ;
+; INPUT_A_IS_CONSTANT                            ; NO        ; Untyped                         ;
+; INPUT_B_IS_CONSTANT                            ; NO        ; Untyped                         ;
+; USE_EAB                                        ; OFF       ; Untyped                         ;
+; MAXIMIZE_SPEED                                 ; 5         ; Untyped                         ;
+; DEVICE_FAMILY                                  ; Cyclone V ; Untyped                         ;
+; CARRY_CHAIN                                    ; MANUAL    ; Untyped                         ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT       ; TECH_MAPPER_APEX20K             ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; NO        ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0         ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0         ; Untyped                         ;
+; CBXI_PARAMETER                                 ; mult_3a11 ; Untyped                         ;
+; INPUT_A_FIXED_VALUE                            ; Bx        ; Untyped                         ;
+; INPUT_B_FIXED_VALUE                            ; Bx        ; Untyped                         ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF       ; Untyped                         ;
++------------------------------------------------+-----------+---------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult4_rtl_4 ;
++------------------------------------------------+-----------+---------------------------------+
+; Parameter Name                                 ; Value     ; Type                            ;
++------------------------------------------------+-----------+---------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON        ; AUTO_CARRY                      ;
+; IGNORE_CARRY_BUFFERS                           ; OFF       ; IGNORE_CARRY                    ;
+; AUTO_CASCADE_CHAINS                            ; ON        ; AUTO_CASCADE                    ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF       ; IGNORE_CASCADE                  ;
+; LPM_WIDTHA                                     ; 8         ; Untyped                         ;
+; LPM_WIDTHB                                     ; 8         ; Untyped                         ;
+; LPM_WIDTHP                                     ; 16        ; Untyped                         ;
+; LPM_WIDTHR                                     ; 16        ; Untyped                         ;
+; LPM_WIDTHS                                     ; 1         ; Untyped                         ;
+; LPM_REPRESENTATION                             ; SIGNED    ; Untyped                         ;
+; LPM_PIPELINE                                   ; 0         ; Untyped                         ;
+; LATENCY                                        ; 0         ; Untyped                         ;
+; INPUT_A_IS_CONSTANT                            ; NO        ; Untyped                         ;
+; INPUT_B_IS_CONSTANT                            ; NO        ; Untyped                         ;
+; USE_EAB                                        ; OFF       ; Untyped                         ;
+; MAXIMIZE_SPEED                                 ; 5         ; Untyped                         ;
+; DEVICE_FAMILY                                  ; Cyclone V ; Untyped                         ;
+; CARRY_CHAIN                                    ; MANUAL    ; Untyped                         ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT       ; TECH_MAPPER_APEX20K             ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; NO        ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0         ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0         ; Untyped                         ;
+; CBXI_PARAMETER                                 ; mult_3a11 ; Untyped                         ;
+; INPUT_A_FIXED_VALUE                            ; Bx        ; Untyped                         ;
+; INPUT_B_FIXED_VALUE                            ; Bx        ; Untyped                         ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF       ; Untyped                         ;
++------------------------------------------------+-----------+---------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult11_rtl_5 ;
++------------------------------------------------+-----------+----------------------------------+
+; Parameter Name                                 ; Value     ; Type                             ;
++------------------------------------------------+-----------+----------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON        ; AUTO_CARRY                       ;
+; IGNORE_CARRY_BUFFERS                           ; OFF       ; IGNORE_CARRY                     ;
+; AUTO_CASCADE_CHAINS                            ; ON        ; AUTO_CASCADE                     ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF       ; IGNORE_CASCADE                   ;
+; LPM_WIDTHA                                     ; 8         ; Untyped                          ;
+; LPM_WIDTHB                                     ; 8         ; Untyped                          ;
+; LPM_WIDTHP                                     ; 16        ; Untyped                          ;
+; LPM_WIDTHR                                     ; 16        ; Untyped                          ;
+; LPM_WIDTHS                                     ; 1         ; Untyped                          ;
+; LPM_REPRESENTATION                             ; SIGNED    ; Untyped                          ;
+; LPM_PIPELINE                                   ; 0         ; Untyped                          ;
+; LATENCY                                        ; 0         ; Untyped                          ;
+; INPUT_A_IS_CONSTANT                            ; NO        ; Untyped                          ;
+; INPUT_B_IS_CONSTANT                            ; NO        ; Untyped                          ;
+; USE_EAB                                        ; OFF       ; Untyped                          ;
+; MAXIMIZE_SPEED                                 ; 5         ; Untyped                          ;
+; DEVICE_FAMILY                                  ; Cyclone V ; Untyped                          ;
+; CARRY_CHAIN                                    ; MANUAL    ; Untyped                          ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT       ; TECH_MAPPER_APEX20K              ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; NO        ; Untyped                          ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0         ; Untyped                          ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0         ; Untyped                          ;
+; CBXI_PARAMETER                                 ; mult_3a11 ; Untyped                          ;
+; INPUT_A_FIXED_VALUE                            ; Bx        ; Untyped                          ;
+; INPUT_B_FIXED_VALUE                            ; Bx        ; Untyped                          ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF       ; Untyped                          ;
++------------------------------------------------+-----------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult15_rtl_6 ;
++------------------------------------------------+-----------+----------------------------------+
+; Parameter Name                                 ; Value     ; Type                             ;
++------------------------------------------------+-----------+----------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON        ; AUTO_CARRY                       ;
+; IGNORE_CARRY_BUFFERS                           ; OFF       ; IGNORE_CARRY                     ;
+; AUTO_CASCADE_CHAINS                            ; ON        ; AUTO_CASCADE                     ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF       ; IGNORE_CASCADE                   ;
+; LPM_WIDTHA                                     ; 8         ; Untyped                          ;
+; LPM_WIDTHB                                     ; 8         ; Untyped                          ;
+; LPM_WIDTHP                                     ; 16        ; Untyped                          ;
+; LPM_WIDTHR                                     ; 16        ; Untyped                          ;
+; LPM_WIDTHS                                     ; 1         ; Untyped                          ;
+; LPM_REPRESENTATION                             ; SIGNED    ; Untyped                          ;
+; LPM_PIPELINE                                   ; 0         ; Untyped                          ;
+; LATENCY                                        ; 0         ; Untyped                          ;
+; INPUT_A_IS_CONSTANT                            ; NO        ; Untyped                          ;
+; INPUT_B_IS_CONSTANT                            ; NO        ; Untyped                          ;
+; USE_EAB                                        ; OFF       ; Untyped                          ;
+; MAXIMIZE_SPEED                                 ; 5         ; Untyped                          ;
+; DEVICE_FAMILY                                  ; Cyclone V ; Untyped                          ;
+; CARRY_CHAIN                                    ; MANUAL    ; Untyped                          ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT       ; TECH_MAPPER_APEX20K              ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; NO        ; Untyped                          ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0         ; Untyped                          ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0         ; Untyped                          ;
+; CBXI_PARAMETER                                 ; mult_3a11 ; Untyped                          ;
+; INPUT_A_FIXED_VALUE                            ; Bx        ; Untyped                          ;
+; INPUT_B_FIXED_VALUE                            ; Bx        ; Untyped                          ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF       ; Untyped                          ;
++------------------------------------------------+-----------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult5_rtl_7 ;
++------------------------------------------------+-----------+---------------------------------+
+; Parameter Name                                 ; Value     ; Type                            ;
++------------------------------------------------+-----------+---------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON        ; AUTO_CARRY                      ;
+; IGNORE_CARRY_BUFFERS                           ; OFF       ; IGNORE_CARRY                    ;
+; AUTO_CASCADE_CHAINS                            ; ON        ; AUTO_CASCADE                    ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF       ; IGNORE_CASCADE                  ;
+; LPM_WIDTHA                                     ; 8         ; Untyped                         ;
+; LPM_WIDTHB                                     ; 8         ; Untyped                         ;
+; LPM_WIDTHP                                     ; 16        ; Untyped                         ;
+; LPM_WIDTHR                                     ; 16        ; Untyped                         ;
+; LPM_WIDTHS                                     ; 1         ; Untyped                         ;
+; LPM_REPRESENTATION                             ; SIGNED    ; Untyped                         ;
+; LPM_PIPELINE                                   ; 0         ; Untyped                         ;
+; LATENCY                                        ; 0         ; Untyped                         ;
+; INPUT_A_IS_CONSTANT                            ; NO        ; Untyped                         ;
+; INPUT_B_IS_CONSTANT                            ; NO        ; Untyped                         ;
+; USE_EAB                                        ; OFF       ; Untyped                         ;
+; MAXIMIZE_SPEED                                 ; 5         ; Untyped                         ;
+; DEVICE_FAMILY                                  ; Cyclone V ; Untyped                         ;
+; CARRY_CHAIN                                    ; MANUAL    ; Untyped                         ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT       ; TECH_MAPPER_APEX20K             ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; NO        ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0         ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0         ; Untyped                         ;
+; CBXI_PARAMETER                                 ; mult_3a11 ; Untyped                         ;
+; INPUT_A_FIXED_VALUE                            ; Bx        ; Untyped                         ;
+; INPUT_B_FIXED_VALUE                            ; Bx        ; Untyped                         ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF       ; Untyped                         ;
++------------------------------------------------+-----------+---------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult6_rtl_8 ;
++------------------------------------------------+-----------+---------------------------------+
+; Parameter Name                                 ; Value     ; Type                            ;
++------------------------------------------------+-----------+---------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON        ; AUTO_CARRY                      ;
+; IGNORE_CARRY_BUFFERS                           ; OFF       ; IGNORE_CARRY                    ;
+; AUTO_CASCADE_CHAINS                            ; ON        ; AUTO_CASCADE                    ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF       ; IGNORE_CASCADE                  ;
+; LPM_WIDTHA                                     ; 8         ; Untyped                         ;
+; LPM_WIDTHB                                     ; 8         ; Untyped                         ;
+; LPM_WIDTHP                                     ; 16        ; Untyped                         ;
+; LPM_WIDTHR                                     ; 16        ; Untyped                         ;
+; LPM_WIDTHS                                     ; 1         ; Untyped                         ;
+; LPM_REPRESENTATION                             ; SIGNED    ; Untyped                         ;
+; LPM_PIPELINE                                   ; 0         ; Untyped                         ;
+; LATENCY                                        ; 0         ; Untyped                         ;
+; INPUT_A_IS_CONSTANT                            ; NO        ; Untyped                         ;
+; INPUT_B_IS_CONSTANT                            ; NO        ; Untyped                         ;
+; USE_EAB                                        ; OFF       ; Untyped                         ;
+; MAXIMIZE_SPEED                                 ; 5         ; Untyped                         ;
+; DEVICE_FAMILY                                  ; Cyclone V ; Untyped                         ;
+; CARRY_CHAIN                                    ; MANUAL    ; Untyped                         ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT       ; TECH_MAPPER_APEX20K             ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; NO        ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0         ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0         ; Untyped                         ;
+; CBXI_PARAMETER                                 ; mult_3a11 ; Untyped                         ;
+; INPUT_A_FIXED_VALUE                            ; Bx        ; Untyped                         ;
+; INPUT_B_FIXED_VALUE                            ; Bx        ; Untyped                         ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF       ; Untyped                         ;
++------------------------------------------------+-----------+---------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult7_rtl_9 ;
++------------------------------------------------+-----------+---------------------------------+
+; Parameter Name                                 ; Value     ; Type                            ;
++------------------------------------------------+-----------+---------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON        ; AUTO_CARRY                      ;
+; IGNORE_CARRY_BUFFERS                           ; OFF       ; IGNORE_CARRY                    ;
+; AUTO_CASCADE_CHAINS                            ; ON        ; AUTO_CASCADE                    ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF       ; IGNORE_CASCADE                  ;
+; LPM_WIDTHA                                     ; 8         ; Untyped                         ;
+; LPM_WIDTHB                                     ; 8         ; Untyped                         ;
+; LPM_WIDTHP                                     ; 16        ; Untyped                         ;
+; LPM_WIDTHR                                     ; 16        ; Untyped                         ;
+; LPM_WIDTHS                                     ; 1         ; Untyped                         ;
+; LPM_REPRESENTATION                             ; SIGNED    ; Untyped                         ;
+; LPM_PIPELINE                                   ; 0         ; Untyped                         ;
+; LATENCY                                        ; 0         ; Untyped                         ;
+; INPUT_A_IS_CONSTANT                            ; NO        ; Untyped                         ;
+; INPUT_B_IS_CONSTANT                            ; NO        ; Untyped                         ;
+; USE_EAB                                        ; OFF       ; Untyped                         ;
+; MAXIMIZE_SPEED                                 ; 5         ; Untyped                         ;
+; DEVICE_FAMILY                                  ; Cyclone V ; Untyped                         ;
+; CARRY_CHAIN                                    ; MANUAL    ; Untyped                         ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT       ; TECH_MAPPER_APEX20K             ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; NO        ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0         ; Untyped                         ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0         ; Untyped                         ;
+; CBXI_PARAMETER                                 ; mult_3a11 ; Untyped                         ;
+; INPUT_A_FIXED_VALUE                            ; Bx        ; Untyped                         ;
+; INPUT_B_FIXED_VALUE                            ; Bx        ; Untyped                         ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF       ; Untyped                         ;
++------------------------------------------------+-----------+---------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult10_rtl_10 ;
++------------------------------------------------+-----------+-----------------------------------+
+; Parameter Name                                 ; Value     ; Type                              ;
++------------------------------------------------+-----------+-----------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON        ; AUTO_CARRY                        ;
+; IGNORE_CARRY_BUFFERS                           ; OFF       ; IGNORE_CARRY                      ;
+; AUTO_CASCADE_CHAINS                            ; ON        ; AUTO_CASCADE                      ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF       ; IGNORE_CASCADE                    ;
+; LPM_WIDTHA                                     ; 8         ; Untyped                           ;
+; LPM_WIDTHB                                     ; 8         ; Untyped                           ;
+; LPM_WIDTHP                                     ; 16        ; Untyped                           ;
+; LPM_WIDTHR                                     ; 16        ; Untyped                           ;
+; LPM_WIDTHS                                     ; 1         ; Untyped                           ;
+; LPM_REPRESENTATION                             ; SIGNED    ; Untyped                           ;
+; LPM_PIPELINE                                   ; 0         ; Untyped                           ;
+; LATENCY                                        ; 0         ; Untyped                           ;
+; INPUT_A_IS_CONSTANT                            ; NO        ; Untyped                           ;
+; INPUT_B_IS_CONSTANT                            ; NO        ; Untyped                           ;
+; USE_EAB                                        ; OFF       ; Untyped                           ;
+; MAXIMIZE_SPEED                                 ; 5         ; Untyped                           ;
+; DEVICE_FAMILY                                  ; Cyclone V ; Untyped                           ;
+; CARRY_CHAIN                                    ; MANUAL    ; Untyped                           ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT       ; TECH_MAPPER_APEX20K               ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; NO        ; Untyped                           ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0         ; Untyped                           ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0         ; Untyped                           ;
+; CBXI_PARAMETER                                 ; mult_3a11 ; Untyped                           ;
+; INPUT_A_FIXED_VALUE                            ; Bx        ; Untyped                           ;
+; INPUT_B_FIXED_VALUE                            ; Bx        ; Untyped                           ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF       ; Untyped                           ;
++------------------------------------------------+-----------+-----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult9_rtl_11 ;
++------------------------------------------------+-----------+----------------------------------+
+; Parameter Name                                 ; Value     ; Type                             ;
++------------------------------------------------+-----------+----------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON        ; AUTO_CARRY                       ;
+; IGNORE_CARRY_BUFFERS                           ; OFF       ; IGNORE_CARRY                     ;
+; AUTO_CASCADE_CHAINS                            ; ON        ; AUTO_CASCADE                     ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF       ; IGNORE_CASCADE                   ;
+; LPM_WIDTHA                                     ; 8         ; Untyped                          ;
+; LPM_WIDTHB                                     ; 8         ; Untyped                          ;
+; LPM_WIDTHP                                     ; 16        ; Untyped                          ;
+; LPM_WIDTHR                                     ; 16        ; Untyped                          ;
+; LPM_WIDTHS                                     ; 1         ; Untyped                          ;
+; LPM_REPRESENTATION                             ; SIGNED    ; Untyped                          ;
+; LPM_PIPELINE                                   ; 0         ; Untyped                          ;
+; LATENCY                                        ; 0         ; Untyped                          ;
+; INPUT_A_IS_CONSTANT                            ; NO        ; Untyped                          ;
+; INPUT_B_IS_CONSTANT                            ; NO        ; Untyped                          ;
+; USE_EAB                                        ; OFF       ; Untyped                          ;
+; MAXIMIZE_SPEED                                 ; 5         ; Untyped                          ;
+; DEVICE_FAMILY                                  ; Cyclone V ; Untyped                          ;
+; CARRY_CHAIN                                    ; MANUAL    ; Untyped                          ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT       ; TECH_MAPPER_APEX20K              ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; NO        ; Untyped                          ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0         ; Untyped                          ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0         ; Untyped                          ;
+; CBXI_PARAMETER                                 ; mult_3a11 ; Untyped                          ;
+; INPUT_A_FIXED_VALUE                            ; Bx        ; Untyped                          ;
+; INPUT_B_FIXED_VALUE                            ; Bx        ; Untyped                          ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF       ; Untyped                          ;
++------------------------------------------------+-----------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult8_rtl_12 ;
++------------------------------------------------+-----------+----------------------------------+
+; Parameter Name                                 ; Value     ; Type                             ;
++------------------------------------------------+-----------+----------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON        ; AUTO_CARRY                       ;
+; IGNORE_CARRY_BUFFERS                           ; OFF       ; IGNORE_CARRY                     ;
+; AUTO_CASCADE_CHAINS                            ; ON        ; AUTO_CASCADE                     ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF       ; IGNORE_CASCADE                   ;
+; LPM_WIDTHA                                     ; 8         ; Untyped                          ;
+; LPM_WIDTHB                                     ; 8         ; Untyped                          ;
+; LPM_WIDTHP                                     ; 16        ; Untyped                          ;
+; LPM_WIDTHR                                     ; 16        ; Untyped                          ;
+; LPM_WIDTHS                                     ; 1         ; Untyped                          ;
+; LPM_REPRESENTATION                             ; SIGNED    ; Untyped                          ;
+; LPM_PIPELINE                                   ; 0         ; Untyped                          ;
+; LATENCY                                        ; 0         ; Untyped                          ;
+; INPUT_A_IS_CONSTANT                            ; NO        ; Untyped                          ;
+; INPUT_B_IS_CONSTANT                            ; NO        ; Untyped                          ;
+; USE_EAB                                        ; OFF       ; Untyped                          ;
+; MAXIMIZE_SPEED                                 ; 5         ; Untyped                          ;
+; DEVICE_FAMILY                                  ; Cyclone V ; Untyped                          ;
+; CARRY_CHAIN                                    ; MANUAL    ; Untyped                          ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT       ; TECH_MAPPER_APEX20K              ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; NO        ; Untyped                          ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0         ; Untyped                          ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0         ; Untyped                          ;
+; CBXI_PARAMETER                                 ; mult_3a11 ; Untyped                          ;
+; INPUT_A_FIXED_VALUE                            ; Bx        ; Untyped                          ;
+; INPUT_B_FIXED_VALUE                            ; Bx        ; Untyped                          ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF       ; Untyped                          ;
++------------------------------------------------+-----------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult14_rtl_13 ;
++------------------------------------------------+-----------+-----------------------------------+
+; Parameter Name                                 ; Value     ; Type                              ;
++------------------------------------------------+-----------+-----------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON        ; AUTO_CARRY                        ;
+; IGNORE_CARRY_BUFFERS                           ; OFF       ; IGNORE_CARRY                      ;
+; AUTO_CASCADE_CHAINS                            ; ON        ; AUTO_CASCADE                      ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF       ; IGNORE_CASCADE                    ;
+; LPM_WIDTHA                                     ; 8         ; Untyped                           ;
+; LPM_WIDTHB                                     ; 8         ; Untyped                           ;
+; LPM_WIDTHP                                     ; 16        ; Untyped                           ;
+; LPM_WIDTHR                                     ; 16        ; Untyped                           ;
+; LPM_WIDTHS                                     ; 1         ; Untyped                           ;
+; LPM_REPRESENTATION                             ; SIGNED    ; Untyped                           ;
+; LPM_PIPELINE                                   ; 0         ; Untyped                           ;
+; LATENCY                                        ; 0         ; Untyped                           ;
+; INPUT_A_IS_CONSTANT                            ; NO        ; Untyped                           ;
+; INPUT_B_IS_CONSTANT                            ; NO        ; Untyped                           ;
+; USE_EAB                                        ; OFF       ; Untyped                           ;
+; MAXIMIZE_SPEED                                 ; 5         ; Untyped                           ;
+; DEVICE_FAMILY                                  ; Cyclone V ; Untyped                           ;
+; CARRY_CHAIN                                    ; MANUAL    ; Untyped                           ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT       ; TECH_MAPPER_APEX20K               ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; NO        ; Untyped                           ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0         ; Untyped                           ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0         ; Untyped                           ;
+; CBXI_PARAMETER                                 ; mult_3a11 ; Untyped                           ;
+; INPUT_A_FIXED_VALUE                            ; Bx        ; Untyped                           ;
+; INPUT_B_FIXED_VALUE                            ; Bx        ; Untyped                           ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF       ; Untyped                           ;
++------------------------------------------------+-----------+-----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult13_rtl_14 ;
++------------------------------------------------+-----------+-----------------------------------+
+; Parameter Name                                 ; Value     ; Type                              ;
++------------------------------------------------+-----------+-----------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON        ; AUTO_CARRY                        ;
+; IGNORE_CARRY_BUFFERS                           ; OFF       ; IGNORE_CARRY                      ;
+; AUTO_CASCADE_CHAINS                            ; ON        ; AUTO_CASCADE                      ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF       ; IGNORE_CASCADE                    ;
+; LPM_WIDTHA                                     ; 8         ; Untyped                           ;
+; LPM_WIDTHB                                     ; 8         ; Untyped                           ;
+; LPM_WIDTHP                                     ; 16        ; Untyped                           ;
+; LPM_WIDTHR                                     ; 16        ; Untyped                           ;
+; LPM_WIDTHS                                     ; 1         ; Untyped                           ;
+; LPM_REPRESENTATION                             ; SIGNED    ; Untyped                           ;
+; LPM_PIPELINE                                   ; 0         ; Untyped                           ;
+; LATENCY                                        ; 0         ; Untyped                           ;
+; INPUT_A_IS_CONSTANT                            ; NO        ; Untyped                           ;
+; INPUT_B_IS_CONSTANT                            ; NO        ; Untyped                           ;
+; USE_EAB                                        ; OFF       ; Untyped                           ;
+; MAXIMIZE_SPEED                                 ; 5         ; Untyped                           ;
+; DEVICE_FAMILY                                  ; Cyclone V ; Untyped                           ;
+; CARRY_CHAIN                                    ; MANUAL    ; Untyped                           ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT       ; TECH_MAPPER_APEX20K               ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; NO        ; Untyped                           ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0         ; Untyped                           ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0         ; Untyped                           ;
+; CBXI_PARAMETER                                 ; mult_3a11 ; Untyped                           ;
+; INPUT_A_FIXED_VALUE                            ; Bx        ; Untyped                           ;
+; INPUT_B_FIXED_VALUE                            ; Bx        ; Untyped                           ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF       ; Untyped                           ;
++------------------------------------------------+-----------+-----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: mac_conv:g_conv.u_core|lpm_mult:Mult12_rtl_15 ;
++------------------------------------------------+-----------+-----------------------------------+
+; Parameter Name                                 ; Value     ; Type                              ;
++------------------------------------------------+-----------+-----------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON        ; AUTO_CARRY                        ;
+; IGNORE_CARRY_BUFFERS                           ; OFF       ; IGNORE_CARRY                      ;
+; AUTO_CASCADE_CHAINS                            ; ON        ; AUTO_CASCADE                      ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF       ; IGNORE_CASCADE                    ;
+; LPM_WIDTHA                                     ; 8         ; Untyped                           ;
+; LPM_WIDTHB                                     ; 8         ; Untyped                           ;
+; LPM_WIDTHP                                     ; 16        ; Untyped                           ;
+; LPM_WIDTHR                                     ; 16        ; Untyped                           ;
+; LPM_WIDTHS                                     ; 1         ; Untyped                           ;
+; LPM_REPRESENTATION                             ; SIGNED    ; Untyped                           ;
+; LPM_PIPELINE                                   ; 0         ; Untyped                           ;
+; LATENCY                                        ; 0         ; Untyped                           ;
+; INPUT_A_IS_CONSTANT                            ; NO        ; Untyped                           ;
+; INPUT_B_IS_CONSTANT                            ; NO        ; Untyped                           ;
+; USE_EAB                                        ; OFF       ; Untyped                           ;
+; MAXIMIZE_SPEED                                 ; 5         ; Untyped                           ;
+; DEVICE_FAMILY                                  ; Cyclone V ; Untyped                           ;
+; CARRY_CHAIN                                    ; MANUAL    ; Untyped                           ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT       ; TECH_MAPPER_APEX20K               ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; NO        ; Untyped                           ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0         ; Untyped                           ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0         ; Untyped                           ;
+; CBXI_PARAMETER                                 ; mult_3a11 ; Untyped                           ;
+; INPUT_A_FIXED_VALUE                            ; Bx        ; Untyped                           ;
+; INPUT_B_FIXED_VALUE                            ; Bx        ; Untyped                           ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF       ; Untyped                           ;
++------------------------------------------------+-----------+-----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------+
+; lpm_mult Parameter Settings by Entity Instance                                        ;
++---------------------------------------+-----------------------------------------------+
+; Name                                  ; Value                                         ;
++---------------------------------------+-----------------------------------------------+
+; Number of entity instances            ; 16                                            ;
+; Entity Instance                       ; mac_conv:g_conv.u_core|lpm_mult:Mult0_rtl_0   ;
+;     -- LPM_WIDTHA                     ; 8                                             ;
+;     -- LPM_WIDTHB                     ; 8                                             ;
+;     -- LPM_WIDTHP                     ; 16                                            ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                            ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                            ;
+;     -- USE_EAB                        ; OFF                                           ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; NO                                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                            ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                            ;
+; Entity Instance                       ; mac_conv:g_conv.u_core|lpm_mult:Mult1_rtl_1   ;
+;     -- LPM_WIDTHA                     ; 8                                             ;
+;     -- LPM_WIDTHB                     ; 8                                             ;
+;     -- LPM_WIDTHP                     ; 16                                            ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                            ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                            ;
+;     -- USE_EAB                        ; OFF                                           ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; NO                                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                            ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                            ;
+; Entity Instance                       ; mac_conv:g_conv.u_core|lpm_mult:Mult2_rtl_2   ;
+;     -- LPM_WIDTHA                     ; 8                                             ;
+;     -- LPM_WIDTHB                     ; 8                                             ;
+;     -- LPM_WIDTHP                     ; 16                                            ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                            ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                            ;
+;     -- USE_EAB                        ; OFF                                           ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; NO                                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                            ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                            ;
+; Entity Instance                       ; mac_conv:g_conv.u_core|lpm_mult:Mult3_rtl_3   ;
+;     -- LPM_WIDTHA                     ; 8                                             ;
+;     -- LPM_WIDTHB                     ; 8                                             ;
+;     -- LPM_WIDTHP                     ; 16                                            ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                            ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                            ;
+;     -- USE_EAB                        ; OFF                                           ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; NO                                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                            ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                            ;
+; Entity Instance                       ; mac_conv:g_conv.u_core|lpm_mult:Mult4_rtl_4   ;
+;     -- LPM_WIDTHA                     ; 8                                             ;
+;     -- LPM_WIDTHB                     ; 8                                             ;
+;     -- LPM_WIDTHP                     ; 16                                            ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                            ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                            ;
+;     -- USE_EAB                        ; OFF                                           ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; NO                                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                            ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                            ;
+; Entity Instance                       ; mac_conv:g_conv.u_core|lpm_mult:Mult11_rtl_5  ;
+;     -- LPM_WIDTHA                     ; 8                                             ;
+;     -- LPM_WIDTHB                     ; 8                                             ;
+;     -- LPM_WIDTHP                     ; 16                                            ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                            ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                            ;
+;     -- USE_EAB                        ; OFF                                           ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; NO                                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                            ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                            ;
+; Entity Instance                       ; mac_conv:g_conv.u_core|lpm_mult:Mult15_rtl_6  ;
+;     -- LPM_WIDTHA                     ; 8                                             ;
+;     -- LPM_WIDTHB                     ; 8                                             ;
+;     -- LPM_WIDTHP                     ; 16                                            ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                            ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                            ;
+;     -- USE_EAB                        ; OFF                                           ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; NO                                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                            ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                            ;
+; Entity Instance                       ; mac_conv:g_conv.u_core|lpm_mult:Mult5_rtl_7   ;
+;     -- LPM_WIDTHA                     ; 8                                             ;
+;     -- LPM_WIDTHB                     ; 8                                             ;
+;     -- LPM_WIDTHP                     ; 16                                            ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                            ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                            ;
+;     -- USE_EAB                        ; OFF                                           ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; NO                                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                            ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                            ;
+; Entity Instance                       ; mac_conv:g_conv.u_core|lpm_mult:Mult6_rtl_8   ;
+;     -- LPM_WIDTHA                     ; 8                                             ;
+;     -- LPM_WIDTHB                     ; 8                                             ;
+;     -- LPM_WIDTHP                     ; 16                                            ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                            ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                            ;
+;     -- USE_EAB                        ; OFF                                           ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; NO                                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                            ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                            ;
+; Entity Instance                       ; mac_conv:g_conv.u_core|lpm_mult:Mult7_rtl_9   ;
+;     -- LPM_WIDTHA                     ; 8                                             ;
+;     -- LPM_WIDTHB                     ; 8                                             ;
+;     -- LPM_WIDTHP                     ; 16                                            ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                            ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                            ;
+;     -- USE_EAB                        ; OFF                                           ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; NO                                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                            ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                            ;
+; Entity Instance                       ; mac_conv:g_conv.u_core|lpm_mult:Mult10_rtl_10 ;
+;     -- LPM_WIDTHA                     ; 8                                             ;
+;     -- LPM_WIDTHB                     ; 8                                             ;
+;     -- LPM_WIDTHP                     ; 16                                            ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                            ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                            ;
+;     -- USE_EAB                        ; OFF                                           ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; NO                                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                            ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                            ;
+; Entity Instance                       ; mac_conv:g_conv.u_core|lpm_mult:Mult9_rtl_11  ;
+;     -- LPM_WIDTHA                     ; 8                                             ;
+;     -- LPM_WIDTHB                     ; 8                                             ;
+;     -- LPM_WIDTHP                     ; 16                                            ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                            ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                            ;
+;     -- USE_EAB                        ; OFF                                           ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; NO                                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                            ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                            ;
+; Entity Instance                       ; mac_conv:g_conv.u_core|lpm_mult:Mult8_rtl_12  ;
+;     -- LPM_WIDTHA                     ; 8                                             ;
+;     -- LPM_WIDTHB                     ; 8                                             ;
+;     -- LPM_WIDTHP                     ; 16                                            ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                            ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                            ;
+;     -- USE_EAB                        ; OFF                                           ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; NO                                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                            ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                            ;
+; Entity Instance                       ; mac_conv:g_conv.u_core|lpm_mult:Mult14_rtl_13 ;
+;     -- LPM_WIDTHA                     ; 8                                             ;
+;     -- LPM_WIDTHB                     ; 8                                             ;
+;     -- LPM_WIDTHP                     ; 16                                            ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                            ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                            ;
+;     -- USE_EAB                        ; OFF                                           ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; NO                                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                            ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                            ;
+; Entity Instance                       ; mac_conv:g_conv.u_core|lpm_mult:Mult13_rtl_14 ;
+;     -- LPM_WIDTHA                     ; 8                                             ;
+;     -- LPM_WIDTHB                     ; 8                                             ;
+;     -- LPM_WIDTHP                     ; 16                                            ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                            ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                            ;
+;     -- USE_EAB                        ; OFF                                           ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; NO                                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                            ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                            ;
+; Entity Instance                       ; mac_conv:g_conv.u_core|lpm_mult:Mult12_rtl_15 ;
+;     -- LPM_WIDTHA                     ; 8                                             ;
+;     -- LPM_WIDTHB                     ; 8                                             ;
+;     -- LPM_WIDTHP                     ; 16                                            ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                        ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                            ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                            ;
+;     -- USE_EAB                        ; OFF                                           ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; NO                                            ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                            ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                            ;
++---------------------------------------+-----------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 635                         ;
+;     ENA               ; 128                         ;
+;     ENA SCLR          ; 128                         ;
+;     SCLR              ; 356                         ;
+;     plain             ; 23                          ;
+; arriav_lcell_comb     ; 1213                        ;
+;     arith             ; 688                         ;
+;         0 data inputs ; 16                          ;
+;         2 data inputs ; 96                          ;
+;         3 data inputs ; 128                         ;
+;         4 data inputs ; 448                         ;
+;     normal            ; 81                          ;
+;         2 data inputs ; 65                          ;
+;         5 data inputs ; 16                          ;
+;     shared            ; 444                         ;
+;         0 data inputs ; 16                          ;
+;         1 data inputs ; 80                          ;
+;         2 data inputs ; 112                         ;
+;         3 data inputs ; 236                         ;
+; boundary_port         ; 45                          ;
+;                       ;                             ;
+; Max LUT depth         ; 4.20                        ;
+; Average LUT depth     ; 3.43                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:00     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+    Info: Processing started: Sat Dec 19 19:19:16 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off fir_lut_p_s1 -c fir_lut_p_s1
+Info (20030): Parallel compilation is enabled and will use 8 of the 8 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file /users/legion/downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/array_wrap.v
+    Info (12023): Found entity 1: array_wrap File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/array_wrap.v Line: 9
+Info (12021): Found 1 design units, including 1 entities, in source file /users/legion/downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/count_rom.v
+    Info (12023): Found entity 1: count_rom File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/count_rom.v Line: 11
+Warning (10335): Unrecognized synthesis attribute "rom_style" at ../../rtl/count_rom_sync.v(27) File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/count_rom_sync.v Line: 27
+Info (12021): Found 1 design units, including 1 entities, in source file /users/legion/downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/count_rom_sync.v
+    Info (12023): Found entity 1: count_rom_sync File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/count_rom_sync.v Line: 7
+Info (12021): Found 1 design units, including 1 entities, in source file /users/legion/downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/delay_line.v
+    Info (12023): Found entity 1: delay_line File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/delay_line.v Line: 6
+Warning (10335): Unrecognized synthesis attribute "option" at ../../rtl/fir_top.v(11) File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 11
+Info (12021): Found 1 design units, including 1 entities, in source file /users/legion/downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v
+    Info (12023): Found entity 1: fir_top File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 18
+Info (12021): Found 1 design units, including 1 entities, in source file /users/legion/downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_bram.v
+    Info (12023): Found entity 1: mac_bram File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_bram.v Line: 8
+Warning (10335): Unrecognized synthesis attribute "option" at ../../rtl/mac_conv.v(14) File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 14
+Warning (10335): Unrecognized synthesis attribute "use_dsp" at ../../rtl/mac_conv.v(16) File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 16
+Info (12021): Found 1 design units, including 1 entities, in source file /users/legion/downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v
+    Info (12023): Found entity 1: mac_conv File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 17
+Info (12021): Found 1 design units, including 1 entities, in source file /users/legion/downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_lut.v
+    Info (12023): Found entity 1: mac_lut File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_lut.v Line: 22
+Info (12021): Found 1 design units, including 1 entities, in source file /users/legion/downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_pure.v
+    Info (12023): Found entity 1: mac_pure File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_pure.v Line: 14
+Info (12021): Found 1 design units, including 1 entities, in source file /users/legion/downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_swapall.v
+    Info (12023): Found entity 1: mac_swapall File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_swapall.v Line: 11
+Info (12021): Found 1 design units, including 1 entities, in source file /users/legion/downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/pe.v
+    Info (12023): Found entity 1: pe File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/pe.v Line: 17
+Info (12021): Found 1 design units, including 1 entities, in source file /users/legion/downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/pe_wrap.v
+    Info (12023): Found entity 1: pe_wrap File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/pe_wrap.v Line: 10
+Info (12021): Found 1 design units, including 1 entities, in source file /users/legion/downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/shift_add.v
+    Info (12023): Found entity 1: shift_add File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/shift_add.v Line: 7
+Info (12021): Found 1 design units, including 1 entities, in source file /users/legion/downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/shift_rom.v
+    Info (12023): Found entity 1: shift_rom File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/shift_rom.v Line: 7
+Info (12021): Found 1 design units, including 1 entities, in source file /users/legion/downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/systolic_array.v
+    Info (12023): Found entity 1: systolic_array File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/systolic_array.v Line: 22
+Info (12127): Elaborating entity "fir_top" for the top level hierarchy
+Info (12128): Elaborating entity "mac_conv" for hierarchy "mac_conv:g_conv.u_core" File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 65
+Info (278001): Inferred 16 megafunctions from design logic
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_conv:g_conv.u_core|Mult0~macmult" File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 78
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_conv:g_conv.u_core|Mult1~macmult" File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 78
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_conv:g_conv.u_core|Mult2~macmult" File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 78
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_conv:g_conv.u_core|Mult3~macmult" File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 78
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_conv:g_conv.u_core|Mult4~macmult" File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 78
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_conv:g_conv.u_core|Mult11~macmult" File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 78
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_conv:g_conv.u_core|Mult15~macmult" File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 78
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_conv:g_conv.u_core|Mult5~macmult" File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 78
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_conv:g_conv.u_core|Mult6~macmult" File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 78
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_conv:g_conv.u_core|Mult7~macmult" File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 78
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_conv:g_conv.u_core|Mult10~macmult" File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 78
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_conv:g_conv.u_core|Mult9~macmult" File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 78
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_conv:g_conv.u_core|Mult8~macmult" File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 78
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_conv:g_conv.u_core|Mult14~macmult" File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 78
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_conv:g_conv.u_core|Mult13~macmult" File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 78
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "mac_conv:g_conv.u_core|Mult12~macmult" File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/mac_conv.v Line: 78
+Info (12130): Elaborated megafunction instantiation "mac_conv:g_conv.u_core|lpm_mult:Mult0_rtl_0"
+Info (12133): Instantiated megafunction "mac_conv:g_conv.u_core|lpm_mult:Mult0_rtl_0" with the following parameter:
+    Info (12134): Parameter "LPM_WIDTHA" = "8"
+    Info (12134): Parameter "LPM_WIDTHB" = "8"
+    Info (12134): Parameter "LPM_WIDTHP" = "16"
+    Info (12134): Parameter "LPM_WIDTHR" = "16"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
+    Info (12134): Parameter "DEDICATED_MULTIPLIER_CIRCUITRY" = "NO"
+Info (12021): Found 1 design units, including 1 entities, in source file db/mult_3a11.v
+    Info (12023): Found entity 1: mult_3a11 File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/quartus_work/fir_lut_p_s1/db/mult_3a11.v Line: 53
+Info (13014): Ignored 1088 buffer(s)
+    Info (13019): Ignored 1088 SOFT buffer(s)
+Info (286030): Timing-Driven Synthesis is running
+Info (144001): Generated suppressed messages file C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/quartus_work/fir_lut_p_s1/output_files/fir_lut_p_s1.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (15717): Design contains 44 virtual pins; timing numbers associated with paths containing virtual pins are estimates
+    Info (15719): Pin "y_valid" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 32
+    Info (15719): Pin "y[0]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[1]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[2]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[3]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[4]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[5]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[6]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[7]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[8]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[9]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[10]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[11]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[12]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[13]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[14]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[15]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[16]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[17]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[18]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15719): Pin "y[19]" is virtual output pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 34
+    Info (15718): Pin "rst" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 26
+    Info (15718): Pin "x_valid" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 27
+    Info (15718): Pin "h_data[0]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 31
+    Info (15718): Pin "h_addr[1]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 30
+    Info (15718): Pin "h_addr[2]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 30
+    Info (15718): Pin "h_addr[3]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 30
+    Info (15718): Pin "h_addr[0]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 30
+    Info (15718): Pin "h_we" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 29
+    Info (15718): Pin "x_in[0]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 28
+    Info (15718): Pin "x_in[1]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 28
+    Info (15718): Pin "h_data[1]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 31
+    Info (15718): Pin "h_data[2]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 31
+    Info (15718): Pin "h_data[4]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 31
+    Info (15718): Pin "x_in[2]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 28
+    Info (15718): Pin "h_data[3]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 31
+    Info (15718): Pin "x_in[3]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 28
+    Info (15718): Pin "x_in[4]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 28
+    Info (15718): Pin "h_data[5]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 31
+    Info (15718): Pin "x_in[5]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 28
+    Info (15718): Pin "h_data[6]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 31
+    Info (15718): Pin "x_in[6]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 28
+    Info (15718): Pin "x_in[7]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 28
+    Info (15718): Pin "h_data[7]" is virtual input pin File: C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/rtl/fir_top.v Line: 31
+Info (21057): Implemented 1518 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 1 input pins
+    Info (21059): Implemented 0 output pins
+    Info (21061): Implemented 1517 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 4 warnings
+    Info: Peak virtual memory: 4909 megabytes
+    Info: Processing ended: Sat Dec 19 19:19:22 2026
+    Info: Elapsed time: 00:00:06
+    Info: Total CPU time (on all processors): 00:00:15
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in C:/Users/Legion/Downloads/sana new/bitlevel-mac-pe_revision/bitlevel-mac-pe/quartus_work/fir_lut_p_s1/output_files/fir_lut_p_s1.map.smsg.
+
+

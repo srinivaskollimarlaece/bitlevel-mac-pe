@@ -1,0 +1,24 @@
+
+14. Printing statistics.
+
+=== pe_wrap ===
+
+   Number of wires:               1039
+   Number of wire bits:           7083
+   Number of public wires:        1039
+   Number of public wire bits:    7083
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3755
+     MISTRAL_ALUT2                 226
+     MISTRAL_ALUT3                 338
+     MISTRAL_ALUT4                 469
+     MISTRAL_ALUT5                 671
+     MISTRAL_ALUT6                 502
+     MISTRAL_ALUT_ARITH             96
+     MISTRAL_CLKBUF                  1
+     MISTRAL_FF                    905
+     MISTRAL_IB                    261
+     MISTRAL_OB                    286
+

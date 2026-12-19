@@ -1,0 +1,24 @@
+\begin{table}[!htbp]
+\caption{Post-route timing of the PEs of Table~\ref{tab:abl} at the 2.5 ns constraint (strategy s1)}\label{tab:timing}
+\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrrrrr>{\RaggedRight\arraybackslash}p{95pt}@{}}
+\toprule
+PE & WNS & TNS & Fail. & Delay & Logic & Route & Logic & Worst path \\
+ & (ns) & (ns) & endp. & (ns) & (ns) & (ns) & levels & \\
+\midrule
+Conv-DSP & -2.957 & -79.4 & 89 & 5.44 & 1.84 & 3.60 & 17 & Adder tree after the DSP blocks \\
+Conv-DSP-P & -0.563 & -108.1 & 192 & 3.01 & 2.87 & 0.14 & 7 & Inside one DSP block (multiplier to post-adder) \\
+Conv-LUT & -2.600 & -52.1 & 77 & 5.08 & 1.80 & 3.29 & 18 & Adder tree of the 16 products \\
+Conv-LUT-P & +0.148 & 0.0 & 0 & 2.33 & 1.07 & 1.27 & 7 & LUT multiplier to product or group-sum register \\
+Base-PD & -1.023 & -44.8 & 81 & 3.50 & 1.39 & 2.12 & 11 & Counting and merge \\
+Base-PD-P & +0.098 & 0.0 & 0 & 2.28 & 0.10 & 2.19 & 0 & Reset net \\
+G2 & -1.456 & -83.1 & 104 & 3.94 & 1.84 & 2.10 & 14 & Tables, group adder, and merge \\
+G2P & +0.190 & 0.0 & 0 & 2.19 & 0.10 & 2.10 & 0 & Reset net \\
+G3 & -0.984 & -49.7 & 89 & 3.47 & 1.38 & 2.09 & 11 & Tables, group adder, and merge \\
+G3P & +0.191 & 0.0 & 0 & 2.19 & 0.09 & 2.10 & 0 & Reset net; data: merge, +0.226 ns, 7 levels \\
+G4 (Base-AC) & -1.475 & -84.1 & 100 & 3.95 & 1.74 & 2.21 & 13 & Tables, group adder, and merge \\
+G4P & +0.275 & 0.0 & 0 & 2.21 & 0.80 & 1.41 & 6 & Tables and group adder to pair-count register \\
+\botrule
+\end{tabular}
+\footnotetext{Note: WNS, TNS: worst and total negative slack; fail. endp.: number of endpoints with negative slack; delay: data-path delay of the worst path, split into cell (logic) and routing (route) delay. Worst path: stage of the worst path; reset net: the synchronous reset of the data registers, 0 logic levels; unpipelined bit-level paths run from an input register to the merged-sum register. A positive WNS means that the 2.5 ns (400 MHz) constraint is met. From the post-route timing reports of Vivado 2023.2.}
+\end{table}

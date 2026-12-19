@@ -1,0 +1,8 @@
+Count table G = 4: 8 address bits, 3 output bits
+cell  type  INIT  inputs -> output
+count[0]_INST_0  LUT6  64'h6A959595956A6A6A  I0=count[1]_INST_0_i_1_n_0 I1=addr[7] I2=addr[3] I3=addr[0] I4=addr[4] I5=count[1]_INST_0_i_2_n_0 -> O=count[0]
+count[1]_INST_0  LUT6  64'h7FEAEAEAEA808080  I0=count[1]_INST_0_i_1_n_0 I1=addr[7] I2=addr[3] I3=addr[0] I4=addr[4] I5=count[1]_INST_0_i_2_n_0 -> O=count[1]
+count[1]_INST_0_i_1  LUT2  4'h8  I0=addr[6] I1=addr[2] -> O=count[1]_INST_0_i_1_n_0
+count[1]_INST_0_i_2  LUT2  4'h8  I0=addr[5] I1=addr[1] -> O=count[1]_INST_0_i_2_n_0
+count[2]_INST_0  LUT5  32'h00008000  I0=addr[0] I1=addr[4] I2=addr[5] I3=addr[1] I4=count[2]_INST_0_i_1_n_0 -> O=count[2]
+count[2]_INST_0_i_1  LUT4  16'h7FFF  I0=addr[3] I1=addr[7] I2=addr[2] I3=addr[6] -> O=count[2]_INST_0_i_1_n_0
